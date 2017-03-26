@@ -18,15 +18,29 @@ Several optional modifiers can be added, separated by `+` and in arbitrary order
 
 All substitution matrices and modifiers are summarized in the following table:
 
+|          Modifier      |    Possible values |
+|------------------------|--------------------|
+| Substitution matrix<br>| DNA: `JC`, `HKY`, `GTR`,... <br> Protein: `LG`, ...    |
+| Stationary frequencies | `+F` (empirical), `+FO` (ML estimate), `+FE` (equal)     |
+| Proportion of <br> invariant sites | `+I`     |
+| Among-site rate <br> heterogeneity model | `+G` (discrete GAMMA with 4 categories) <br>`+Gn` (discrete GAMMA with `n` categories) <br>`+Rn` (FreeRate with `n` categories)|
+
 ### Multiple models
 
-
+Multiple models can be defined in a RAxML-style partition file. Example:
 
 ```
-JC+G, p1 = 1-100, 250-400
-HKY+F, p2 = 101-180
+JC+G, p1 = 1-100, 252-400
+HKY+F, p2 = 101-180, 251
 GTR+I, p3 = 181-250
 ```
+Here, each line defines a partition and consist of three elements: 
+- model specification (see above)
+- partition name
+- range of alignment columns
+
+**NOTE**: In RAxML, certain model modifiers were global (e.g., GAMMA model of rate heterogeneity), and thus they were specified on the command line and not in partition file. In RAxML-NG, this limitation was lifted, i.e. it is now possible to combine partitions with and without GAMMA, proportion of invariant sites etc. (as in example above).
+However, this means that RAxML partition files might need to be adjusted for RAxML-NG (e.g., by adding`+G` for the partitions where GAMMA model of rate heterogeneity should be used).
 
 ## Starting tree(s)
 
