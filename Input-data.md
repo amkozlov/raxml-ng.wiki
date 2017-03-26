@@ -12,8 +12,21 @@ Option: `--model STRING | FILE` _(mandatory)_
 Evolutionary model can be specified globally (i.e., for the whole alignment), or multiple models can be selected for different subsets of alignment columns (so called *partitioned analysis*).
 
 ### Single model
+Global per-alignment evolutionary model can be given as a string on the command line.
+Model specification always starts with a substitution matrix name, e.g., `GTR` for DNA data or `LG` for protein data. 
+Several optional modifiers can be added, separated by `+` and in arbitrary order.
+
+All substitution matrices and modifiers are summarized in the following table:
 
 ### Multiple models
+
+
+
+```
+JC+G, p1 = 1-100, 250-400
+HKY+F, p2 = 101-180
+GTR+I, p3 = 181-250
+```
 
 ## Starting tree(s)
 
