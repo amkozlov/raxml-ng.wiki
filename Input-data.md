@@ -55,6 +55,16 @@ Here, each line defines a partition and consist of three elements:
 **NOTE**: In RAxML, certain model modifiers were global (e.g., GAMMA model of rate heterogeneity), and thus they were specified on the command line and not in partition file. In RAxML-NG, this limitation was lifted, i.e. it is now possible to combine partitions with and without GAMMA, proportion of invariant sites etc. (as in example above).
 However, this means that RAxML partition files might need to be adjusted for RAxML-NG (e.g., by adding`+G` for the partitions where GAMMA model of rate heterogeneity should be used).
 
+### Branch length linkage
+
+In case of partitioned analysis, three branch length estimation modes are available:
+
+|     Command            |   Meaning         |
+|------------------------|--------------------|
+| `--brlen linked`       | Branch lengths are identical for all partitions (**default**)|
+| `--brlen scaled`       | Joint branch length estimation with individual per-partition scalers (i.e., branch lengths are proportional) |
+| `--brlen unlinked`     | Branch lengths are estimated independently for each partition (cf. RAxML `-M` option)<br>**NOTE**: this option is not yet implemented.|
+
 ## Starting tree(s)
 
 Option: `--tree rand{N} | pars{N} | FILE`
@@ -67,4 +77,4 @@ RAxML-NG supports three types of starting trees:
 
 For **random** and **parsimony**, you can specify the number of trees to generate in curly brackets (e.g., `pars{10}` or `rand{20}`). In this case, RAxML-NG will perform multiple tree searches (one per each starting tree), and pick the best-scoring topology as the final ML tree.
 
-By default, will use 1 random starting tree (or 20 in the "all-in-one" mode).
+By default, RAxML-NG will use 1 random starting tree (or 20 in the "all-in-one" mode).
