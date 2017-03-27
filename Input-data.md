@@ -20,10 +20,12 @@ All substitution matrices and modifiers are summarized in the following table:
 
 |          Modifier      |    Possible values |
 |------------------------|--------------------|
-| Substitution matrix<br>| DNA: `JC`, `K80`, `F81`, `HKY`, `TN93ef`, `TN93`, `K81`, `K81uf`, `TPM2`, `TPM2uf`, `TPM3`, `TPM3uf`, `TIM1`, `TIM1uf`, `TIM2`, `TIM2uf`, `TIM3`, `TIM3uf`,`TVMef`, `TVM`, `SYM`, `GTR`<br> Protein: `Dayhoff`, `LG`, `DCMut`, `JTT`, `mtREV`, `WAG`, `RtREV`, `CpREV`, `VT`, `Blosum62`, `MtMam`, `MtArt`, `MtZoa`, `PMB`, `HIVb`,`HIVw`, `JTT-DCMut`, `FLU`, `StmtREV`, `LG4M`, `LG4X`, `PROTGTR` |
-| Stationary frequencies | `+F` (empirical), `+FO` (ML estimate), `+FE` (equal)     |
-| Proportion of <br> invariant sites | `+I`     |
+| Substitution matrix<br>| DNA: `JC`, `K80`, `F81`, `HKY`, `TN93ef`, `TN93`, `K81`, `K81uf`, `TPM2`, `TPM2uf`, `TPM3`, `TPM3uf`, `TIM1`, `TIM1uf`, `TIM2`, `TIM2uf`, `TIM3`, `TIM3uf`,`TVMef`, `TVM`, `SYM`, `GTR`<br> Protein*: `Dayhoff`, `LG`, `DCMut`, `JTT`, `mtREV`, `WAG`, `RtREV`, `CpREV`, `VT`, `Blosum62`, `MtMam`, `MtArt`, `MtZoa`, `PMB`, `HIVb`,`HIVw`, `JTT-DCMut`, `FLU`, `StmtREV`, `LG4M` (implies `+G4`), `LG4X` (implies `+R4`), `PROTGTR` |
+| Stationary frequencies | `+F` or `+Fc` (empirical), `+Fo` (ML estimate), `+Fe` (equal)     |
+| Proportion of <br> invariant sites | `+I` or `+Io` (ML estimate), `+Ic` (empirical)
 | Among-site rate <br> heterogeneity model | `+G` (discrete GAMMA with 4 categories) <br>`+Gn` (discrete GAMMA with `n` categories) <br>`+Rn` (FreeRate with `n` categories)|
+
+\* see [libpll wiki](https://github.com/xflouris/libpll/wiki/Substitution-Models) for details & references
 
 ### Multiple models
 
