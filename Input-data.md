@@ -32,8 +32,8 @@ All substitution matrices and modifiers are summarized in the following table:
 |          Modifier      |    Possible values |
 |------------------------|--------------------|
 | Substitution matrix<br>| DNA: `JC`, `K80`, `F81`, `HKY`, `TN93ef`, `TN93`, `K81`, `K81uf`, `TPM2`, `TPM2uf`, `TPM3`, `TPM3uf`, `TIM1`, `TIM1uf`, `TIM2`, `TIM2uf`, `TIM3`, `TIM3uf`,`TVMef`, `TVM`, `SYM`, `GTR`<br> Protein*: `Dayhoff`, `LG`, `DCMut`, `JTT`, `mtREV`, `WAG`, `RtREV`, `CpREV`, `VT`, `Blosum62`, `MtMam`, `MtArt`, `MtZoa`, `PMB`, `HIVb`,`HIVw`, `JTT-DCMut`, `FLU`, `StmtREV`, `LG4M` (implies `+G4`), `LG4X` (implies `+R4`), `PROTGTR` |
-| Stationary frequencies | `+F` or `+Fc` (empirical), `+Fo` (ML estimate), `+Fe` (equal), `+Fu{f1/f2/../fn}` (user-defined: `f1 f2 ... fn`)     |
-| Proportion of <br> invariant sites | `+I` or `+Io` (ML estimate), `+Ic` (empirical), `+Iu{p}` (user-defined: `p`)
+| Stationary frequencies | `+F` or `+Fc` (empirical)<br> `+Fo` (ML estimate)<br> `+Fe` (equal) <br>`+Fu{f1/f2/../fn}` (user-defined: `f1 f2 ... fn`)     |
+| Proportion of <br> invariant sites | `+I` or `+Io` (ML estimate)<br>`+Ic` (empirical)<br> `+Iu{p}` (user-defined: `p`)
 | Among-site rate <br> heterogeneity model | `+G` (discrete GAMMA with 4 categories, ML estimate of alpha) <br>`+Gn` (discrete GAMMA with `n` categories, ML estimate of alpha) <br>`+Gn{a}` (discrete GAMMA with `n` categories and user-defined alpha `a`) <br>`+Rn` (FreeRate with `n` categories, ML estimate of rates and weights)|
 
 \* see [libpll wiki](https://github.com/xflouris/libpll/wiki/Substitution-Models) for details & references
