@@ -23,6 +23,7 @@ Depending on the [type of analysis](https://github.com/amkozlov/raxml-ng/wiki/In
 |`$PREFIX.raxml.startTree`| Starting tree(s) used for ML inference|
 |`$PREFIX.raxml.mlTrees`| ML trees for each starting tree |
 |`$PREFIX.raxml.bestTree`| Best-scoring ML tree |
+|`$PREFIX.raxml.bestModel`| Optimized model parameters for the best-scoring ML tree |
 |`$PREFIX.raxml.bootstraps`| Trees inferred for each bootstrap replicate |
 |`$PREFIX.raxml.support`| Best-scoring ML tree with bootstrap support values |
 |`$PREFIX.raxml.ckp`| Checkpoint file (only if RAxML-NG has not finished successfully) |
