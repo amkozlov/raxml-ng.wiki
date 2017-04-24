@@ -17,7 +17,7 @@ By default, RAxML-NG will optimize all free model parameters (e.g., substitution
 
 ## Per-rate-category likelihood scalers
 
-
+When computing likelihoods on very large trees (thousands of taxa), condition likelihood vectors (CLVs) close to the virtual roots contain very small values. To avoid numerical underflow, RAxML(-NG) uses a simple technique called 'scaling': if *all* CLV entries are below a certain threshold, they are *all* multiplied with a (large) constant `C`. This is then compensated for by adding `log(1/C)` to the site log-likelihood. However, this approach can lead to problems with the Γ model of rate heterogeneity (see [Izquierdo-Carrasco et al. 2012](https://bmcbioinformatics.biomedcentral.com/articles/10.1186/1471-2105-12-470)). To deal with this issue, RAxML-NG supports an alternative scaling mode in which CLVs for each Γ category are scaled independently (see technical discussion [here](https://github.com/xflouris/libpll/issues/44)). This per-category scaling mode incurs significant performance overhead, and therefore it is off by default. However, if you are are analysing a very large dataset (>~5000 taxa) with `+G` model, please consider using `--rate-scalers on` to avoid numerical problems. 
 
 ## Tuning tree search heuristic
 RAxML-NG inherits its tree search algorithm from RAxML, which was described in [(Stamatakis et al. 2005)](https://academic.oup.com/bioinformatics/article-lookup/doi/10.1093/bioinformatics/bti191#2092683) and [(Stamatakis et al. 2007)](http://sco.h-its.org/exelixis/pubs/VLSI2007.pdf). Please refer to these papers to gain better understanding of tuning parameters listed below.
