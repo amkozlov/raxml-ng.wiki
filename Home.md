@@ -9,7 +9,10 @@
   - [Output files](https://github.com/amkozlov/raxml-ng/wiki/Output:-files-and-settings#output-prefix)
   - [Re-running the analysis](https://github.com/amkozlov/raxml-ng/wiki/Output:-files-and-settings#re-running-the-analysis)
   - [Log verbosity](https://github.com/amkozlov/raxml-ng/wiki/Output:-files-and-settings#log-verbosity)
-* Tuning model optimization and tree search
+* [Tuning model optimization and tree search](https://github.com/amkozlov/raxml-ng/wiki/Tuning-model-optimization-and-tree-search)
+  - [Model and branch length optimization](https://github.com/amkozlov/raxml-ng/wiki/Tuning-model-optimization-and-tree-search#choosing-which-parameters-to-optimize)
+  - [Per-rate-category likelihood scalers](https://github.com/amkozlov/raxml-ng/wiki/Tuning-model-optimization-and-tree-search#per-rate-category-likelihood-scalers)
+  - [Tree search options](https://github.com/amkozlov/raxml-ng/wiki/Tuning-model-optimization-and-tree-search#tuning-tree-search-heuristic)
 * Parallelization and performance
   - Multithreading
   - MPI
