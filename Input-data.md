@@ -29,6 +29,8 @@ Global per-alignment evolutionary model can be given as a string on the command 
 Model specification always starts with a substitution matrix name, e.g., `GTR` for DNA data or `LG` for protein data. 
 Several optional modifiers can be added, separated by `+` and in arbitrary order. This notation is inspired by -- and mostly compatible with -- model specification in the [IQ-Tree program](http://www.iqtree.org/) (Nguyen et al. 2015).
 
+**NOTE**: all per-state values (e.g. base frequencies) must be given in the [following order](https://github.com/amkozlov/raxml-ng/wiki/Input-data#state-order).
+
 All substitution matrices and modifiers are summarized in the following table:
 
 |          Modifier      |    Possible values |
@@ -36,7 +38,7 @@ All substitution matrices and modifiers are summarized in the following table:
 | Substitution matrix<br>| DNA: `JC`, `K80`, `F81`, `HKY`, `TN93ef`, `TN93`, `K81`, `K81uf`, `TPM2`, `TPM2uf`, `TPM3`, `TPM3uf`, `TIM1`, `TIM1uf`, `TIM2`, `TIM2uf`, `TIM3`, `TIM3uf`,`TVMef`, `TVM`, `SYM`, `GTR`<br> Protein*: `Dayhoff`, `LG`, `DCMut`, `JTT`, `mtREV`, `WAG`, `RtREV`, `CpREV`, `VT`, `Blosum62`, `MtMam`, `MtArt`, `MtZoa`, `PMB`, `HIVb`,`HIVw`, `JTT-DCMut`, `FLU`, `StmtREV`, `LG4M` (implies `+G4`), `LG4X` (implies `+R4`), `PROTGTR` <br> Fixed user-defined rates: e.g. `HKY{1.0/2.5}` or `GTR{0.5/2.0/1.0/1.2/0.1/1.0}`|
 | Stationary frequencies | `+F` or `+FC` (empirical)<br> `+FO` (ML estimate)<br> `+FE` (equal) <br>`+FU{f1/f2/../fn}` (user-defined: `f1 f2 ... fn`)     |
 | Proportion of <br> invariant sites | `+I` or `+IO` (ML estimate)<br>`+IC` (empirical)<br> `+IU{p}` (user-defined: `p`)
-| Among-site rate <br> heterogeneity model | `+G` (discrete GAMMA with 4 categories, *mean* category rates, ML estimate of alpha) <br>`+GA` (as above, but with *median* category rates) <br>`+Gn` (discrete GAMMA with `n` categories, ML estimate of alpha) <br>`+Gn{a}` (discrete GAMMA with `n` categories and user-defined alpha `\alpha`) <br>`+Rn` (FreeRate with `n` categories, ML estimate of rates and weights) <br>`+Rn{r1/r2/../rn}{w1/w2/../wn}` (FreeRate with `n` categories, user-defined rates `r1 r2 ... rn` and weights `w1 w2 ... wn`)|
+| Among-site rate <br> heterogeneity model | `+G` (discrete GAMMA with 4 categories, *mean* category rates, ML estimate of alpha) <br>`+GA` (as above, but with *median* category rates) <br>`+Gn` (discrete GAMMA with `n` categories, ML estimate of alpha) <br>`+Gn{a}` (discrete GAMMA with `n` categories and user-defined alpha `a`) <br>`+Rn` (FreeRate with `n` categories, ML estimate of rates and weights) <br>`+Rn{r1/r2/../rn}{w1/w2/../wn}` (FreeRate with `n` categories, user-defined rates `r1 r2 ... rn` and weights `w1 w2 ... wn`)|
 | Ascertainment bias <br> correction | `+ASC_LEWIS` (Lewis' method)<br>`+ASC_FELS{w}` (Felsenstein's method with total number of invariable sites `w`)<br> `+ASC_STAM{w1/w2/../wn}` (Stamatakis' method with per-state invariable site numbers `w1 w2 ... wn`)
 
 
