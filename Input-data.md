@@ -8,6 +8,7 @@ RAxML-NG supports several types of analysis, which can be selected by specifying
 | `--evaluate`   | `-f e` | Optimize model parameters and/or branch lengths on a fixed tree topology |
 | `--bootstrap`  | `-b`   | Run non-parametric bootstrap analysis (equivalent to 'slow' bootstrapping in RAxML). Number of bootstrap replicates can be specified with `--bs-trees` parameter (default: 100). |
 | `--all`        | `-f a`\*  | Combined tree search and bootstrapping analysis; bootstrap support values will be plotted onto the best-scoring ML tree. |
+| `--support`        | `-f b`  | Compute bipartition support for a given reference tree (e.g., best ML tree)                                 using an existing set of replicate trees (e.g., bootstrap trees obtained with `--bootstrap` option above). Usage:<br> `./raxml-ng --support --tree bestML.tree --bs-trees bootstraps.tree`|
 
 \* Unlike in RAxML 8.x, this command will perform 'slow' bootstrapping procedure.
 
