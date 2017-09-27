@@ -92,4 +92,4 @@ By default, RAxML-NG will use 1 random starting tree (or 20 in the "all-in-one" 
 |---------|-------|
 |DNA      | A, C, G, T |
 |PROTEIN  | A, R, N, D, C, Q, E, G, H, I, L, K, M, F, P, S, T, W, Y, V |
-|GENOTYPE (diploid unphased) | A/A, C/C, G/G, T/T, A/C, A/G, C/G, A/T, C/T, G/T |
+|GENOTYPE (diploid unphased) | A/A, C/C, G/G, T/T, A/C, A/G, A/T, C/G, C/T, G/T |
