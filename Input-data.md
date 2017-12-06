@@ -9,6 +9,7 @@ RAxML-NG supports several types of analysis, which can be selected by specifying
 | `--bootstrap`  | `-b`   | Run non-parametric bootstrap analysis (equivalent to 'slow' bootstrapping in RAxML). Number of bootstrap replicates can be specified with `--bs-trees` parameter (default: 100). |
 | `--all`        | `-f a`\*  | Combined tree search and bootstrapping analysis; bootstrap support values will be plotted onto the best-scoring ML tree. |
 | `--support`        | `-f b`  | Compute bipartition support for a given reference tree (e.g., best ML tree)                                 using an existing set of replicate trees (e.g., bootstrap trees obtained with `--bootstrap` option above). Usage:<br> `./raxml-ng --support --tree bestML.tree --bs-trees bootstraps.tree`|
+| `--check`   | `-f c` | Check alignment file and remove any columns consisting entirely of gaps  |
 
 \* Unlike in RAxML 8.x, this command will perform 'slow' bootstrapping procedure.
 
@@ -36,7 +37,7 @@ All substitution matrices and modifiers are summarized in the following table:
 
 |          Modifier      |    Possible values |
 |------------------------|--------------------|
-| Substitution matrix<br>| DNA: `JC`, `K80`, `F81`, `HKY`, `TN93ef`, `TN93`, `K81`, `K81uf`, `TPM2`, `TPM2uf`, `TPM3`, `TPM3uf`, `TIM1`, `TIM1uf`, `TIM2`, `TIM2uf`, `TIM3`, `TIM3uf`,`TVMef`, `TVM`, `SYM`, `GTR`<br> Protein*: `Dayhoff`, `LG`, `DCMut`, `JTT`, `mtREV`, `WAG`, `RtREV`, `CpREV`, `VT`, `Blosum62`, `MtMam`, `MtArt`, `MtZoa`, `PMB`, `HIVb`,`HIVw`, `JTT-DCMut`, `FLU`, `StmtREV`, `LG4M` (implies `+G4`), `LG4X` (implies `+R4`), `PROTGTR` <br> Fixed user-defined rates: e.g. `HKY{1.0/2.5}` or `GTR{0.5/2.0/1.0/1.2/0.1/1.0}`|
+| Substitution matrix<br>| Binary data (0/1): `BIN` <br> DNA data: `JC`, `K80`, `F81`, `HKY`, `TN93ef`, `TN93`, `K81`, `K81uf`, `TPM2`, `TPM2uf`, `TPM3`, `TPM3uf`, `TIM1`, `TIM1uf`, `TIM2`, `TIM2uf`, `TIM3`, `TIM3uf`,`TVMef`, `TVM`, `SYM`, `GTR`<br> Protein data*: `Dayhoff`, `LG`, `DCMut`, `JTT`, `mtREV`, `WAG`, `RtREV`, `CpREV`, `VT`, `Blosum62`, `MtMam`, `MtArt`, `MtZoa`, `PMB`, `HIVb`,`HIVw`, `JTT-DCMut`, `FLU`, `StmtREV`, `LG4M` (implies `+G4`), `LG4X` (implies `+R4`), `PROTGTR` <br> Fixed user-defined rates: e.g. `HKY{1.0/2.5}` or `GTR{0.5/2.0/1.0/1.2/0.1/1.0}`|
 | Stationary frequencies | `+F` or `+FC` (empirical)<br> `+FO` (ML estimate)<br> `+FE` (equal) <br>`+FU{f1/f2/../fn}` (user-defined: `f1 f2 ... fn`)     |
 | Proportion of <br> invariant sites | `+I` or `+IO` (ML estimate)<br>`+IC` (empirical)<br> `+IU{p}` (user-defined: `p`)
 | Among-site rate <br> heterogeneity model | `+G` (discrete GAMMA with 4 categories, *mean* category rates, ML estimate of alpha) <br>`+GA` (as above, but with *median* category rates) <br>`+Gn` (discrete GAMMA with `n` categories, ML estimate of alpha) <br>`+Gn{a}` (discrete GAMMA with `n` categories and user-defined alpha `a`) <br>`+Rn` (FreeRate with `n` categories, ML estimate of rates and weights) <br>`+Rn{r1/r2/../rn}{w1/w2/../wn}` (FreeRate with `n` categories, user-defined rates `r1 r2 ... rn` and weights `w1 w2 ... wn`)|
