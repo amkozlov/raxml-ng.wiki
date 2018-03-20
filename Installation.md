@@ -78,6 +78,6 @@ cmake ..
 make 
 ```
 
-Please see previous section for information on dependencies, build options etc.
+Please see [previous section](https://github.com/amkozlov/raxml-ng/wiki/Installation#building-from-source) for information on dependencies, build options etc.
 
 ## Troubleshooting
