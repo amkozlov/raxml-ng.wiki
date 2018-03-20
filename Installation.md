@@ -70,9 +70,8 @@ make
 If you want to use the latest RAxML-NG features which are not yet available in the released version and/or master branch, you can compile the dev branch as follows:
 
 ```
-git clone --recursive https://github.com/amkozlov/raxml-ng.git .
-git checkout dev
-git submodule update --recursive
+git clone --recursive -b dev https://github.com/amkozlov/raxml-ng raxml-ng-dev
+cd raxml-ng-dev
 mkdir build && cd build
 cmake ..
 make 
