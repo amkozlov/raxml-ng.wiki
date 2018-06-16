@@ -28,10 +28,10 @@ In order to compile RAxML-NG for your system:
 
 On Ubuntu and other Debian-based systems, you can simply run:
 ```
-sudo apt-get install autotools-dev autoconf libtool flex bison libgmp3-dev
+sudo apt-get install flex bison libgmp3-dev
 ```
 For other systems, please make sure you have following packages/libraries installed:  
-[`autoconf`](https://www.gnu.org/software/autoconf/autoconf.html) [`automake`](https://www.gnu.org/software/automake/) [`libtool`](https://www.gnu.org/software/libtool/) [`GNU Bison`](http://www.gnu.org/software/bison/) [`Flex`](http://flex.sourceforge.net/) [`GMP`](https://gmplib.org/)
+[`GNU Bison`](http://www.gnu.org/software/bison/) [`Flex`](http://flex.sourceforge.net/) (optional : [`GMP`](https://gmplib.org/))
 
 **2. Build RAxML-NG.**
 
