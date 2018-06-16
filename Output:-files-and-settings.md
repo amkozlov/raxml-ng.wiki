@@ -20,13 +20,17 @@ Depending on the [type of analysis](https://github.com/amkozlov/raxml-ng/wiki/In
 |Filename|Description|
 |--------|-----------|
 |`$PREFIX.raxml.log`| Screen log|
+|`$PREFIX.raxml.rba`| Compressed MSA in binary format (**R**AxML **B**inary **A**lignment) |
 |`$PREFIX.raxml.startTree`| Starting tree(s) used for ML inference|
 |`$PREFIX.raxml.mlTrees`| ML trees for each starting tree |
 |`$PREFIX.raxml.bestTree`| Best-scoring ML tree |
+|`$PREFIX.raxml.bestPartitionTrees`| Best-scoring per-partition ML trees (in `--brlen unlinked` mode) |
 |`$PREFIX.raxml.bestModel`| Optimized model parameters for the best-scoring ML tree |
 |`$PREFIX.raxml.bootstraps`| Trees inferred for each bootstrap replicate |
 |`$PREFIX.raxml.support`| Best-scoring ML tree with bootstrap support values |
 |`$PREFIX.raxml.ckp`| Checkpoint file (only if RAxML-NG has not finished successfully) |
+
+**NOTE**: You can suppress generation of all output files with the `--nofiles` switch. 
 
 ## Re-running the analysis
 
