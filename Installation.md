@@ -80,3 +80,13 @@ make
 Please see [previous section](https://github.com/amkozlov/raxml-ng/wiki/Installation#building-from-source) for information on dependencies, build options etc.
 
 ## Troubleshooting
+**Problem1:** CMake fails to find the correct GCC version.
+
+**Solution:** Manually set `CXX` and `CC` environment variables, e.g.: 
+
+```CXX=/cm/shared/apps/gcc/5.3.0/bin/gcc CC=/cm/shared/apps/gcc/5.3.0/bin/gcc cmake ..```
+  
+**Problem2** Linker complains about unrecognized relocation:
+```/cm/shared/apps/binutils/2.25/bin/ld: <..>/raxml-ng-0.6/localdeps/lib/libpllmodalgorithm_static.a(pllmod_algorithm.c.o): unrecognized relocation (0x2a) in section `.text'```
+
+**Solution:** Make sure you have a recent version of `binutils` installed/configured (2.26 or later, use `ld -v` to check). In cluster environment, this can usually be achieved by loading a corresponding module.
