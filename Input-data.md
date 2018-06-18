@@ -92,6 +92,11 @@ For **random** and **parsimony**, you can specify the number of trees to generat
 
 By default, RAxML-NG will use 1 random starting tree (or 20 in the "all-in-one" mode).
 
+## Topological constraint
+Option: `--constraint-tree FILE`
+
+You can specify a constraint tree to e.g. enforce monophyly of certain groups (equivalent to the `-g` option in RAxML8). If the constraint tree is _comprehensive_ (i.e., it includes all taxa found in the MSA), then RAxML will simply resolve polytomies in the way that maximizes the likelihood. Conversely, if some taxa are missing from the constraint, they will be placed freely in the resulting ML tree.
+
 ## State order
 
 |Data type| Order |
