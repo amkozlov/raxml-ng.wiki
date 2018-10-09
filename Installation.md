@@ -87,13 +87,12 @@ Please see [previous section](https://github.com/amkozlov/raxml-ng/wiki/Installa
 ```CXX=/cm/shared/apps/gcc/5.3.0/bin/gcc CC=/cm/shared/apps/gcc/5.3.0/bin/gcc cmake ..```
   
 **Problem #2:** Linker complains about unrecognized relocation:
-```
-/cm/shared/apps/binutils/2.25/bin/ld: <..>/raxml-ng-0.6/localdeps/lib/libpllmodalgorithm_static.a(pllmod_algorithm.c.o): unrecognized relocation (0x2a) in section `.text'
-```
+
+```/cm/shared/apps/binutils/2.25/bin/ld: <..>/raxml-ng-0.6/localdeps/lib/libpllmodalgorithm_static.a(pllmod_algorithm.c.o): unrecognized relocation (0x2a) in section `.text'```
+
 or
-```
-/usr/bin/ld: BFD version 2.20.51.0.2-5.47.el6_9.1 20100205 internal error, aborting at reloc.c line 443 in bfd_get_reloc_size
-```
+
+```/usr/bin/ld: BFD version 2.20.51.0.2-5.47.el6_9.1 20100205 internal error, aborting at reloc.c line 443 in bfd_get_reloc_size```
 
 **Solution:** Make sure you have a recent version of `binutils` installed/configured (2.26 or later, use `ld -v` to check). In cluster environment, this can usually be achieved by loading a corresponding module, e.g.:
 ```
