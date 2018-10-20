@@ -14,7 +14,7 @@ RAxML-NG supports several types of analysis, which can be selected by specifying
 | `--check`   | `-f c` | Check alignment file and remove any columns consisting entirely of gaps  |
 | `--parse`   | `N/A` | Parse alignment, compress patterns and create binary MSA file  |
 | `--start`   | `-y` | Generate parsimony/random starting trees and exit  |
-| `--terrace`   | `N/A` | Check whether a tree lies on a phylogenetic terrace. Usage:<br> `./raxml-ng --terrace --tree best.tre --model partition.txt`  |
+| `--terrace`   | `N/A` | Check whether a tree lies on a phylogenetic terrace. Usage:<br> `./raxml-ng --terrace --tree best.tre --msa ali.fa --model partition.txt`  |
 
 \* Unlike in RAxML 8.x, this command will perform 'slow' bootstrapping procedure.
 
