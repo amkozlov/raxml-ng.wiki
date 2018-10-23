@@ -17,6 +17,7 @@
   - [Model and branch length optimization](https://github.com/amkozlov/raxml-ng/wiki/Tuning-model-optimization-and-tree-search#choosing-which-parameters-to-optimize)
   - [Per-rate-category likelihood scalers](https://github.com/amkozlov/raxml-ng/wiki/Tuning-model-optimization-and-tree-search#per-rate-category-likelihood-scalers)
   - [Tree search options](https://github.com/amkozlov/raxml-ng/wiki/Tuning-model-optimization-and-tree-search#tuning-tree-search-heuristic)
+  - [Bootstrapping](https://github.com/amkozlov/raxml-ng/wiki/Tuning-model-optimization-and-tree-search#bootstrapping)
 * Parallelization and performance
   - Multithreading
   - MPI
