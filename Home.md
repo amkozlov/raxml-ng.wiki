@@ -18,7 +18,7 @@
   - [Per-rate-category likelihood scalers](https://github.com/amkozlov/raxml-ng/wiki/Tuning-model-optimization-and-tree-search#per-rate-category-likelihood-scalers)
   - [Tree search options](https://github.com/amkozlov/raxml-ng/wiki/Tuning-model-optimization-and-tree-search#tuning-tree-search-heuristic)
   - [Bootstrapping](https://github.com/amkozlov/raxml-ng/wiki/Tuning-model-optimization-and-tree-search#bootstrapping)
-* [**Parallelization and performance**](https://github.com/amkozlov/raxml-ng/wiki/Parallelization#so-how-many-threadscores-should-i-use)
+* [**Parallelization and performance**](https://github.com/amkozlov/raxml-ng/wiki/Parallelization)
   - [How many threads should I use?](https://github.com/amkozlov/raxml-ng/wiki/Parallelization#so-how-many-threadscores-should-i-use) 
   - [Multithreading](https://github.com/amkozlov/raxml-ng/wiki/Parallelization#multithreading-pthreads)
   - [MPI and hybrid MPI/pthreads](https://github.com/amkozlov/raxml-ng/wiki/Parallelization#mpi-and-hybrid-mpipthreads)
