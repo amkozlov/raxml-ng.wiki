@@ -35,8 +35,6 @@ to use non-vectorized (scalar) kernels. This option might be useful for debuggin
 ## So how many threads/cores should I use?
 As always, simple questions are the toughest ones. You might as well ask: *How fast should I drive?*. In both cases, the answer would be: *It depends*. Depends on where you drive (dataset), your vehicle (system), and your priorities (time vs. money/energy). In RAxML-NG, we put some warning signs and radar speed guns, for your own safety. As in real life, you are free to ignore them (`--force` option), which can have two outcomes: (1) earlier arrival, or (2) lost time and money. Fortunately, unlike on the road, you can experiment with RAxML-NG safely, and I encourage you to do so.
 
-**TODO: scaling plot**
-
 A reasonable workflow for analyzing a large dataset would be as follows. First, run RAxML-NG in parser mode, e.g.  
 ```
 raxml-ng --parse --msa ali.fa --model partition.txt
@@ -59,4 +57,6 @@ raxml-ng --search --msa ali.fa.raxml.rba --tree rand{1} --seed 1 --threads 2
 raxml-ng --search --msa ali.fa.raxml.rba --tree rand{1} --seed 1 --threads 4
 raxml-ng --search --msa ali.fa.raxml.rba --tree rand{1} --seed 1 --threads 8
 ```
-compare the runtimes, and pick the number of threads which works best for your system .
+and so on. For a small dataset like in the example above, the execution time will decrease initially as we add more threads, but will then quickly level off (leftmost plot below). Although the maximum speedup of ~3.75x can be attained with 8-14 threads (middle plot), it corresponds to a rather poor parallel efficiency of 60%-30% (right plot). The recommended number of threads (4) yields a reasonable speedup (3x) without compromising the parallel efficiency too much (75%). Finally, if we use an excessively large number of cores (>=16 in this example), the execution time will start to *increase* again. Although the actual speedups will vary across datasets and systems, the general trend will stay the same. Therefore, it is up to the user to decide how much resources (=higher CPU time) can be sacrificed to obtain the results faster (=lower execution time).  
+
+[[images/raxng-scale.png]]
