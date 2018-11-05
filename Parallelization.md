@@ -33,7 +33,7 @@ raxml-ng --msa ali.fa --model GTR+G --simd none
 to use non-vectorized (scalar) kernels. This option might be useful for debugging, since distinct vectorized kernel might yield slightly different likelihood values due to numerical reasons.
 
 ## So how many threads/cores should I use?
-As always, simple questions are the toughest ones. You might as well ask: *How fast should I drive?*. In both cases, the answer would be: *It depends*. Depends on where you drive (dataset), your car (system), and your priorities (time vs. money/energy). In RAxML-NG, we put some warning signs and radar speed guns, for your own safety. As in real life, you are free to ignore them (`--force` option), which can have two outcomes: (1) earlier arrival, or (2) lost time and money. Fortunately, unlike on the road, you can experiment with RAxML-NG safely, and I encourage you to do so.
+As always, simple questions are the toughest ones. You might as well ask: *How fast should I drive?*. In both cases, the answer would be: *It depends*. Depends on where you drive (dataset), your vehicle (system), and your priorities (time vs. money/energy). In RAxML-NG, we put some warning signs and radar speed guns, for your own safety. As in real life, you are free to ignore them (`--force` option), which can have two outcomes: (1) earlier arrival, or (2) lost time and money. Fortunately, unlike on the road, you can experiment with RAxML-NG safely, and I encourage you to do so.
 
 **TODO: scaling plot**
 
@@ -44,19 +44,19 @@ raxml-ng --parse --msa ali.fa --model partition.txt
 This command will generate a binary MSA file (`ali.fa.raxml.rba`), which can be loaded by RAxML-NG much faster than the original FASTA alignment. Furthermore, it will print estimated memory requirements and the recommended number of threads for this dataset: 
 ```
 [00:00:00] Reading alignment from file: ali.fa
-[00:00:00] Loaded alignment with 114 taxa and 58959 sites
+[00:00:00] Loaded alignment with 436 taxa and 1371 sites
 
-Alignment comprises 234 partitions and 40520 patterns
+Alignment comprises 1 partitions and 1001 patterns
 
 NOTE: Binary MSA file created: ali.fa.raxml.rba
 
-* Estimated memory requirements                : 1118 MB
-* Recommended number of threads / MPI processes: 12
+* Estimated memory requirements                : 54 MB
+* Recommended number of threads / MPI processes: 4
 ```
-This recommended number of cores is computed using a simple heuristic and is almost certainly not the exact optimum for your system. However, it will still yield a decent runtime/resources trade-off. It is also a good starting point for your experimentation. You can now run tree searches with varying number of cores, e.g.
+This recommended number of threads is computed using a simple heuristic and should yield a decent runtime/resource utilization trade-off in most cases. It is also a good starting point for your experimentation: you can now run tree searches with varying number of threads, e.g.
 ```
-raxml-ng --search --msa ali.fa.raxml.rba --tree rand{1} --seed 1 --threads 6
-raxml-ng --search --msa ali.fa.raxml.rba --tree rand{1} --seed 1 --threads 12
-raxml-ng --search --msa ali.fa.raxml.rba --tree rand{1} --seed 1 --threads 24
+raxml-ng --search --msa ali.fa.raxml.rba --tree rand{1} --seed 1 --threads 2
+raxml-ng --search --msa ali.fa.raxml.rba --tree rand{1} --seed 1 --threads 4
+raxml-ng --search --msa ali.fa.raxml.rba --tree rand{1} --seed 1 --threads 8
 ```
-compare the runtimes, and pick the number of threads which works best for your system.
+compare the runtimes, and pick the number of threads which works best for your system .
