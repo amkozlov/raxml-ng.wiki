@@ -1,3 +1,13 @@
+* [Analysis type](https://github.com/amkozlov/raxml-ng/wiki/Input-data#analysis-type)
+* [Multiple sequence alignment](https://github.com/amkozlov/raxml-ng/wiki/Input-data#multiple-sequence-alignment)
+* [Evolutionary model](https://github.com/amkozlov/raxml-ng/wiki/Input-data#evolutionary-model)
+  - [Single model](https://github.com/amkozlov/raxml-ng/wiki/Input-data#single-model)
+  - [Multiple models](https://github.com/amkozlov/raxml-ng/wiki/Input-data#multiple-models)
+  - [Branch length linkage](https://github.com/amkozlov/raxml-ng/wiki/Input-data#branch-length-linkage)
+* [Starting tree(s)](https://github.com/amkozlov/raxml-ng/wiki/Input-data#starting-trees)
+* [Topological constraint](https://github.com/amkozlov/raxml-ng/wiki/Input-data#topological-constraint)
+* [State encoding & order](https://github.com/amkozlov/raxml-ng/wiki/Input-data#state-encoding--order)
+
 ## Analysis type
 
 RAxML-NG supports several types of analysis, which can be selected by specifying a corresponding command:
@@ -9,12 +19,12 @@ RAxML-NG supports several types of analysis, which can be selected by specifying
 | `--loglh`      | `N/A`  | Compute log-likelihood of a given tree _without_ any optimization.  |
 | `--bootstrap`  | `-b`   | Run non-parametric bootstrap analysis (equivalent to 'slow' bootstrapping in RAxML). Number of bootstrap replicates and other parameters [can be changed with respective options](https://github.com/amkozlov/raxml-ng/wiki/Tuning-model-optimization-and-tree-search#bootstrapping). |
 | `--all`        | `-f a`\*  | Combined tree search and bootstrapping analysis; bootstrap support values will be plotted onto the best-scoring ML tree. |
-| `--support`        | `-f b`  | Compute bipartition support for a given reference tree (e.g., best ML tree)                                 using an existing set of replicate trees (e.g., bootstrap trees obtained with `--bootstrap` option above). Usage:<br> `./raxml-ng --support --tree bestML.tree --bs-trees bootstraps.tree`|
-| `--bsconverge`        | `-I`  | A posteriori bootstrap convergence test. Usage:<br> `./raxml-ng --bsconverge --bs-trees bootstraps.tree --bs-cutoff 0.03`|
+| `--support`        | `-f b`  | Compute bipartition support for a given reference tree (e.g., best ML tree)                                 using an existing set of replicate trees (e.g., bootstrap trees obtained with `--bootstrap` option above). Usage:<br> `raxml-ng --support --tree bestML.tree --bs-trees bootstraps.tree`|
+| `--bsconverge`        | `-I`  | A posteriori bootstrap convergence test. Usage:<br> `raxml-ng --bsconverge --bs-trees bootstraps.tree --bs-cutoff 0.03`|
 | `--check`   | `-f c` | Check alignment file and remove any columns consisting entirely of gaps  |
 | `--parse`   | `N/A` | Parse alignment, compress patterns and create binary MSA file  |
 | `--start`   | `-y` | Generate parsimony/random starting trees and exit  |
-| `--terrace`   | `N/A` | Check whether a tree lies on a phylogenetic terrace. Usage:<br> `./raxml-ng --terrace --tree best.tre --msa ali.fa --model partition.txt`  |
+| `--terrace`   | `N/A` | Check whether a tree lies on a phylogenetic terrace. Usage:<br> `raxml-ng --terrace --tree best.tre --msa ali.fa --model partition.txt`  |
 
 \* Unlike in RAxML 8.x, this command will perform 'slow' bootstrapping procedure.
 
