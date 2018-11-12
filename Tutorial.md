@@ -54,10 +54,22 @@ If you cannot find an answer to your question in the above sources, or if you th
 - **Please** use google group and **not** personal e-mail for asking questions about RAxML-NG. This will save everybody's time: you might get help sooner from other Exelixis lab members or your fellow users. And whoever might encounter the same problem in the future will benefit from the answer. 
 
 # Alignment pre-processing
+Before, we get started, let's first check that the MSA can actually be read and doesn't contain sites with only undetermined characters or sequences with undetermined characters or duplicate taxon names, etc. etc.
 
+```
+raxml-ng --check --msa test.fa --model GTR+G --prefix T1
+```
 
+Doing this check before getting started is **super-important** as more than 50% of all failed raxml runs are due to tree or MSA format errors!!!!
+  
+We will always also use `--prefix` to avoid over-writing previous output files! 
 
 # Tree inference
+Now let's infer a tree under GTR+GAMMA with default parameters: 
+
+```
+  raxml-ng --msa test.txt --model GTR+G --prefix T2
+```
 
 # Bootstrapping
 
