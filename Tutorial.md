@@ -33,7 +33,9 @@ Commands (mutually exclusive):
 Input and output options:
 [...]
 ```
-More comprehensive documentation is available in [GitHub wiki](https://github.com/amkozlov/raxml-ng/wiki).
+More comprehensive documentation is available in [GitHub wiki](https://github.com/amkozlov/raxml-ng/wiki). 
+Further information and benchmarks can be found in [biorxiv preprint](https://www.biorxiv.org/content/early/2018/10/18/447110) and in Chapter 4 of [Alexey's PhD thesis](https://sco.h-its.org/exelixis/pubs/dissAlexey.pdf).
+
 If you cannot find an answer to your question in the above sources, or if you think you found a bug, please contact us via [RAxML google group](https://groups.google.com/forum/#!forum/raxml). 
 - **Please** use search function before posting, since many questions have been answered before. 
 - **Please** use google group and **not** personal e-mail for asking questions about RAxML-NG. This will save everybody's time: you might get help sooner from other Exelixis lab members or your fellow users. And whoever might encounter the same problem in the future will benefit from the answer. 
