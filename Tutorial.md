@@ -129,7 +129,7 @@ No, in fact all 71 resulting topologies (one per starting tree) are identical, s
 
 However, not all datasets are so well-behaved:
 ```bash
-raxml-ng --msa fusob.phy --model GTR+G --prefix T6 --seed 2 --threads 2 --log info
+raxml-ng --msa fusob.phy --model GTR+G --prefix T6 --seed 2 --threads 2
 grep "ML tree search #" T6.raxml.log
 ```
 
@@ -175,9 +175,30 @@ By default, RAxML-NG will perform [MRE-based bootstopping test](https://www.lieb
 ```
 This was fast! Let's manually increase the number of replicates to be on the safe side:
 ```
-  raxml-ng --bootstrap --msa prim.phy --model GTR+G --prefix T7 --seed 2 --threads 2 --bs-trees 200
+  raxml-ng --bootstrap --msa prim.phy --model GTR+G --prefix T8 --seed 2 --threads 2 --bs-trees 200
 ```
-
+Bootstrap convergence can also be checked post-hoc using the `--bsconverge` command, we can also change the cutoff value to make the test more or less stringent:
+```
+  raxml-ng --bsconverge --bs-trees T7.raxml.bootstraps --prefix T9 --seed 2 --threads 2 --bs-cutoff 0.01
+```
+```
+ # trees        avg WRF       avg WRF in %       # perms: wrf <= 1.00 %     converged?  
+      50          7.400              1.644                            0        NO
+Bootstopping test did not converge after 50 trees
+```
+As we can see, with 1% cutoff 50 replicates are not enough. What about 200?
+```
+ raxml-ng --bsconverge --bs-trees T8.raxml.bootstraps --prefix T10 --seed 2 --threads 1  --bs-cutoff 0.01
+```
+```
+ # trees        avg WRF       avg WRF in %       # perms: wrf <= 1.00 %     converged?  
+      50          7.400              1.644                            0        NO
+     100         11.702              1.300                          245        NO
+     150         13.960              1.034                          457        NO
+     200         16.484              0.916                          648        NO
+Bootstopping test did not converge after 200 trees
+```
+Still no convergence, but weighted RF distance (avg WRF in %) is steadily decreasing as we add more replicates, and now lies below the 1% cutoff for 648 out of 1000 permutations (convergence requirement: >990/1000). Based on this numbers, we can expect convergence under 1% cutoff after 300 or 400 replicates. In practice, however, the default cutoff value of 3% should be sufficient in most cases (see [Pattengale et al., 2010](https://www.liebertpub.com/doi/abs/10.1089/cmb.2009.0179)).
 
 # Tree likelihood evaluation
 
