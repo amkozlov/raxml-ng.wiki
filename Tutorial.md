@@ -19,7 +19,7 @@ Before you start:
 If you run RAxML-NG executable without parameters, it will show quick usage help:
 
 ```
-RAxML-NG v. 0.7.0git BETA released on 31.10.2018 by The Exelixis Lab.
+RAxML-NG v. 0.7.0git BETA released on 21.11.2018 by The Exelixis Lab.
 Authors: Alexey Kozlov, Alexandros Stamatakis, Diego Darriba, Tomas Flouri, Benoit Morel.
 Latest version: https://github.com/amkozlov/raxml-ng
 Questions/problems/suggestions? Please visit: https://groups.google.com/forum/#!forum/raxml
@@ -58,7 +58,7 @@ If you cannot find an answer to your question in the above sources, or if you th
 Before we get started, let's first check that the MSA can actually be read and doesn't contain sites with only undetermined characters or sequences with undetermined characters or duplicate taxon names, etc. etc.
 
 ```
-raxml-ng --check --msa test.fa --model GTR+G --prefix T1
+raxml-ng --check --msa prim.phy --model GTR+G --prefix T1
 ```
 
 Doing this check before getting started is **super-important** as more than 50% of all failed RAxML runs are due to tree or MSA format errors!
@@ -67,7 +67,7 @@ We will always also use `--prefix` to avoid over-writing previous output files.
 
 For large alignments, we also recommend using `--parse` command after (or instead of) `--check`:
 ```
-raxml-ng --parse --msa test.fa --model GTR+G --prefix T2
+raxml-ng --parse --msa prim.phy --model GTR+G --prefix T2
 ```
 In addition to MSA sanity check, this command will perform two useful operations:
 1. Compress alignment patterns and store MSA in the binary format (RAxML Binary Alignment, RBA): 
@@ -78,22 +78,110 @@ Since pattern compression could take quite some time for large MSAs, loading RBA
 
 2. Estimate memory requirements and optimal number of CPUs/threads (see [Parallelization](https://github.com/amkozlov/raxml-ng/wiki/Parallelization#so-how-many-threadscores-should-i-use) section for details)
 ```
-* Estimated memory requirements                : 54 MB
-* Recommended number of threads / MPI processes: 4
+* Estimated memory requirements                : 2 MB
+* Recommended number of threads / MPI processes: 2
 ```
 
 # Tree inference
-Now let's infer a tree under GTR+GAMMA with default parameters: 
+Now let's infer a tree under GTR+GAMMA with default parameters. We will use 2 threads as suggested above, and set a fixed random seed to ensure reproducibility: 
 
 ```
-  raxml-ng --msa test.fa --model GTR+G --prefix T3
+ raxml-ng --msa prim.phy --model GTR+G --prefix T3 --threads 2 --seed 2 
 ```
+
+This command will perform 20 tree searches using 10 random and 10 parsimony-based starting trees, and pick the best-scoring topology:
+```
+Analysis options:
+  run mode: ML tree search
+  start tree(s): random (10) + parsimony (10)
+```
+This default settings is a reasonable choice for many practical cases. However, computational resources permitting, we might want to increase the number of starting trees to explore the tree space more thoroughly: 
+```
+ raxml-ng --msa prim.phy --model GTR+G --prefix T4 --threads 2 --seed 2 --tree pars{25},rand{25}
+```
+Conversely, we can perform a quick-and-dirty search from a single random starting tree using the `--search1` command:
+
+```
+ raxml-ng --search1 --msa prim.phy --model GTR+G --prefix T5 --threads 2 --seed 2 
+```
+Let's compare the results of all three runs:
+```bash
+grep "Final LogLikelihood:" T{3,4,5}.raxml.log
+```
+```
+T3.raxml.log:Final LogLikelihood: -5708.923977
+T4.raxml.log:Final LogLikelihood: -5708.923977
+T5.raxml.log:Final LogLikelihood: -5708.979717
+```
+This looks quite good: likelihood surface seems to have a clear peak, which we can find regardless of the search parameters. However, `T5` has a slightly worse likelihood, does it mean it has a distinct topology? Let's check it using the old RAxML for now:
+
+```bash
+cat T{3,4}.raxml.mlTrees T5.raxml.bestTree > mltrees
+raxmlHPC-AVX -m GTRGAMMA -f r -z mltrees -n RF
+```
+```
+[...]
+Found 71 trees in File mltrees
+Average relative RF in this set: 0.000000
+Number of unique trees in this tree set: 1
+```
+No, in fact all 71 resulting topologies (one per starting tree) are identical, so we can be pretty sure that we found *the* globally optimal ML tree.
+
+However, not all datasets are so well-behaved:
+```bash
+raxml-ng --msa fusob.phy --model GTR+G --prefix T6 --seed 2 --threads 2 --log info
+grep "ML tree search #" T6.raxml.log
+```
+
+```
+[00:00:03] ML tree search #1, logLikelihood: -9974.668088
+[00:00:07] ML tree search #2, logLikelihood: -9974.666644
+[00:00:11] ML tree search #3, logLikelihood: -9974.669417
+[00:00:15] ML tree search #4, logLikelihood: -9974.664855
+[00:00:19] ML tree search #5, logLikelihood: -9974.663779
+[00:00:22] ML tree search #6, logLikelihood: -9974.666906
+[00:00:26] ML tree search #7, logLikelihood: -9974.668155
+[00:00:30] ML tree search #8, logLikelihood: -9974.664340
+[00:00:33] ML tree search #9, logLikelihood: -9974.666937
+[00:00:37] ML tree search #10, logLikelihood: -9974.666388
+[00:00:40] ML tree search #11, logLikelihood: -9980.601114
+[00:00:43] ML tree search #12, logLikelihood: -9974.675123
+[00:00:46] ML tree search #13, logLikelihood: -9980.602470
+[00:00:49] ML tree search #14, logLikelihood: -9974.671637
+[00:00:52] ML tree search #15, logLikelihood: -9980.602668
+[00:00:54] ML tree search #16, logLikelihood: -9980.601182
+[00:00:57] ML tree search #17, logLikelihood: -9974.672801
+[00:01:00] ML tree search #18, logLikelihood: -9974.668668
+[00:01:03] ML tree search #19, logLikelihood: -9974.669997
+[00:01:06] ML tree search #20, logLikelihood: -9980.607281
+```
+Here, we see why it is so important to use multiple starting trees: some searches converged to a local optimum with a much lower likelihood (`-9980.607281` vs. `-9974.669997`).
 
 # Bootstrapping
 
+**NOTE:** As of v. 0.7.0b, RAxML-NG supports only *standard/slow* bootstrap algorithm (`-b` option in RAxML8). It is much slower than *rapid* bootstrapping implemented in RAxML8 (`-x` or `-f a` options), but gives more accurate support values estimates.
+
+RAxML-NG can perform standard non-parametric bootstrap by re-sampling alignment columns and re-inferring tree for each bootstrap replicate MSA:
+```
+  raxml-ng --bootstrap --msa prim.phy --model GTR+G --prefix T7 --seed 2 --threads 2
+```
+By default, RAxML-NG will perform [MRE-based bootstopping test](https://www.liebertpub.com/doi/abs/10.1089/cmb.2009.0179) after every 50 replicates, and terminate once the diagnostic statistics drops below the cutoff value:
+
+```
+  bootstrap replicates: max: 1000 + bootstopping (autoMRE, cutoff: 0.030000)
+[...]
+[00:00:15] Bootstrap tree #50, logLikelihood: -5762.777409
+[00:00:15] Bootstrapping converged after 50 replicates.
+```
+This was fast! Let's manually increase the number of replicates to be on the safe side:
+```
+  raxml-ng --bootstrap --msa prim.phy --model GTR+G --prefix T7 --seed 2 --threads 2 --bs-trees 200
+```
+
+
 # Tree likelihood evaluation
 
-Another standard task is to evaluate trees, i.e., compute the likelihood of a given fixed tree topology by just optimizing model and branch length parameters on that fixed tree. This is frequently needed in model and hypothesis testing :-) 
+Another standard task is to evaluate trees, i.e., compute the likelihood of a given fixed tree topology by just optimizing model and/or branch length parameters on that fixed tree. This is frequently needed in model and hypothesis testing :-) 
 
 The basic option is `--evaluate`
 
@@ -134,6 +222,12 @@ Let's check the results:
   E5.raxml.log:[00:00:00] Tree #1, final logLikelihood: -4069.207897 <- GTR + GAMMA + estimated base freqs
 ```
 
+# Partitioned analysis
+
+
 # Getting the best performance out of RAxML-NG
+## Vectorization
+## Parallelization
+## Site repeats
 
 # Advanced commands
