@@ -411,11 +411,60 @@ E5.raxml.log:AIC score: 11478.005995 / AICc score: 11480.151323 / BIC score: 116
 P1.raxml.log:AIC score: 11446.054521 / AICc score: 11452.075772 / BIC score: 11686.063024
 P2.raxml.log:AIC score: 11451.737617 / AICc score: 11458.260694 / BIC score: 11701.346461
 ```
-The situation is less clear now: `AIC` and `AICc` favor `P1`, whereas `GTR+G+FO` has higher `BIC` score. Unfortunately, there seems to be no general consensus which information criterion is superior, and so the decision whether to use `AIC`, `AICc` or `BIC` is left to the user.
+The situation is less clear now: `AIC` and `AICc` favor `P1`, whereas `GTR+G+FO` has better `BIC` score. Unfortunately, there seems to be no general consensus which information criterion is superior, and so the decision whether to use `AIC`, `AICc` or `BIC` is left to the user.
 
 ## Branch length linkage
+You might have noticed that there is an extra parameter called `Speed` estimated for each partition:
+```
+Optimized model parameters:
+
+   Partition 0: NADH4
+   Speed (ML): 1.045481
+[..]
+   Partition 1: tRNA
+   Speed (ML): 0.505287
+[..]
+   Partition 2: NADH5
+   Speed (ML): 1.216009
+```
+What does it mean? In partitioned analyses, there are three common ways to estimate branch lengths (sometimes called *branch linkage* modes):
+
+- **linked**: all partitions share a common set of (global) branch lengths. This is the simplest model with fewest parameters (`#branches`). However, it is often considered too unrealistic, since it is known that genes (or genome regions) evolve at different speeds.
+- **unlinked**: each partition has its own, independent set of branch lengths. This model allows for the highest flexibility, but it also introduces a huge number of free parameters (`#branches * #partitions`), which makes it prone to overfitting.
+- **scaled** (**proportional**): a global set of branch lengths is estimated like in `linked` mode,  but each partition has an individual scaling factor; per-partition branch lengths are obtained by multiplying the global branch lengths with these individual scalers. This approach is a compromise that allows to model distinct evolutionary rates across partitions while introducing only a moderate number of free parameters (`#branches + #partitions`).
+
+RAxML-NG supports all three branch linkage modes described above; they can be set using the `--brlen` option. 
+A recent [simulation study by Duchêne et al.](https://www.biorxiv.org/content/biorxiv/early/2018/11/09/467449.full.pdf) shows that `scaled` branch linkage mode the best fit for most typical datasets, confirming the intuition about its good flexibility/overfitting trade-off. Hence, RAxML-NG uses `scaled` mode for partitioned analyses by default. **Please note, that RAxML 8.x and ExaML use `linked` branch length mode by default, and this should be considered when comparing likelihoods and resulting topologies with RAxML-NG!**
+
+So let's check how `linked` and `unlinked` modes work for our toy datasets:
+```
+raxml-ng --evaluate --msa prim.phy --threads 2 --model prim.part --tree T3.raxml.bestTree --prefix P3 --brlen linked
+```
+```
+raxml-ng --evaluate --msa prim.phy --threads 2 --model prim.part --tree T3.raxml.bestTree --prefix P4 --brlen unlinked
+```
+As could be expected, more complex modes yield better likelihood scores (`unlinked` > `scaled` > `linked`):
+```
+$ grep logLikelihood {P1,P3,P4}.raxml.log
+```
+```
+P1.raxml.log:[00:00:00] Tree #1, final logLikelihood: -5673.027260 <- scaled
+P3.raxml.log:[00:00:00] Tree #1, final logLikelihood: -5678.429054 <- linked
+P4.raxml.log:[00:00:00] Tree #1, final logLikelihood: -5648.348677 <- unlinked
+```
+However, the difference is not always large enough to justify additional parameters:
+```
+grep "AIC score" {P1,P3,P4}.raxml.log
+```
+```
+P1.raxml.log:AIC score: 11446.054521 / AICc score: 11452.075772 / BIC score: 11686.063024  <- scaled
+P3.raxml.log:AIC score: 11452.858107 / AICc score: 11458.398743 / BIC score: 11683.266270  <- linked
+P4.raxml.log:AIC score: 11476.697354 / AICc score: 11496.994752 / BIC score: 11908.712661  <- unlinked
+```
+Once again, we have disagreement between `AIC(c)` and `BIC`, which choose `scaled` und `linked` branch length modes, respectively. However, all three criteria exclude `unlinked` mode.
 
 ## Tree search with partitioned models
+
 
 
 # Other commands
