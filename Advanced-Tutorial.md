@@ -1,5 +1,5 @@
-* [Intro](https://github.com/amkozlov/raxml-ng/wiki/Tutorial#intro)
-* [Getting help](https://github.com/amkozlov/raxml-ng/wiki/Tutorial#getting-help)
+* [Checkpointing](https://github.com/amkozlov/raxml-ng/wiki/Tutorial#getting-help)
+* [Terraces](https://github.com/amkozlov/raxml-ng/wiki/Tutorial#getting-help)
 
 # Intro
 
