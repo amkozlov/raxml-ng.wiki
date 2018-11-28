@@ -330,6 +330,92 @@ As we can see, the `GTR+G+FO` model scores best according to all three criteria 
 This example illustrates the importance of formal model selection. In practice, one should use specialized tools such as ModelTest-NG, IQTree/ModelFinder or PartitionFinder for this task. 
 
 # Partitioned analysis
-So far, we always used single evolutionary model for all alignment sites. This is rather unrealistic biologically, since different genes and/or codon positions typically exhibit distinct substitution patterns. Therefore, it is common to divide alignment sites into subsets or *partitions*, which can be assigned individual evolutionary models. 
+So far, we always used single evolutionary model for all alignment sites. This is rather unrealistic biologically, since different genes and/or codon positions typically exhibit distinct substitution patterns. Therefore, it is common to divide alignment sites into subsets or *partitions*, which can be assigned individual evolutionary models. In the simplest case, we can assign identical *models* for all partitions, but allow independent *model parameter* estimates:
+
+```
+$ cat prim.part 
+GTR+G+FO, NADH4=1-504
+GTR+G+FO, tRNA=505-656
+GTR+G+FO, NADH5=657-898
+```
+Partition file format is similar to RAxML 8.x and ExaML. Each line defines a partition, and contains evolutionary model specification, partition name and alignment site range(s). **An important difference to RAxML/ExaML: rate heterogeneity has to be defined for each partition individually, i.e. we specify `GTR+G` for every partition with GAMMA model instead of using a global `-m GTRGAMMA` switch on the command line**.
+
+A more sophisticated example where we use different substitution matrices and rate heterogeneity models, and also split first gene by codon position:
+```
+$ cat prim2.part 
+GTR+G+FO, NADH4=1-504/3,2-504/3
+JC+I, tRNA=505-656
+GTR+R4+FC, NADH5=657-898
+HKY, NADH4p3=3-504/3
+```
+## Likelihood evaluation with partitioned models
+
+Now let's try to evaluate likelihood on a fixed tree topology like in the previous section, but now using a partitioned model (we will also increase log verbosity to see estimated parameter values):
+
+```
+raxml-ng --evaluate --msa prim.phy --threads 2 --model prim.part --tree T3.raxml.bestTree --prefix P1 -log verbose
+```
+```
+Optimized model parameters:
+
+   Partition 0: NADH4
+   Speed (ML): 1.045481
+   Rate heterogeneity: GAMMA (4 cats, mean),  alpha: 0.320532 (ML),  weights&rates: (0.250000,0.007108) (0.250000,0.120533) (0.250000,0.628725) (0.250000,3.243634) 
+   Base frequencies (ML): 0.347608 0.343620 0.074289 0.234483 
+   Substitution rates (ML): 1.110014 16.895228 0.903118 0.001000 11.861976 1.000000 
+
+   Partition 1: tRNA
+   Speed (ML): 0.505287
+   Rate heterogeneity: GAMMA (4 cats, mean),  alpha: 0.300774 (ML),  weights&rates: (0.250000,0.005358) (0.250000,0.105097) (0.250000,0.597100) (0.250000,3.292444) 
+   Base frequencies (ML): 0.362527 0.230093 0.151307 0.256073 
+   Substitution rates (ML): 66.393654 308.024274 43.477166 37.411363 671.608883 1.000000 
+
+   Partition 2: NADH5
+   Speed (ML): 1.216009
+   Rate heterogeneity: GAMMA (4 cats, mean),  alpha: 0.614255 (ML),  weights&rates: (0.250000,0.056061) (0.250000,0.320104) (0.250000,0.888421) (0.250000,2.735414) 
+   Base frequencies (ML): 0.360963 0.322304 0.061324 0.255409 
+   Substitution rates (ML): 67.157660 1000.000000 56.903929 148.358484 530.324413 1.000000 
+```
+As we can see from the output above, even though we assigned `GTR+G+FO` model to all three partitions, each of them got independent estimates of parameter values (alpha parameter of GAMMA distribution, base frequencies, and GTR substitution rates).
+
+Let's repeat the evaluation under the 2nd partition scheme:
+
+```
+raxml-ng --evaluate --msa prim.phy --threads 2 --model prim2.part --tree T3.raxml.bestTree --prefix P2 -log verbose
+```
+
+and compare the likelihoods of `P2` vs. `P1` vs. single `GTR+G+FO` model: 
+```
+grep logLikelihood {E5,P1,P2}.raxml.log
+````
+```
+E5.raxml.log:[00:00:00] Tree #1, final logLikelihood: -5709.002997
+P1.raxml.log:[00:00:00] Tree #1, final logLikelihood: -5673.027260
+P2.raxml.log:[00:00:00] Tree #1, final logLikelihood: -5673.868809
+```
+So `P1` has the best likelihood score, closely followed by `P2`. But both `P1` and `P2` also introduce more free parameters compared to `GTR+G+FO`:
+```
+grep "Free parameters" {E5,P1,P2}.raxml.log
+```
+```
+E5.raxml.log:Free parameters (model + branch lengths): 30
+P1.raxml.log:Free parameters (model + branch lengths): 50
+P2.raxml.log:Free parameters (model + branch lengths): 52
+```
+Hence, we can again use AIC/BIC criteria to assess the trade-off (lower=better):
+```
+grep "AIC score" {E5,P1,P2}.raxml.log
+```
+```
+E5.raxml.log:AIC score: 11478.005995 / AICc score: 11480.151323 / BIC score: 11622.011097
+P1.raxml.log:AIC score: 11446.054521 / AICc score: 11452.075772 / BIC score: 11686.063024
+P2.raxml.log:AIC score: 11451.737617 / AICc score: 11458.260694 / BIC score: 11701.346461
+```
+The situation is less clear now: `AIC` and `AICc` favor `P1`, whereas `GTR+G+FO` has higher `BIC` score. Unfortunately, there seems to be no general consensus which information criterion is superior, and so the decision whether to use `AIC`, `AICc` or `BIC` is left to the user.
+
+## Branch length linkage
+
+## Tree search with partitioned models
+
 
 # Other commands
