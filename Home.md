@@ -3,6 +3,9 @@
   - [MPI version](https://github.com/amkozlov/raxml-ng/wiki/Installation#mpi-enabled-version)
   - [Building from source](https://github.com/amkozlov/raxml-ng/wiki/Installation#building-from-source)
   - [Building development branch](https://github.com/amkozlov/raxml-ng/wiki/Installation#building-development-branch)
+* [**Tutorial**](https://github.com/amkozlov/raxml-ng/wiki/Tutorial)
+  - [Quick start](https://github.com/amkozlov/raxml-ng/wiki/Tutorial)
+  - [Advanced stuff](https://github.com/amkozlov/raxml-ng/wiki/Advanced-Tutorial)
 * [**Input data**](https://github.com/amkozlov/raxml-ng/wiki/Input-data)
   - [Analysis type](https://github.com/amkozlov/raxml-ng/wiki/Input-data#analysis-type)
   - [Multiple sequence alignment](https://github.com/amkozlov/raxml-ng/wiki/Input-data#multiple-sequence-alignment)
@@ -24,4 +27,3 @@
   - [MPI and hybrid MPI/pthreads](https://github.com/amkozlov/raxml-ng/wiki/Parallelization#mpi-and-hybrid-mpipthreads)
   - [Thread pinning](https://github.com/amkozlov/raxml-ng/wiki/Parallelization#thread-pinning)
   - [Vector instructions](https://github.com/amkozlov/raxml-ng/wiki/Parallelization#vector-instructions)
-* Miscellaneous options 
