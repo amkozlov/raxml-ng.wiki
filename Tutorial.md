@@ -4,6 +4,7 @@
 * [Tree inference](https://github.com/amkozlov/raxml-ng/wiki/Tutorial#tree-inference)
 * [Bootstrapping](https://github.com/amkozlov/raxml-ng/wiki/Tutorial#bootstrapping)
 * [Tree likelihood evaluation](https://github.com/amkozlov/raxml-ng/wiki/Tutorial#tree-likelihood-evaluation)
+* [Partitioned analysis](https://github.com/amkozlov/raxml-ng/wiki/Tutorial#partitioned-analysis)
 * [Other commands]()
 
 # Intro
@@ -326,9 +327,9 @@ E5.raxml.log:AIC score: 11478.005995 / AICc score: 11480.151323 / BIC score: 116
 E6.raxml.log:AIC score: 11482.017308 / AICc score: 11484.940742 / BIC score: 11650.023260  <- GTR+R4+FO
 ```
 As we can see, the `GTR+G+FO` model scores best according to all three criteria evaluated, even though it yields lower likelihood than `GTR+R4+FO`.
-This examples illustrates the importance of formal model selection. In practice, one should use specialized tools such as ModelTest-NG, IQTree/ModelFinder or PartitionFinder for this task. 
+This example illustrates the importance of formal model selection. In practice, one should use specialized tools such as ModelTest-NG, IQTree/ModelFinder or PartitionFinder for this task. 
 
 # Partitioned analysis
-
+So far, we always used single evolutionary model for all alignment sites. This is rather unrealistic biologically, since different genes and/or codon positions typically exhibit distinct substitution patterns. Therefore, it is common to divide alignment sites into subsets or *partitions*, which can be assigned individual evolutionary models. 
 
 # Other commands
