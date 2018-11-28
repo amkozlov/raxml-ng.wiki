@@ -436,16 +436,16 @@ What does it mean? In partitioned analyses, there are three common ways to estim
 RAxML-NG supports all three branch linkage modes described above; they can be set using the `--brlen` option. 
 A recent [simulation study by Duchêne et al.](https://www.biorxiv.org/content/biorxiv/early/2018/11/09/467449.full.pdf) shows that `scaled` branch linkage mode the best fit for most typical datasets, confirming the intuition about its good flexibility/overfitting trade-off. Hence, RAxML-NG uses `scaled` mode for partitioned analyses by default. **Please note, that RAxML 8.x and ExaML use `linked` branch length mode by default, and this should be considered when comparing likelihoods and resulting topologies with RAxML-NG!**
 
-So let's check how `linked` and `unlinked` modes work for our toy datasets:
+So let's check how `linked` and `unlinked` models work for our toy dataset:
 ```
 raxml-ng --evaluate --msa prim.phy --threads 2 --model prim.part --tree T3.raxml.bestTree --prefix P3 --brlen linked
 ```
 ```
 raxml-ng --evaluate --msa prim.phy --threads 2 --model prim.part --tree T3.raxml.bestTree --prefix P4 --brlen unlinked
 ```
-As could be expected, more complex modes yield better likelihood scores (`unlinked` > `scaled` > `linked`):
+As could be expected, more complex models yield better likelihood scores (`unlinked` > `scaled` > `linked`):
 ```
-$ grep logLikelihood {P1,P3,P4}.raxml.log
+grep logLikelihood {P1,P3,P4}.raxml.log
 ```
 ```
 P1.raxml.log:[00:00:00] Tree #1, final logLikelihood: -5673.027260 <- scaled
@@ -461,10 +461,30 @@ P1.raxml.log:AIC score: 11446.054521 / AICc score: 11452.075772 / BIC score: 116
 P3.raxml.log:AIC score: 11452.858107 / AICc score: 11458.398743 / BIC score: 11683.266270  <- linked
 P4.raxml.log:AIC score: 11476.697354 / AICc score: 11496.994752 / BIC score: 11908.712661  <- unlinked
 ```
-Once again, we have disagreement between `AIC(c)` and `BIC`, which choose `scaled` und `linked` branch length modes, respectively. However, all three criteria exclude `unlinked` mode.
+Once again, we have disagreement between `AIC(c)` and `BIC`, which choose `scaled` und `linked` branch length models, respectively. However, all three criteria exclude the extremely parameter-rich `unlinked` model.
 
 ## Tree search with partitioned models
+In the previous subsection, we used partitioned models to re-evaluate likelihood of the ML tree obtained under the `GTR+G` model. But what if we re-run tree search from scratch under partitioned model, will it change the resulting likelihoods and/or topology?
 
-
+```
+raxml-ng --msa prim.phy --model prim.part --prefix P5 --threads 2 --seed 2 --brlen scaled
+```
+```
+raxml-ng --msa prim.phy --model prim.part --prefix P6 --threads 2 --seed 2 --brlen linked
+```
+```
+raxml-ng --msa prim.phy --model prim.part --prefix P7 --threads 2 --seed 2 --brlen unlinked
+```
+Checking the new likelihood scores
+```
+grep "Final LogLikelihood" {P5,P6,P7}.raxml.log
+```
+```
+P5.raxml.log:Final LogLikelihood: -5672.951995
+P6.raxml.log:Final LogLikelihood: -5678.301081
+P7.raxml.log:Final LogLikelihood: -5648.204296
+```
+shows that they are essentially the same as the "old" values obtained on the `T3` topology. Moreover, all three partitioned runs converged to the same ML tree topology as the unpartitioned `T3` run.
 
 # Other commands
+## Terraces
