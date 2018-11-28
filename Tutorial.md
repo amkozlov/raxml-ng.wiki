@@ -245,7 +245,7 @@ T13.raxml.support
 ```
 using some tree viewer.  
 
-**Beware** of the branch support visualization issues [https://academic.oup.com/mbe/article/34/6/1535/3077051] that can arise with the NEWICK format!!!
+**Beware** of the [branch support visualization issues](https://academic.oup.com/mbe/article/34/6/1535/3077051) that can arise with the NEWICK format!!!
 
 Alternatively, we can compute so-called *Transfer Bootstrap Expectation* support metric [(Lemoine et al. 2018)](https://www.nature.com/articles/s41586-018-0043-0), which is supposedly more appropriate for very large trees: 
 ```
@@ -281,34 +281,52 @@ Let's do some small tests that also show how the likelihood improves as we add m
 
 Let's first evaluate it under the most simple model, Jukes-Cantor (JC):
 ```
-  raxml-ng --evaluate --msa test.fa --threads 1 --model JC --tree T9.raxml.bestTree --prefix E1
+raxml-ng --evaluate --msa prim.phy --threads 2 --model JC --tree T3.raxml.bestTree --prefix E1
 ```  
 Now, let's add rate heterogeneity to this: 
 ```
-  raxml-ng --evaluate --msa test.fa --threads 1 --model JC+G -tree T9.raxml.bestTree --prefix E2
+raxml-ng --evaluate --msa prim.phy --threads 2 --model JC+G --tree T3.raxml.bestTree --prefix E2
 ``` 
 Now let's take a simple GTR model (without rate heterogeneity):
 ```
-  raxml-ng --evaluate --msa test.fa --threads 1 --model GTR --tree T9.raxml.bestTree --prefix E3
+raxml-ng --evaluate --msa prim.phy --threads 2 --model GTR --tree T3.raxml.bestTree --prefix E3
 ```  
 GTR with the Gamma model of rate heterogeneity, but empirical base frequencies:  
 ```  
-  raxml-ng --evaluate --msa test.fa --threads 1 --model GTR+G+FC --tree T9.raxml.bestTree --prefix E4
+raxml-ng --evaluate --msa prim.phy --threads 2 --model GTR+G+FC --tree T3.raxml.bestTree --prefix E4
 ```  
-
-And now also doing a ML estimate of the base frequencies. How many more free parameters do we get?.  
+And now also doing a ML estimate of the base frequencies:
 ```  
-  raxml-ng --evaluate --msa test.fa --threads 1 --model GTR+G+FO --tree T9.raxml.bestTree --prefix E5
+raxml-ng --evaluate --msa prim.phy --threads 2 --model GTR+G+FO --tree T3.raxml.bestTree --prefix E5
 ```
+Finally, using 4 free rates instead of GAMMA-distributed rates:
+```  
+raxml-ng --evaluate --msa prim.phy --threads 2 --model GTR+R4+FO --tree T3.raxml.bestTree --prefix E6
+```
+
 Let's check the results: 
 ```
-  grep logLikelihood E*.raxml.log
-  E1.raxml.log:[00:00:00] Tree #1, final logLikelihood: -4444.084375 <- JC
-  E2.raxml.log:[00:00:00] Tree #1, final logLikelihood: -4270.170317 <- JC+GAMMA 
-  E3.raxml.log:[00:00:00] Tree #1, final logLikelihood: -4280.099457 <- GTR
-  E4.raxml.log:[00:00:00] Tree #1, final logLikelihood: -4075.205410 <- GTR + GAMMA + empirical base freqs
-  E5.raxml.log:[00:00:00] Tree #1, final logLikelihood: -4069.207897 <- GTR + GAMMA + estimated base freqs
+$  grep logLikelihood E*.raxml.log
+E1.raxml.log:[00:00:00] Tree #1, final logLikelihood: -6424.203056 <- JC 
+E2.raxml.log:[00:00:00] Tree #1, final logLikelihood: -6272.469063 <- JC+GAMMA
+E3.raxml.log:[00:00:00] Tree #1, final logLikelihood: -5934.158958 <- GTR
+E4.raxml.log:[00:00:00] Tree #1, final logLikelihood: -5719.408956 <- GTR + GAMMA + empirical base freqs
+E5.raxml.log:[00:00:00] Tree #1, final logLikelihood: -5709.002997 <- GTR + GAMMA + estimated base freqs
+E6.raxml.log:[00:00:01] Tree #1, final logLikelihood: -5706.008654 <- GTR + FreeRate + estimated base freqs
 ```
+Not surprisingly, models with more free parameters yield better likelihood scores. However, it does not mean that we should always use the most parameter-rich model. Instead, it is common to use information theoretical criteria such as 
+AIC or BIC to penalize parameter-rich models and thereby avoid overfitting (lower=better):
+```
+grep "AIC score" E*.raxml.log
+E1.raxml.log:AIC score: 12890.406112 / AICc score: 12891.460907 / BIC score: 12991.209684
+E2.raxml.log:AIC score: 12588.938126 / AICc score: 12590.094698 / BIC score: 12694.541868
+E3.raxml.log:AIC score: 11926.317917 / AICc score: 11928.322525 / BIC score: 12065.522849
+E4.raxml.log:AIC score: 11498.817912 / AICc score: 11500.963241 / BIC score: 11642.823014
+E5.raxml.log:AIC score: 11478.005995 / AICc score: 11480.151323 / BIC score: 11622.011097
+E6.raxml.log:AIC score: 11482.017308 / AICc score: 11484.940742 / BIC score: 11650.023260
+```
+As we can see, the `GTR+G+FO` model scores best according to all three criteria evaluated, even though it yields lower likelihood than `GTR+R4+FO`.
+This examples illustrates the importance of formal model selection. In practice, one should use specialized tools such as ModelTest-NG, IQTree/ModelFinder or PartitionFinder for this task. 
 
 # Partitioned analysis
 
