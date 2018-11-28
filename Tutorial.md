@@ -1,10 +1,10 @@
 * [Intro](https://github.com/amkozlov/raxml-ng/wiki/Tutorial#intro)
-* [Getting help]()
-* [Preparing the alignment]()
-* [Tree inference]()
-* [Bootstrapping]()
-* [Tree likelihood evaluation]()
-* [Advanced commands]()
+* [Getting help](https://github.com/amkozlov/raxml-ng/wiki/Tutorial#getting-help)
+* [Preparing the alignment](https://github.com/amkozlov/raxml-ng/wiki/Tutorial#preparing-the-alignment)
+* [Tree inference](https://github.com/amkozlov/raxml-ng/wiki/Tutorial#tree-inference)
+* [Bootstrapping](https://github.com/amkozlov/raxml-ng/wiki/Tutorial#bootstrapping)
+* [Tree likelihood evaluation](https://github.com/amkozlov/raxml-ng/wiki/Tutorial#tree-likelihood-evaluation)
+* [Other commands]()
 
 # Intro
 RAxML-NG replaces standard RAxML as well as the corresponding supercomputer version ExaML. So RAxML-NG is one single code base that scales from the laptop to the supercomputer. RAxML-NG does not (yet) support all options of standard RAxML, only the most important and frequently used ones. Some options are now implemented as stand-alone tools, e.g. [phylogenetic placement (EPA)](https://github.com/Pbdas/epa-ng).
@@ -116,8 +116,8 @@ T5.raxml.log:Final LogLikelihood: -5708.979717
 This looks quite good: likelihood surface seems to have a clear peak, which we can find regardless of the search parameters. However, `T5` has a slightly worse likelihood, does it mean it has a distinct topology? Let's check it using the old RAxML for now:
 
 ```bash
-cat T{3,4}.raxml.mlTrees T5.raxml.bestTree > mltrees
-raxmlHPC-AVX -m GTRGAMMA -f r -z mltrees -n RF
+$ cat T{3,4}.raxml.mlTrees T5.raxml.bestTree > mltrees
+$ raxmlHPC-AVX -m GTRGAMMA -f r -z mltrees -n RF
 ```
 ```
 [...]
@@ -129,8 +129,8 @@ No, in fact all 71 resulting topologies (one per starting tree) are identical, s
 
 However, not all datasets are so well-behaved:
 ```bash
-raxml-ng --msa fusob.phy --model GTR+G --prefix T6 --seed 2 --threads 2
-grep "ML tree search #" T6.raxml.log
+$ raxml-ng --msa fusob.phy --model GTR+G --prefix T6 --seed 2 --threads 2
+$ grep "ML tree search #" T6.raxml.log
 ```
 
 ```
@@ -161,9 +161,11 @@ Here, we see why it is so important to use multiple starting trees: some searche
 
 **NOTE:** As of v. 0.7.0b, RAxML-NG supports only *standard/slow* bootstrap algorithm (`-b` option in RAxML8). It is much slower than *rapid* bootstrapping implemented in RAxML8 (`-x` or `-f a` options), but gives more accurate support values estimates.
 
+## Inferring bootstrap trees
+
 RAxML-NG can perform standard non-parametric bootstrap by re-sampling alignment columns and re-inferring tree for each bootstrap replicate MSA:
 ```
-  raxml-ng --bootstrap --msa prim.phy --model GTR+G --prefix T7 --seed 2 --threads 2
+raxml-ng --bootstrap --msa prim.phy --model GTR+G --prefix T7 --seed 2 --threads 2
 ```
 By default, RAxML-NG will perform [MRE-based bootstopping test](https://www.liebertpub.com/doi/abs/10.1089/cmb.2009.0179) after every 50 replicates, and terminate once the diagnostic statistics drops below the cutoff value:
 
@@ -175,11 +177,11 @@ By default, RAxML-NG will perform [MRE-based bootstopping test](https://www.lieb
 ```
 This was fast! Let's manually increase the number of replicates to be on the safe side:
 ```
-  raxml-ng --bootstrap --msa prim.phy --model GTR+G --prefix T8 --seed 2 --threads 2 --bs-trees 200
+raxml-ng --bootstrap --msa prim.phy --model GTR+G --prefix T8 --seed 2 --threads 2 --bs-trees 200
 ```
 Bootstrap convergence can also be checked post-hoc using the `--bsconverge` command, we can also change the cutoff value to make the test more or less stringent:
 ```
-  raxml-ng --bsconverge --bs-trees T7.raxml.bootstraps --prefix T9 --seed 2 --threads 2 --bs-cutoff 0.01
+ raxml-ng --bsconverge --bs-trees T7.raxml.bootstraps --prefix T9 --seed 2 --threads 2 --bs-cutoff 0.01
 ```
 ```
  # trees        avg WRF       avg WRF in %       # perms: wrf <= 1.00 %     converged?  
@@ -188,7 +190,7 @@ Bootstopping test did not converge after 50 trees
 ```
 As we can see, with 1% cutoff 50 replicates are not enough. What about 200?
 ```
- raxml-ng --bsconverge --bs-trees T8.raxml.bootstraps --prefix T10 --seed 2 --threads 1  --bs-cutoff 0.01
+raxml-ng --bsconverge --bs-trees T8.raxml.bootstraps --prefix T10 --seed 2 --threads 2  --bs-cutoff 0.01
 ```
 ```
  # trees        avg WRF       avg WRF in %       # perms: wrf <= 1.00 %     converged?  
@@ -198,7 +200,72 @@ As we can see, with 1% cutoff 50 replicates are not enough. What about 200?
      200         16.484              0.916                          648        NO
 Bootstopping test did not converge after 200 trees
 ```
-Still no convergence, but weighted RF distance (avg WRF in %) is steadily decreasing as we add more replicates, and now lies below the 1% cutoff for 648 out of 1000 permutations (convergence requirement: >990/1000). Based on this numbers, we can expect convergence under 1% cutoff after 300 or 400 replicates. In practice, however, the default cutoff value of 3% should be sufficient in most cases (see [Pattengale et al., 2010](https://www.liebertpub.com/doi/abs/10.1089/cmb.2009.0179)).
+Still no convergence, but weighted RF distance (avg WRF in %) is steadily decreasing as we add more replicates, and now lies below the 1% cutoff for 648 out of 1000 permutations (convergence requirement: >990/1000). This looks promising, and we can expect convergence after few hundreds replicates. Luckily, bootstraps are independent, thus we can reuse 200 bootstrap trees we have already inferred. So let's add 400 more replicate trees. **It is however important to specify a distinct random seed for the second run, otherwise first 200 trees will be identical to the first batch!**
+
+```
+raxml-ng --bootstrap --msa prim.phy --model GTR+G --prefix T11 --seed 333 --threads 2 --bs-trees 400
+```
+Now, we simply concatenate replicate trees from both runs, and re-assess the convergence:
+
+```
+$ cat T8.raxml.bootstraps T11.raxml.bootstraps > allbootstraps
+$ raxml-ng --bsconverge --bs-trees allbootstraps --prefix T12 --seed 2 --threads 1 --bs-cutoff 0.01
+```
+```
+ # trees        avg WRF       avg WRF in %       # perms: wrf <= 1.00 %     converged?  
+      50          7.400              1.644                            0        NO
+     100         11.702              1.300                          245        NO
+     150         13.960              1.034                          457        NO
+     200         16.484              0.916                          648        NO
+     250         17.410              0.774                          841        NO
+     300         18.900              0.700                          927        NO
+     350         20.060              0.637                          942        NO
+     400         22.076              0.613                          969        NO
+     450         23.856              0.589                          973        NO
+     500         26.164              0.581                          985        NO
+     550         27.844              0.563                          985        NO
+     600         28.462              0.527                          991        YES
+Bootstopping test converged after 600 trees
+```
+Perfect, now we have convergence even with a more stringent cutoff, although we had to conduct 600 replicate searches instead of just 50. On large datasets, this quickly gets very expensive computationally. Hence in practice, the default cutoff value of 3% should be sufficient in most cases (see [Pattengale et al., 2010](https://www.liebertpub.com/doi/abs/10.1089/cmb.2009.0179)).
+
+## Computing branch support
+
+So now, what do we do with the bootstrap trees? We can either summarize them via some sort of consensus tree (strict, majority, majority rule extended, e.g. using standard RAxML or some other tool) or we can map them onto the best-scoring ML tree on the original MSA. It's debatable what might be the best way of doing it, but there seems to be a trend toward mapping the BS support values onto the best-scoring/best-known ML tree, so let's do that. 
+
+We will use the ML tree obtained in the run `T3`: 
+
+```    
+raxml-ng --support --tree T3.raxml.bestTree --bs-trees allbootstraps --prefix T13 --threads 2 
+```  
+
+Now we can actually look at the tree with supports, 
+```
+T13.raxml.support
+```
+using some tree viewer.  
+
+**Beware** of the branch support visualization issues [https://academic.oup.com/mbe/article/34/6/1535/3077051] that can arise with the NEWICK format!!!
+
+Alternatively, we can compute so-called *Transfer Bootstrap Expectation* support metric [(Lemoine et al. 2018)](https://www.nature.com/articles/s41586-018-0043-0), which is supposedly more appropriate for very large trees: 
+```
+raxml-ng --support --tree T3.raxml.bestTree --bs-trees allbootstraps --prefix T14 --threads 2 --bs-metric tbe
+```
+  
+But wait, we could have been lazier: 
+
+```  
+raxml-ng --all --msa prim.phy --model GTR+G --prefix T15 --seed 2 --threads 2 --bs-metric fbp,tbe
+```
+
+This will do all of the above steps (20 ML inferences on the original MSA, inferring bootstrap replicate trees, and drawing support values on the best-scoring tree) with just one command :-) 
+
+```
+$ ls T15.*
+T15.raxml.bestModel  T15.raxml.bestTree    T15.raxml.bootstraps  T15.raxml.log  T15.raxml.mlTrees
+T15.raxml.rba        T15.raxml.startTree   T15.raxml.supportFBP  T15.raxml.supportTBE
+```
+
 
 # Tree likelihood evaluation
 
@@ -246,9 +313,4 @@ Let's check the results:
 # Partitioned analysis
 
 
-# Getting the best performance out of RAxML-NG
-## Vectorization
-## Parallelization
-## Site repeats
-
-# Advanced commands
+# Other commands
