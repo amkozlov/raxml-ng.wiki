@@ -484,7 +484,7 @@ P5.raxml.log:Final LogLikelihood: -5672.951995
 P6.raxml.log:Final LogLikelihood: -5678.301081
 P7.raxml.log:Final LogLikelihood: -5648.204296
 ```
-shows that they are essentially the same as the "old" values obtained on the `T3` topology. Moreover, all three partitioned runs converged to the same ML tree topology as the unpartitioned `T3` run.
+shows that they are almost identical to the "old" values obtained on the `T3` topology. Moreover, all three partitioned runs converged to the same ML tree topology as the unpartitioned `T3` run. Of course, this observation will not hold for all datasets. However, there is some evidence that the choice of DNA substitution models has rather limited influence on the resulting tree topology [Hoff et al. 2016](https://bmcbioinformatics.biomedcentral.com/articles/10.1186/s12859-016-0985-x). This does not mean that we can ignore model selection altogether. But probably we should not worry too much about subtle details such as `AIC(c)` vs. `BIC` conflicts or sample size definition.
 
 # Other commands
 ## Terraces
