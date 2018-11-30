@@ -6,12 +6,30 @@ RAxML-NG supports three levels of parallelism: CPU instruction (vectorization), 
 As of v.0.7.0 beta, RAxML-NG only supports *fine-grained* parallelization across alignment sites. This is the same parallelization approach that has been used in RAxML-PTHREADS and ExaML, and conceptually different from *coarse-grained* parallelization across tree searches or tree moves as implemented in RAxML-MPI or IQTree-MPI, respectively. 
 With fine-grained parallelization, the number of CPU cores that can be efficiently utilized is limited by the alignment "width" (=number of sites). For instance, using 20 cores on a single-gene protein alignment with 300 sites would be suboptimal, and using 100 cores would most probably result in a huge slowdown. In order to prevent the waste of CPU time and energy, RAxML-NG will warn you  -- or, in extreme cases, even refuse to run  -- if you try to assign too few alignment sites per core. 
 
+However, coarse-grained parallelization can be easily emulated with RAxML-NG, [please see instructions below](https://github.com/amkozlov/raxml-ng/wiki/Parallelization#coarse-grained-parallelization-for-short-alignments).
+
 ## Multithreading (pthreads)
 
 By default, RAxML-NG will start as many threads as there are CPU cores available in your system. Most modern CPUs employ so-called *hyperthreading* technology, which makes each *physical* core appear as two *logical* cores to software. For instance, on my laptop with [Intel i7-3520M](https://ark.intel.com/products/64893/Intel-Core-i7-3520M-Processor-4M-Cache-up-to-3-60-GHz-) processor, RAxML-NG will detect 4 (logical) cores and use 4 threads by default, even though this CPU has only 2 physical cores. Hyperthreading can be beneficial for some programs, but **RAxML-NG shows best performance with one thread per physical core**. Thus, I would recommend using the `--threads` option to set the number of threads manually, to be on the safe side.
 
 ## MPI and hybrid MPI/pthreads
-If [compiled with MPI support](https://github.com/amkozlov/raxml-ng/wiki/Installation#mpi-enabled-version), RAxML-NG can leverage multiple compute nodes for a single analysis. Please check your cluster documentation for system-specific instructions for running MPI programs. In MPI-only mode, you should start 1 MPI process *per physical CPU core* (the number of threads will be set to 1 by default). However, in most cases, hybrid MPI/pthreads setup will be more efficient in terms of both runtime and memory consumption. Typically, you would start 1 MPI rank *per compute node*, and 1 thread per physical core (e.g. `--threads 16` for nodes equipped with dual-slot octa-core CPUs). Once again, please consult your cluster documentation to find out how to properly configure a hybrid MPI/pthreads run. **Please note that incorrect configuration can result in extreme slowdowns und hence waste of time and resources!**
+If [compiled with MPI support](https://github.com/amkozlov/raxml-ng/wiki/Installation#mpi-enabled-version), RAxML-NG can leverage multiple compute nodes for a single analysis. Please check your cluster documentation for system-specific instructions for running MPI programs. In MPI-only mode, you should start 1 MPI process *per physical CPU core* (the number of threads will be set to 1 by default). However, in most cases, hybrid MPI/pthreads setup will be more efficient in terms of both runtime and memory consumption. Typically, you would start 1 MPI rank *per compute node*, and 1 thread per physical core (e.g. `--threads 16` for nodes equipped with dual-slot octa-core CPUs). 
+Here is a sample job submission script for our home cluster using 4 nodes * 16 cores:
+
+```bash
+#!/bin/bash
+#SBATCH -N 4
+#SBATCH -B 2:8:1
+#SBATCH --ntasks-per-node=1
+#SBATCH --cpus-per-task=16
+#SBATCH --hint=compute_bound
+#SBATCH -t 08:00:00
+
+raxml-ng-mpi --msa ali.fa --model GTR+G --prefix H1 --threads 16
+```
+
+
+Once again, please consult your cluster documentation to find out how to properly configure a hybrid MPI/pthreads run. **Please note that incorrect configuration can result in extreme slowdowns und hence waste of time and resources!**
 
 ##  Thread pinning
 For attaining optimal performance, it is crucial to ensure that only one RAxML-NG thread is running on each physical CPU core. Usually, operating system can handle thread-to-core assignment automatically. However, some (misconfigured) MPI runtimes tend to pack all threads on a single CPU core, resulting in abysmal performance. To avoid this situation, each thread can be "pinned" to a particular CPU core.   
