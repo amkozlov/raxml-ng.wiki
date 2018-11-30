@@ -111,6 +111,7 @@ Once the job has finished, we can check the likelihoods:
 
 ```
 $ grep "Final LogLikelihood" CT*.raxml.log | sort -k 3 -gr
+
 CT7.raxml.log:Final LogLikelihood: -30621.004116
 CT6.raxml.log:Final LogLikelihood: -30621.537107
 CT2.raxml.log:Final LogLikelihood: -30621.699234
@@ -129,7 +130,7 @@ $ ln -s CT7.raxml.bestTree best.tre
 
 The same trick can be applied to bootstrapping. For simplicity, let's infer `8 * 15 = 120` replicate trees:
 
-```
+```bash
 for i in `seq 1 8`; 
 do
   raxml-ng --bootstrap --msa ali.fa.raxml.rba --bs-trees 15 --prefix CB$i --seed $RANDOM --threads 2 &
