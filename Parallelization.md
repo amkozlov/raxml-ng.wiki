@@ -122,7 +122,7 @@ CT5.raxml.log:Final LogLikelihood: -30623.020351
 CT4.raxml.log:Final LogLikelihood: -30623.378857
 ```
 
-and pick the best-scoring tree (\verb|CT7.raxml.bestTree| in our case):
+and pick the best-scoring tree (`CT7.raxml.bestTree` in our case):
 
 ```
 $ ln -s CT7.raxml.bestTree best.tre
