@@ -14,7 +14,7 @@ This tutorial is partially based on RAxML-NG practical taught by Alexandros Stam
 
 Before you start:
 * Download and install RAxML-NG ([instructions](https://github.com/amkozlov/raxml-ng/wiki/Installation))
-* Download a toy dataset: https://raw.githubusercontent.com/wiki/amkozlov/raxml-ng/images/tutorial.zip
+* Download toy datasets: https://github.com/amkozlov/ng-tutorial
 
 # Getting help 
 If you run RAxML-NG executable without parameters, it will show quick usage help:
