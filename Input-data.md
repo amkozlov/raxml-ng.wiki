@@ -100,7 +100,23 @@ RAxML-NG supports three types of starting trees:
 
 For **random** and **parsimony**, you can specify the number of trees to generate in curly brackets (e.g., `pars{10}` or `rand{20}`). In this case, RAxML-NG will perform multiple tree searches (one per each starting tree), and pick the best-scoring topology as the final ML tree. You can also combine both parsimony and random starting trees in one run, e.g. `--tree pars{10},rand{10}`.
 
-By default, RAxML-NG will use 1 random starting tree (or 20 in the "all-in-one" mode).
+Default number of starting trees depends on RAxML-NG version and command:
+
+**RAxML-NG v0.7.0b**
+
+|     Command            |   Meaning         |
+|------------------------|-------------------|
+| `--search`             | 1 random |
+| `--all`                | 10 random + 10 parsimony |
+
+**RAxML-NG v0.7.0git >= 13.11.2018**
+
+|     Command            |   Meaning         |
+|------------------------|-------------------|
+| `--search`             | 10 random + 10 parsimony |
+| `--search1`            | 1 random |
+| `--all`                | 10 random + 10 parsimony |
+
 
 ## Topological constraint
 Option: `--constraint-tree FILE`
