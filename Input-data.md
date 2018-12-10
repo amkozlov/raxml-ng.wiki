@@ -6,6 +6,7 @@
   - [Branch length linkage](https://github.com/amkozlov/raxml-ng/wiki/Input-data#branch-length-linkage)
 * [Starting tree(s)](https://github.com/amkozlov/raxml-ng/wiki/Input-data#starting-trees)
 * [Topological constraint](https://github.com/amkozlov/raxml-ng/wiki/Input-data#topological-constraint)
+* [Outgroup rooting](https://github.com/amkozlov/raxml-ng/wiki/Input-data#outgroup-rooting)
 * [State encoding & order](https://github.com/amkozlov/raxml-ng/wiki/Input-data#state-encoding--order)
 
 ## Analysis type
@@ -122,6 +123,13 @@ Default number of starting trees depends on RAxML-NG version and command:
 Option: `--constraint-tree FILE`
 
 You can specify a constraint tree to e.g. enforce monophyly of certain groups (equivalent to the `-g` option in RAxML8). If the constraint tree is _comprehensive_ (i.e., it includes all taxa found in the MSA), then RAxML will simply resolve polytomies in the way that maximizes the likelihood. Conversely, if some taxa are missing from the constraint, they will be placed freely in the resulting ML tree.
+
+## Outgroup rooting
+Option: `--outgroup        o1,o2,..,oN`
+
+You can specify an outgroup which RAxML-NG will use to root the inferred ML tree. It can be a single taxon (`--outgroup Human`) or a list of taxa which form a monophyletic group (`--outgroup Human,Chimp,Gorilla`).
+
+*Please note that outgroup rooting is just a drawing option and will not affect tree inference process in any way!*
 
 ## State encoding & order
 
