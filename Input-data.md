@@ -137,5 +137,5 @@ You can specify an outgroup which RAxML-NG will use to root the inferred ML tree
 |---------|-------|
 |DNA      | `A C G T` |
 |PROTEIN  | `A R N D C Q E G H I L K M F P S T W Y V` |
-|MULTISTATE | `0 1 2 3 4 5 6 7 8 9 A B C D E F G H I J K L M N O P Q R S T U V W X Y Z ! \ " # $ % & ' ( ) * + , / : ; < = > @ [ \ ] ^ _ { \| } ~ ` |
+|MULTISTATE | `0 1 2 3 4 5 6 7 8 9 A B C D E F G H I J K L M N O P Q R S T U V W X Y Z ! " # $ % & ' ( ) * + , / : ; < = > @ [ \ ] ^ _ { \| } ~ ` |
 |GENOTYPE (diploid unphased) | `A C G T M R W S Y K` <br> (Meaning: `A/A C/C G/G T/T A/C A/G A/T C/G C/T G/T`) |
