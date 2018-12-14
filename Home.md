@@ -6,6 +6,7 @@
 * [**Tutorial**](https://github.com/amkozlov/raxml-ng/wiki/Tutorial)
   - [Quick start](https://github.com/amkozlov/raxml-ng/wiki/Tutorial)
   - [Advanced stuff](https://github.com/amkozlov/raxml-ng/wiki/Advanced-Tutorial)
+  - [Parallelization](https://github.com/amkozlov/raxml-ng/wiki/Parallelization)
 * [**Input data**](https://github.com/amkozlov/raxml-ng/wiki/Input-data)
   - [Analysis type](https://github.com/amkozlov/raxml-ng/wiki/Input-data#analysis-type)
   - [Multiple sequence alignment](https://github.com/amkozlov/raxml-ng/wiki/Input-data#multiple-sequence-alignment)
