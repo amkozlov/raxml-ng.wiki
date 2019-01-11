@@ -86,10 +86,10 @@ Alternatively, coarse-grained parallelization can be easily emulated by starting
 ```bash
 #!/bin/bash
 #SBATCH -N 1
-#SBATCH -n 1 
+#SBATCH -n 8 
 #SBATCH -B 2:8:1
 #SBATCH --threads-per-core=1
-#SBATCH --cpus-per-task=16
+#SBATCH --cpus-per-task=2
 #SBATCH -t 02:00:00
  
 for i in `seq 1 4`; 
