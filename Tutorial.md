@@ -1,4 +1,4 @@
-**IMPORTANT NOTE**: This tutorial describes the functionality of the latest [dev branch](https://github.com/amkozlov/raxml-ng/wiki/Installation#building-development-branch) (release date >= 21.11.2018)!
+**IMPORTANT NOTE**: This tutorial describes the functionality of the latest [RAxML-NG v. 0.8.0](https://github.com/amkozlov/raxml-ng/releases/tag/0.8.0)!
 
 * [Intro](https://github.com/amkozlov/raxml-ng/wiki/Tutorial#intro)
 * [Getting help](https://github.com/amkozlov/raxml-ng/wiki/Tutorial#getting-help)
@@ -16,14 +16,13 @@ This tutorial is partially based on RAxML-NG practical taught by Alexandros Stam
 
 Before you start:
 * Download and install RAxML-NG ([instructions](https://github.com/amkozlov/raxml-ng/wiki/Installation))
-**NOTE**: Please use dev branch of RAxML-NG for this tutorial: https://github.com/amkozlov/raxml-ng/wiki/Installation#building-development-branch
 * Download toy datasets: https://github.com/amkozlov/ng-tutorial
 
-Check that you have RAxML-NG version released on 21.11.2018 or later:
+Check that you have RAxML-NG version 0.8.0 BETA or later:
 ```
 $ raxml-ng -v
 
-RAxML-NG v. 0.7.0git BETA released on 21.11.2018 by The Exelixis Lab.
+RAxML-NG v. 0.8.0 BETA released on 11.01.2019 by The Exelixis Lab.
 ```
 
 # Getting help 
