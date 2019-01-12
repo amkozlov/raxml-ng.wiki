@@ -29,7 +29,9 @@ RAxML-NG v. 0.8.0 BETA released on 11.01.2019 by The Exelixis Lab.
 If you run RAxML-NG executable without parameters, it will show quick usage help:
 
 ```
-RAxML-NG v. 0.7.0git BETA released on 21.11.2018 by The Exelixis Lab.
+$ raxml-ng
+
+RAxML-NG v. 0.8.0 BETA released on 11.01.2019 by The Exelixis Lab.
 Authors: Alexey Kozlov, Alexandros Stamatakis, Diego Darriba, Tomas Flouri, Benoit Morel.
 Latest version: https://github.com/amkozlov/raxml-ng
 Questions/problems/suggestions? Please visit: https://groups.google.com/forum/#!forum/raxml
@@ -48,13 +50,13 @@ Commands (mutually exclusive):
   --support                                  compute bipartition support for a given reference tree (e.g., best ML tree)
                                              and a set of replicate trees (e.g., from a bootstrap analysis)
   --bsconverge                               test for bootstrapping convergence using autoMRE criterion
+  --bsmsa                                    generate bootstrap replicate MSAs
   --terrace                                  check whether a tree lies on a phylogenetic terrace 
   --check                                    check alignment correctness and remove empty columns/rows
   --parse                                    parse alignment, compress patterns and create binary MSA file
   --start                                    generate parsimony/random starting trees and exit
-  --loglh                                    compute the likelihood of a fixed tree (no model/brlen optimization)
+  --rfdist                                   compute pair-wise Robinson-Foulds (RF) distances between trees
 
-Input and output options:
 [...]
 ```
 More comprehensive documentation is available in [GitHub wiki](https://github.com/amkozlov/raxml-ng/wiki). 
