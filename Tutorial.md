@@ -125,17 +125,19 @@ T3.raxml.log:Final LogLikelihood: -5708.923977
 T4.raxml.log:Final LogLikelihood: -5708.923977
 T5.raxml.log:Final LogLikelihood: -5708.979717
 ```
-This looks quite good: likelihood surface seems to have a clear peak, which we can find regardless of the search parameters. However, `T5` has a slightly worse likelihood, does it mean it has a distinct topology? Let's check it using the old RAxML for now:
+This looks quite good: likelihood surface seems to have a clear peak, which we can find regardless of the search parameters. However, `T5` has a slightly worse likelihood, does it mean it has a distinct topology? We can check this by using the `--rfdist` command to compute the topological Robinson-Foulds (RF) distance between all trees we have inferred:
 
 ```bash
 $ cat T{3,4}.raxml.mlTrees T5.raxml.bestTree > mltrees
-$ raxmlHPC-AVX -m GTRGAMMA -f r -z mltrees -n RF
+$ raxml-ng --rfdist --tree mltrees --prefix RF
 ```
 ```
 [...]
-Found 71 trees in File mltrees
-Average relative RF in this set: 0.000000
-Number of unique trees in this tree set: 1
+Loaded 71 trees with 12 taxa.
+
+Average absolute RF distance in this tree set: 0.000000
+Average relative RF distance in this tree set: 0.000000
+Number of unique topologies in this tree set: 1
 ```
 No, in fact all 71 resulting topologies (one per starting tree) are identical, so we can be pretty sure that we found *the* globally optimal ML tree.
 
@@ -167,11 +169,51 @@ $ grep "ML tree search #" T6.raxml.log
 [00:01:03] ML tree search #19, logLikelihood: -9974.669997
 [00:01:06] ML tree search #20, logLikelihood: -9980.607281
 ```
-Here, we see why it is so important to use multiple starting trees: some searches converged to a local optimum with a much lower likelihood (`-9980.607281` vs. `-9974.669997`).
+Here, we see why it is so important to use multiple starting trees: some searches converged to a local optimum with a much lower likelihood (`-9980.607281` vs. `-9974.669997`). Once again, let's check if the resulting trees differ topologically:
+
+```
+$ raxml-ng --rfdist --tree T6.raxml.mlTrees --prefix RF6
+[...]
+Loaded 20 trees with 38 taxa.
+
+Average absolute RF distance in this tree set: 3.157895
+Average relative RF distance in this tree set: 0.045113
+Number of unique topologies in this tree set: 2
+
+Pairwise RF distances saved to: <...>/RF6.raxml.rfDistances
+```
+
+So we have 2 distinct topologies in our set of 20 inferred trees, which correspond to two distinct likelihood values we observed in the tree search output. Let's look at the individual pairwise RF distances which are printed to the `RF6.raxml.rfDistances` file:
+
+```
+$ cat RF6.raxml.rfDistances
+
+0	1	0	0.000000
+0	2	0	0.000000
+0	3	0	0.000000
+0	4	0	0.000000
+0	5	0	0.000000
+0	6	0	0.000000
+0	7	0	0.000000
+0	8	0	0.000000
+0	9	0	0.000000
+0	10	8	0.114286
+0	11	0	0.000000
+0	12	8	0.114286
+0	13	0	0.000000
+0	14	8	0.114286
+0	15	8	0.114286
+0	16	0	0.000000
+0	17	0	0.000000
+0	18	0	0.000000
+0	19	8	0.114286
+[...]
+```
+As we can see, all 10 searches from the random starting trees (trees 0 to 9) found the best-scoring topology (`RF=0, logL=-9974`), whereas 5 out of 10 searches from a parsimony starting tree converged to a local optimum (`RF = 8, logL = -9980`).
 
 # Bootstrapping
 
-**NOTE:** As of v. 0.7.0b, RAxML-NG supports only *standard/slow* bootstrap algorithm (`-b` option in RAxML8). It is much slower than *rapid* bootstrapping implemented in RAxML8 (`-x` or `-f a` options), but gives more accurate support values estimates.
+**NOTE:** As of v. 0.8.0b, RAxML-NG supports only *standard/slow* bootstrap algorithm (`-b` option in RAxML8). It is much slower than *rapid* bootstrapping implemented in RAxML8 (`-x` or `-f a` options), but gives more accurate support values estimates.
 
 ## Inferring bootstrap trees
 
