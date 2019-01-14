@@ -15,15 +15,16 @@ RAxML-NG supports several types of analysis, which can be selected by specifying
 
 |    Command     | RAxML 8.x<br>equivalent |  Meaning  |
 |----------------|:-----------------------:|-----------|
-| `--search`     | `-f d` | Run topology search to find the best-scoring ML tree (**default**) |
-| `--evaluate`   | `-f e` | Optimize model parameters and/or branch lengths on a fixed tree topology |
-| `--loglh`      | `N/A`  | Compute log-likelihood of a given tree _without_ any optimization.  |
-| `--bootstrap`  | `-b`   | Run non-parametric bootstrap analysis (equivalent to 'slow' bootstrapping in RAxML). Number of bootstrap replicates and other parameters [can be changed with respective options](https://github.com/amkozlov/raxml-ng/wiki/Tuning-model-optimization-and-tree-search#bootstrapping). |
 | `--all`        | `-f a`\*  | Combined tree search and bootstrapping analysis; bootstrap support values will be plotted onto the best-scoring ML tree. |
-| `--support`        | `-f b`  | Compute bipartition support for a given reference tree (e.g., best ML tree)                                 using an existing set of replicate trees (e.g., bootstrap trees obtained with `--bootstrap` option above). Usage:<br> `raxml-ng --support --tree bestML.tree --bs-trees bootstraps.tree`|
+| `--bootstrap`  | `-b`   | Run non-parametric bootstrap analysis (equivalent to 'slow' bootstrapping in RAxML). Number of bootstrap replicates and other parameters [can be changed with respective options](https://github.com/amkozlov/raxml-ng/wiki/Tuning-model-optimization-and-tree-search#bootstrapping). |
 | `--bsconverge`        | `-I`  | A posteriori bootstrap convergence test. Usage:<br> `raxml-ng --bsconverge --bs-trees bootstraps.tree --bs-cutoff 0.03`|
 | `--check`   | `-f c` | Check alignment file and remove any columns consisting entirely of gaps  |
+| `--evaluate`   | `-f e` | Optimize model parameters and/or branch lengths on a fixed tree topology |
+| `--loglh`      | `N/A`  | Compute log-likelihood of a given tree _without_ any optimization.  |
 | `--parse`   | `N/A` | Parse alignment, compress patterns and create binary MSA file  |
+| `--rfdist`     | `-f r` | Compute Robinson-Foulds (RF) distance between trees. Usage:<br> `raxml-ng --rfdist --tree alltrees.nw --prefix RF`|
+| `--search`     | `-f d` | Run topology search to find the best-scoring ML tree (**default**) |
+| `--support`        | `-f b`  | Compute bipartition support for a given reference tree (e.g., best ML tree)                                 using an existing set of replicate trees (e.g., bootstrap trees obtained with `--bootstrap` option above). Usage:<br> `raxml-ng --support --tree bestML.tree --bs-trees bootstraps.tree`|
 | `--start`   | `-y` | Generate parsimony/random starting trees and exit  |
 | `--terrace`   | `N/A` | Check whether a tree lies on a phylogenetic terrace. Usage:<br> `raxml-ng --terrace --tree best.tre --msa ali.fa --model partition.txt`  |
 
