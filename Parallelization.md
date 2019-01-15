@@ -94,18 +94,18 @@ Alternatively, coarse-grained parallelization can be easily emulated by starting
  
 for i in `seq 1 4`; 
 do
-  srun -N 1 -n 1 raxml-ng --search --msa ali.fa.raxml.rba --tree pars{3} --prefix CT$i --seed $RANDOM --threads 2 &
+  srun -N 1 -n 1 --exclusive raxml-ng --search --msa ali.fa.raxml.rba --tree pars{3} --prefix CT$i --seed $RANDOM --threads 2 &
 done
 
 for i in `seq 5 8`; 
 do
-  srun -N 1 -n 1 raxml-ng --search --msa ali.fa.raxml.rba --tree rand{3} --prefix CT$i --seed $RANDOM --threads 2 &
+  srun -N 1 -n 1 --exclusive raxml-ng --search --msa ali.fa.raxml.rba --tree rand{3} --prefix CT$i --seed $RANDOM --threads 2 &
 done
 
 wait
 ```
 
-Of course, this script has to be adapted for your specific cluster configuration and/or job submission system. You can also use `GNU parallel`, or directly start multiple RAxML-NG instances from the command line. **Please pay attention to the ampersand symbol (`&`) at the end of each RAxML-NG command line: it is extremely important here, since if you forget the ampersand all RAxML-NG instances  will run one after another and not in parallel!** 
+Of course, this script has to be adapted for your specific cluster configuration and/or job submission system. You can also use `GNU parallel`, or directly start multiple RAxML-NG instances from the command line. **Please pay attention to the ampersand symbol (`&`) at the end of each RAxML-NG command line: it is extremely important here, since if you forget the ampersand all RAxML-NG instances  will run one after another and not in parallel!** Furthermore, we add `--exclusive` flag to tell `srun` that `raxml-ng` instances must be assigned to *distinct* CPU cores (this is default behavior with some SLURM configurations, but not always).
 
 Once the job has finished, we can check the likelihoods:
 
