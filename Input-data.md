@@ -86,8 +86,8 @@ In case of partitioned analysis, three branch length estimation modes are availa
 
 |     Command            |   Meaning         |
 |------------------------|--------------------|
-| `--brlen linked`       | Branch lengths are identical for all partitions (**default**)|
-| `--brlen scaled`       | Joint branch length estimation with individual per-partition scalers (i.e., branch lengths are proportional) |
+| `--brlen linked`       | Branch lengths are identical for all partitions |
+| `--brlen scaled`       | (**default**) Joint branch length estimation with individual per-partition scalers (i.e., branch lengths are proportional) |
 | `--brlen unlinked`     | Branch lengths are estimated independently for each partition (cf. RAxML `-M` option)|
 
 ## Starting tree(s)
@@ -104,21 +104,11 @@ For **random** and **parsimony**, you can specify the number of trees to generat
 
 Default number of starting trees depends on RAxML-NG version and command:
 
-**RAxML-NG v0.7.0b**
-
-|     Command            |   Meaning         |
-|------------------------|-------------------|
-| `--search`             | 1 random |
-| `--all`                | 10 random + 10 parsimony |
-
-**RAxML-NG v0.7.0git >= 13.11.2018**
-
-|     Command            |   Meaning         |
-|------------------------|-------------------|
-| `--search`             | 10 random + 10 parsimony |
-| `--search1`            | 1 random |
-| `--all`                | 10 random + 10 parsimony |
-
+|     Command            |   v0.8.0 and later       |   v0.7.0 and before |        
+|------------------------|--------------------------|---------------------|
+| `--search`             | 10 random + 10 parsimony | 1 random |
+| `--search1`            | 1 random                 | N/A |
+| `--all`                | 10 random + 10 parsimony | 10 random + 10 parsimony |
 
 ## Topological constraint
 Option: `--constraint-tree FILE`
