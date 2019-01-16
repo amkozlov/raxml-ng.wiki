@@ -19,16 +19,18 @@ Depending on the [type of analysis](https://github.com/amkozlov/raxml-ng/wiki/In
 
 |Filename|Description|
 |--------|-----------|
-|`$PREFIX.raxml.log`| Screen log|
-|`$PREFIX.raxml.rba`| Compressed MSA in binary format (**R**AxML **B**inary **A**lignment) |
-|`$PREFIX.raxml.startTree`| Starting tree(s) used for ML inference|
-|`$PREFIX.raxml.mlTrees`| ML trees for each starting tree |
 |`$PREFIX.raxml.bestTree`| Best-scoring ML tree |
 |`$PREFIX.raxml.bestPartitionTrees`| Best-scoring per-partition ML trees (in `--brlen unlinked` mode) |
 |`$PREFIX.raxml.bestModel`| Optimized model parameters for the best-scoring ML tree |
 |`$PREFIX.raxml.bootstraps`| Trees inferred for each bootstrap replicate |
-|`$PREFIX.raxml.support`| Best-scoring ML tree with bootstrap support values |
+|`$PREFIX.raxml.bootstrapMSA.<REP>.phy`| Bootstrap replicate alignments|
 |`$PREFIX.raxml.ckp`| Checkpoint file (only if RAxML-NG has not finished successfully) |
+|`$PREFIX.raxml.log`| Screen log|
+|`$PREFIX.raxml.mlTrees`| ML trees for each starting tree |
+|`$PREFIX.raxml.rba`| Compressed MSA in binary format (**R**AxML **B**inary **A**lignment) |
+|`$PREFIX.raxml.rfDistances`| Pair-wise RF distances among input trees |
+|`$PREFIX.raxml.startTree`| Starting tree(s) used for ML inference|
+|`$PREFIX.raxml.support`| Best-scoring ML tree with bootstrap support values |
 
 **NOTE**: You can suppress generation of all output files with the `--nofiles` switch. 
 
@@ -38,4 +40,15 @@ By default, RAxML-NG checks whether files with the same `PREFIX` already exist. 
 
 ## Log verbosity 
 
-You can control the amount of information printed to the terminal/log file with the `--log` option. E.g., set `--log INFO` to suppress tree search progress messages, or `--log ERROR` if you want RAxML-NG to be silent.
+You can control the amount of information printed to the terminal/log file with the `--log` option. Following log levels are supported (from least to most verbose):
+
+|   Log level      |Description|
+|------------------|-----------|
+| `--log ERROR`    | Silent (only error messages) |
+| `--log WARNING`  | + Print warnings |
+| `--log RESULT`   | + Print results, e.g. final tree log-likelihood  |
+| `--log INFO`     | + Print additional info, e.g. alignment dimensions and model parameters (**default**) |
+| `--log PROGRESS` | + Print search progress messages |
+| `--log DEBUG`    | + Print *very* verbose diagnostic messages |
+
+
