@@ -20,6 +20,7 @@ RAxML-NG supports several types of analysis, which can be selected by specifying
 | `--all`        | `-f a`\*  | Combined tree search and bootstrapping analysis; bootstrap support values will be plotted onto the best-scoring ML tree. |
 | `--bootstrap`  | `-b`   | Run non-parametric bootstrap analysis (equivalent to 'slow' bootstrapping in RAxML). Number of bootstrap replicates and other parameters [can be changed with respective options](https://github.com/amkozlov/raxml-ng/wiki/Tuning-model-optimization-and-tree-search#bootstrapping). |
 | `--bsconverge`        | `-I`  | A posteriori bootstrap convergence test. Usage:<br> `raxml-ng --bsconverge --bs-trees bootstraps.tree --bs-cutoff 0.03`|
+| `--bsmsa`        | `-f j`  | Generate bootstrap replicate alignments. Usage:<br> `raxml-ng --bsmsa --msa ali.fa --model partition.txt --bs-trees 100`|
 | `--check`   | `-f c` | Check alignment file and remove any columns consisting entirely of gaps  |
 | `--evaluate`   | `-f e` | Optimize model parameters and/or branch lengths on a fixed tree topology |
 | `--loglh`      | `N/A`  | Compute log-likelihood of a given tree _without_ any optimization.  |
