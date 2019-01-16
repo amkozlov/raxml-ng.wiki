@@ -36,7 +36,7 @@ RAxML-NG supports several types of analysis, which can be selected by specifying
 ## Multiple sequence alignment 
 Option: `--msa FILE` _(mandatory)_
 
-RAxML-NG supports alignments in FASTA, non-interleaved PHYLIP and CATG formats.
+RAxML-NG supports alignments in FASTA, PHYLIP and CATG formats.
 
 By default, RAxML-NG will try to automatically detect alignment format based on the file contents. Usually this works just fine, but you can also specify the alignment format explicitly with the `--msa-format` option. 
 
