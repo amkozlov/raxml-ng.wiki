@@ -8,6 +8,8 @@
 * [Topological constraint](https://github.com/amkozlov/raxml-ng/wiki/Input-data#topological-constraint)
 * [Outgroup rooting](https://github.com/amkozlov/raxml-ng/wiki/Input-data#outgroup-rooting)
 * [State encoding & order](https://github.com/amkozlov/raxml-ng/wiki/Input-data#state-encoding--order)
+  - [Defaults](https://github.com/amkozlov/raxml-ng/wiki/Input-data#state-encoding--order)
+  - [User-defined](https://github.com/amkozlov/raxml-ng/wiki/Input-data#state-encoding--order)
 
 ## Analysis type
 
@@ -125,9 +127,45 @@ You can specify an outgroup which RAxML-NG will use to root the inferred ML tree
 
 ## State encoding & order
 
+### Defaults
 |Data type| Order |
 |---------|-------|
 |DNA      | `A C G T` |
 |PROTEIN  | `A R N D C Q E G H I L K M F P S T W Y V` |
 |MULTISTATE | `0 1 2 3 4 5 6 7 8 9 A B C D E F G H I J K L M N O P Q R S T U V W X Y Z ! " # $ % & ' ( ) * + , / : ; < = > @ [ \ ] ^ _ { \| } ~ ` |
 |GENOTYPE (diploid unphased) | `A C G T M R W S Y K` <br> (Meaning: `A/A C/C G/G T/T A/C A/G A/T C/G C/T G/T`) |
+
+### User-defined state encoding
+RAxML-NG allows to define a custom state encoding  -- that is, a mapping between (observed) alignment characters and (internal) model states -- via a file in the format described below. This format supports ambiguities and synonyms. For instance, classical encoding for DNA data can be specified as followed:
+
+```
+19    4
+ACGTURYSWKMBDHVN-.?
+Ade Cyt Gua Thy
+A    1,0,0,0
+C    0,1,0,0
+G    0,0,1,0
+T    0,0,0,1
+U    0,0,0,1
+R    1,0,1,0
+Y    0,1,0,1
+S    0,1,1,0
+W    1,0,0,1
+K    0,0,1,1
+M    1,1,0,0
+B    0,1,1,1
+D    1,0,1,1
+H    1,1,0,1
+V    1,1,1,0
+N    1,1,1,1
+-    1,1,1,1
+.    1,1,1,1
+?    1,1,1,1
+```
+Here, 
+- `line #1`: number of *observed* states (16 + 3 extra gaps) and number of *model* states (4: Adenine, Cytosine, Guanine and Thymine/Uracil)
+- `line #2`: characters used to encode 19 observerd states in the alignment (in arbitrary order)
+- `line #3`: space-separated codes for 4 *model* states, those codes are used for output purposes only
+- `lines #4 to #23`: mapping each observed state to a subset of model states (likelihood vector)
+
+In order to define the custom state encoding, this character mapping file must be used with the `+M` model modifier [see above](https://github.com/amkozlov/raxml-ng/wiki/Input-data#evolutionary-model).
