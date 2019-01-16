@@ -59,7 +59,7 @@ All substitution matrices and modifiers are summarized in the following table:
 | Proportion of <br> invariant sites | `+I` or `+IO` (ML estimate)<br>`+IC` (empirical)<br> `+IU{p}` (user-defined: `p`)
 | Among-site rate <br> heterogeneity model | `+G` (discrete GAMMA with 4 categories, *mean* category rates, ML estimate of alpha) <br>`+GA` (as above, but with *median* category rates) <br>`+Gn` (discrete GAMMA with `n` categories, ML estimate of alpha) <br>`+Gn{a}` (discrete GAMMA with `n` categories and user-defined alpha `a`) <br>`+Rn` (FreeRate with `n` categories, ML estimate of rates and weights) <br>`+Rn{r1/r2/../rn}{w1/w2/../wn}` (FreeRate with `n` categories, user-defined rates `r1 r2 ... rn` and weights `w1 w2 ... wn`)|
 | Ascertainment bias <br> correction | `+ASC_LEWIS` (Lewis' method)<br>`+ASC_FELS{w}` (Felsenstein's method with total number of invariable sites `w`)<br> `+ASC_STAM{w1/w2/../wn}` (Stamatakis' method with per-state invariable site numbers `w1 w2 ... wn`)
-| Custom <br> character-to-state mapping | `+M{statechars}{gapchars}` e.g. `MULTI6_GTR+M{ABCDEF}{X-?}`<br>`+M{statechars}{gapchars}` same as above, but `statechars` are case-insensitive<br> `+M{charmap.txt}` mapping defined in `charmap.txt` file
+| Custom <br> character-to-state mapping | `+M{statechars}{gapchars}` e.g. `MULTI6_GTR+M{ABCDEF}{X-?}`<br>`+Mi{statechars}{gapchars}` same as above, but `statechars` are case-insensitive<br> `+M{charmap.txt}` mapping defined in `charmap.txt` file
 
 
 \* see [libpll wiki](https://github.com/xflouris/libpll/wiki/Substitution-Models) for details & references
