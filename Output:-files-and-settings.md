@@ -47,7 +47,7 @@ You can control the amount of information printed to the terminal/log file with 
 | `--log ERROR`    | Silent (only error messages) |
 | `--log WARNING`  | + Print warnings |
 | `--log RESULT`   | + Print results, e.g. final tree log-likelihood  |
-| `--log INFO`     | + Print additional info, e.g. alignment dimensions and model parameters (**default**) |
+| `--log INFO`     | + Print additional info, e.g. alignment dimensions <br> and model parameters (**default**) |
 | `--log PROGRESS` | + Print search progress messages |
 | `--log DEBUG`    | + Print *very* verbose diagnostic messages |
 
