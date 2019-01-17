@@ -5,7 +5,7 @@
 
 Before you start:
 * Download and install RAxML-NG ([instructions](https://github.com/amkozlov/raxml-ng/wiki/Installation))
-* Download a toy dataset: https://raw.githubusercontent.com/wiki/amkozlov/raxml-ng/images/tutorial.zip
+* Download toy datasets: https://github.com/amkozlov/ng-tutorial
 * Read the [Quick Start Tutorial](https://github.com/amkozlov/raxml-ng/wiki/Tutorial)
 
 # Checkpointing
