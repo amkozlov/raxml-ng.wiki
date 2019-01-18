@@ -110,7 +110,7 @@ Of course, this script has to be adapted for your specific cluster configuration
 Once the job has finished, we can check the likelihoods:
 
 ```
-$ grep "Final LogLikelihood" CT*.raxml.log | sort -k 3 -gr
+$ grep "Final LogLikelihood" CT*.raxml.log | sort -k 3
 
 CT7.raxml.log:Final LogLikelihood: -30621.004116
 CT6.raxml.log:Final LogLikelihood: -30621.537107
