@@ -31,6 +31,8 @@ Depending on the [type of analysis](https://github.com/amkozlov/raxml-ng/wiki/In
 |`$PREFIX.raxml.rfDistances`| Pair-wise RF distances among input trees |
 |`$PREFIX.raxml.startTree`| Starting tree(s) used for ML inference|
 |`$PREFIX.raxml.support`| Best-scoring ML tree with bootstrap support values |
+|`$PREFIX.raxml.terrace`| All trees residing on a terrace (compressed Newick) |
+|`$PREFIX.raxml.terraceNewick`| All trees residing on a terrace (multi-line standard Newick) |
 
 **NOTE**: You can suppress generation of all output files with the `--nofiles` switch. 
 
