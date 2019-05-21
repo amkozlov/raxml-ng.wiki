@@ -19,12 +19,16 @@ Depending on the [type of analysis](https://github.com/amkozlov/raxml-ng/wiki/In
 
 |Filename|Description|
 |--------|-----------|
+|`$PREFIX.raxml.ancestralProbs`| Ancestral state reconstruction (ASR): marginal state probabilities |
+|`$PREFIX.raxml.ancestralStates`| ASR: Reconstructed ancestral sequences |
+|`$PREFIX.raxml.ancestralTree`| ASR: Node-labeled tree |
 |`$PREFIX.raxml.bestTree`| Best-scoring ML tree |
 |`$PREFIX.raxml.bestPartitionTrees`| Best-scoring per-partition ML trees (in `--brlen unlinked` mode) |
 |`$PREFIX.raxml.bestModel`| Optimized model parameters for the best-scoring ML tree |
 |`$PREFIX.raxml.bootstraps`| Trees inferred for each bootstrap replicate |
 |`$PREFIX.raxml.bootstrapMSA.<REP>.phy`| Bootstrap replicate alignments|
 |`$PREFIX.raxml.ckp`| Checkpoint file (only if RAxML-NG has not finished successfully) |
+|`$PREFIX.raxml.consensusTree`| Consensus tree file |
 |`$PREFIX.raxml.log`| Screen log|
 |`$PREFIX.raxml.mlTrees`| ML trees for each starting tree |
 |`$PREFIX.raxml.rba`| Compressed MSA in binary format (**R**AxML **B**inary **A**lignment) |
