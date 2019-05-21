@@ -33,3 +33,8 @@
   - [MPI and hybrid MPI/pthreads](https://github.com/amkozlov/raxml-ng/wiki/Parallelization#mpi-and-hybrid-mpipthreads)
   - [Thread pinning](https://github.com/amkozlov/raxml-ng/wiki/Parallelization#thread-pinning)
   - [Vector instructions](https://github.com/amkozlov/raxml-ng/wiki/Parallelization#vector-instructions)
+* **Advanced commands**
+  - [Topological distance calculation](https://github.com/amkozlov/raxml-ng/wiki/Topological-distance-calculation) 
+  - [Consensus tree building](https://github.com/amkozlov/raxml-ng/wiki/Consensus-tree-building)
+  - [Ancestral state reconstruction](https://github.com/amkozlov/raxml-ng/wiki/Ancestral-state-reconstruction)
+  - [Disabling safety checks](https://github.com/amkozlov/raxml-ng/wiki/Disabling-safety-checks)
