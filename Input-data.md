@@ -18,18 +18,20 @@ RAxML-NG supports several types of analysis, which can be selected by specifying
 |    Command     | RAxML 8.x<br>equivalent |  Meaning  |
 |----------------|:-----------------------:|-----------|
 | `--all`        | `-f a`\*  | Combined tree search and bootstrapping analysis; bootstrap support values will be plotted onto the best-scoring ML tree. |
-| `--bootstrap`  | `-b`   | Run non-parametric bootstrap analysis (equivalent to 'slow' bootstrapping in RAxML). Number of bootstrap replicates and other parameters [can be changed with respective options](https://github.com/amkozlov/raxml-ng/wiki/Tuning-model-optimization-and-tree-search#bootstrapping). |
-| `--bsconverge`        | `-I`  | A posteriori bootstrap convergence test. Usage:<br> `raxml-ng --bsconverge --bs-trees bootstraps.tree --bs-cutoff 0.03`|
-| `--bsmsa`        | `-f j`  | Generate bootstrap replicate alignments. Usage:<br> `raxml-ng --bsmsa --msa ali.fa --model partition.txt --bs-trees 100`|
-| `--check`   | `-f c` | Check alignment file and remove any columns consisting entirely of gaps  |
+| `--ancestral`  | `-f A`  | Marginal ancestral state reconstruction. Usage:<br>`raxml-ng --ancestral --msa ali.phy --tree best.tre --model HKY --prefix ASR` |
+| `--bootstrap`  | `-b`    | Run non-parametric bootstrap analysis (equivalent to 'slow' bootstrapping in RAxML). Number of bootstrap replicates and other parameters [can be changed with respective options](https://github.com/amkozlov/raxml-ng/wiki/Tuning-model-optimization-and-tree-search#bootstrapping). |
+| `--bsconverge` | `-I`   | A posteriori bootstrap convergence test. Usage:<br> `raxml-ng --bsconverge --bs-trees bootstraps.tree --bs-cutoff 0.03`|
+| `--bsmsa`      | `-f j` | Generate bootstrap replicate alignments. Usage:<br> `raxml-ng --bsmsa --msa ali.fa --model partition.txt --bs-trees 100`|
+| `--check`      | `-f c` | Check alignment file and remove any columns consisting entirely of gaps  |
+| `--consense`   | `-J`   | Build a consensus tree. Usage:<br> `raxml-ng --consense MR --tree alltrees.nw --prefix CONS`  |
 | `--evaluate`   | `-f e` | Optimize model parameters and/or branch lengths on a fixed tree topology |
 | `--loglh`      | `N/A`  | Compute log-likelihood of a given tree _without_ any optimization.  |
-| `--parse`   | `N/A` | Parse alignment, compress patterns and create binary MSA file  |
+| `--parse`      | `N/A` | Parse alignment, compress patterns and create binary MSA file  |
 | `--rfdist`     | `-f r` | Compute Robinson-Foulds (RF) distance between trees. Usage:<br> `raxml-ng --rfdist --tree alltrees.nw --prefix RF`|
 | `--search`     | `-f d` | Run topology search to find the best-scoring ML tree (**default**) |
-| `--support`        | `-f b`  | Compute bipartition support for a given reference tree (e.g., best ML tree)                                 using an existing set of replicate trees (e.g., bootstrap trees obtained with `--bootstrap` option above). Usage:<br> `raxml-ng --support --tree bestML.tree --bs-trees bootstraps.tree`|
-| `--start`   | `-y` | Generate parsimony/random starting trees and exit  |
-| `--terrace`   | `N/A` | Check whether a tree lies on a phylogenetic terrace. Usage:<br> `raxml-ng --terrace --tree best.tre --msa ali.fa --model partition.txt`  |
+| `--support`    | `-f b`  | Compute bipartition support for a given reference tree (e.g., best ML tree)                                 using an existing set of replicate trees (e.g., bootstrap trees obtained with `--bootstrap` option above). Usage:<br> `raxml-ng --support --tree bestML.tree --bs-trees bootstraps.tree`|
+| `--start`      | `-y` | Generate parsimony/random starting trees and exit  |
+| `--terrace`    | `N/A` | Check whether a tree lies on a phylogenetic terrace. Usage:<br> `raxml-ng --terrace --tree best.tre --msa ali.fa --model partition.txt`  |
 
 \* Unlike in RAxML 8.x, this command will perform 'slow' bootstrapping procedure.
 
@@ -57,7 +59,7 @@ All substitution matrices and modifiers are summarized in the following table:
 
 |          Modifier      |    Possible values |
 |------------------------|--------------------|
-| Substitution matrix<br>| **DNA data**: `JC`, `K80`, `F81`, `HKY`, `TN93ef`, `TN93`, `K81`, `K81uf`, `TPM2`, `TPM2uf`, `TPM3`, `TPM3uf`, `TIM1`, `TIM1uf`, `TIM2`, `TIM2uf`, `TIM3`, `TIM3uf`,`TVMef`, `TVM`, `SYM`, `GTR`<br> **Protein data***: `Blosum62`, `cpREV`, `Dayhoff`, `DCMut`, `DEN`, `FLU`, `HIVb`,`HIVw`, `JTT`, `JTT-DCMut`, `LG`, `mtART`,`mtMAM`, `mtREV`, `mtZOA`, `PMB`, `rtREV`,`stmtREV`, `VT`, `WAG`, `LG4M` (implies `+G4`), `LG4X` (implies `+R4`), `PROTGTR` <br> **Binary data (0/1)**: `BIN` <br> **Morphological/multistate:** `MULTIx_MK`, `MULTIx_GTR` (where `x` = number of states, e.g.: `MULTI8_MK` for a 8-state model with equal rates) [state encoding](https://github.com/amkozlov/raxml-ng/wiki/Input-data#state-encoding--order) <br> **Unphased diploid genotypes (10 states)**: `GTJC` `GTHKY4` `GTGTR4` `GTGTR` <br> **Fixed user-defined rates**: e.g. `HKY{1.0/2.5}` or `GTR{0.5/2.0/1.0/1.2/0.1/1.0}` or `PROTGTR{rates.txt}`. The rates above define upper triangle of the substitution matrix, e.g. for `GTR` the order is `A-C`, `A-G`, `A-T`, `C-G`, `C-T`, `G-T`|
+| Substitution matrix<br>| **DNA data**: `JC`, `K80`, `F81`, `HKY`, `TN93ef`, `TN93`, `K81`, `K81uf`, `TPM2`, `TPM2uf`, `TPM3`, `TPM3uf`, `TIM1`, `TIM1uf`, `TIM2`, `TIM2uf`, `TIM3`, `TIM3uf`,`TVMef`, `TVM`, `SYM`, `GTR`<br> **Protein data***: `Blosum62`, `cpREV`, `Dayhoff`, `DCMut`, `DEN`, `FLU`, `HIVb`,`HIVw`, `JTT`, `JTT-DCMut`, `LG`, `mtART`,`mtMAM`, `mtREV`, `mtZOA`, `PMB`, `rtREV`,`stmtREV`, `VT`, `WAG`, `LG4M` (implies `+G4`), `LG4X` (implies `+R4`), `PROTGTR` <br> **Binary data (0/1)**: `BIN` <br> **Morphological/multistate:** `MULTIx_MK`, `MULTIx_GTR` (where `x` = number of states, e.g.: `MULTI8_MK` for a 8-state model with equal rates) [state encoding](https://github.com/amkozlov/raxml-ng/wiki/Input-data#state-encoding--order) <br> **Unphased diploid genotypes (10 states)**: `GTJC` `GTHKY4` `GTGTR4` `GTGTR` <br> **User-defined symmetries**: e.g. `DNA010010` (equivalent to `HKY`) or `MULTI5_USERabcdeabcde` <br> **Fixed user-defined rates**: e.g. `HKY{1.0/2.5}` or `GTR{0.5/2.0/1.0/1.2/0.1/1.0}` or `PROTGTR{rates.txt}`. The rates above define upper triangle of the substitution matrix, e.g. for `GTR` the order is `A-C`, `A-G`, `A-T`, `C-G`, `C-T`, `G-T` <br> **PAML format**: e.g. `PROTGTR{paml.txt}` (lower triangle of substitution matrix + equilibrium frequencies in a single text file, [example](http://www.atgc-montpellier.fr/download/datasets/models/lg_LG.PAML.txt)) |
 | Stationary frequencies | `+F` or `+FC` (empirical)<br> `+FO` (ML estimate)<br> `+FE` (equal) <br>`+FU{f1/f2/../fn}` (user-defined: `f1 f2 ... fn`) <br>`+FU{freqs.txt}` (user-defined from file) |
 | Proportion of <br> invariant sites | `+I` or `+IO` (ML estimate)<br>`+IC` (empirical)<br> `+IU{p}` (user-defined: `p`)
 | Among-site rate <br> heterogeneity model | `+G` (discrete GAMMA with 4 categories, *mean* category rates, ML estimate of alpha) <br>`+GA` (as above, but with *median* category rates) <br>`+Gn` (discrete GAMMA with `n` categories, ML estimate of alpha) <br>`+Gn{a}` (discrete GAMMA with `n` categories and user-defined alpha `a`) <br>`+Rn` (FreeRate with `n` categories, ML estimate of rates and weights) <br>`+Rn{r1/r2/../rn}{w1/w2/../wn}` (FreeRate with `n` categories, user-defined rates `r1 r2 ... rn` and weights `w1 w2 ... wn`)|
