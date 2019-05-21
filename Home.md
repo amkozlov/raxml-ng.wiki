@@ -1,3 +1,8 @@
+**Quick Intro & Lab:** https://cme.h-its.org/exelixis/pubs/Krumlov2019_RAxML.pdf
+
+**Tutorial:** https://github.com/amkozlov/raxml-ng/wiki/Tutorial
+
+**Documentation:**
 
 * [**Installation**](https://github.com/amkozlov/raxml-ng/wiki/Installation)
   - [MPI version](https://github.com/amkozlov/raxml-ng/wiki/Installation#mpi-enabled-version)
