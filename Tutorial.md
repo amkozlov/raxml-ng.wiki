@@ -1,4 +1,4 @@
-**IMPORTANT NOTE**: This tutorial describes the functionality of the latest [RAxML-NG v. 0.8.0](https://github.com/amkozlov/raxml-ng/releases/tag/0.8.0)!
+**IMPORTANT NOTE**: This tutorial describes the functionality of [RAxML-NG v. 0.8.0](https://github.com/amkozlov/raxml-ng/releases/tag/0.8.0) and later!
 
 * [Intro](https://github.com/amkozlov/raxml-ng/wiki/Tutorial#intro)
 * [Getting help](https://github.com/amkozlov/raxml-ng/wiki/Tutorial#getting-help)
