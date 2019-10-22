@@ -5,6 +5,13 @@ For most desktop Unix/Linux and macOS systems, the easiest way to install RAxML-
 
 https://github.com/amkozlov/raxml-ng/releases
 
+## Bioconda
+
+RAxML-NG is also available as [bioconda package](https://anaconda.org/bioconda/raxml-ng), to install it just run: 
+```
+ conda install -c bioconda raxml-ng 
+```
+
 ## MPI-enabled version
 
 For clusters/supercomputers, we provide an installation package with pre-built `libpll`, which greatly simplifies the compilation process. 
