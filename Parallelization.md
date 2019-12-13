@@ -80,7 +80,6 @@ and so on. For a small dataset like in the example above, the execution time wil
 # Coarse-grained parallelization for short alignments
 
 > **NEW**: Experimental version of "integrated" coarse-grained parallelization is available [in the coarse branch](https://github.com/amkozlov/raxml-ng/tree/coarse). Use `--workers N` to specify the number of parallel tree searches.
-> Please note that MPI is not supported yet, so for multi-node runs, please use one of the alternatives described below.
 
 If you want to utilize many CPU cores for analyzing a small ("single-gene") alignment, please have a look at our [ParGenes pipeline](https://doi.org/10.1093/bioinformatics/bty839) which implements coarse-grained parallelization and dynamic load balancing. ParGenes is freely available at https://github.com/BenoitMorel/ParGenes.
 
