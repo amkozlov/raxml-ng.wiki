@@ -117,7 +117,7 @@ Default number of starting trees depends on RAxML-NG version and command:
 | `--all`                | 10 random + 10 parsimony | 10 random + 10 parsimony |
 
 ## Topological constraint
-Option: `--constraint-tree FILE`
+Option: `--tree-constraint FILE`
 
 You can specify a constraint tree to e.g. enforce monophyly of certain groups (equivalent to the `-g` option in RAxML8). If the constraint tree is _comprehensive_ (i.e., it includes all taxa found in the MSA), then RAxML will simply resolve polytomies in the way that maximizes the likelihood. Conversely, if some taxa are missing from the constraint, they will be placed freely in the resulting ML tree.
 
