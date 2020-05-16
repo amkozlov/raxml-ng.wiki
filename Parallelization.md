@@ -37,6 +37,18 @@ For attaining optimal performance, it is crucial to ensure that only one RAxML-N
 In RAxML-NG, thread pinning is enabled by default only in hybrid MPI/pthreads mode when 1 MPI rank per node is used.
 You can explicitly enable or disable thread pinning with `--extra thread-pin` and `--extra thread-nopin`, respectively.   
 
+##  Core oversubscription
+A situation when multiple program threads have to share a single CPU core is sometimes called "oversubscription". 
+Since RAxML-NG puts heavy load on CPUs pretty much all the time, core oversubscription is counter-productive and can lead to a *major* (>10x) slowdown. Because we repeatedly observed that oversubcription can go unnoticed by the users, wasting time and energy, we introduced an automatic oversubscription check starting with RAxML-NG version 1.0. If you see the error message   
+```
+ERROR: CPU core oversubscription detected! RAxML-NG will terminate now to avoid wasting resources.
+```
+this might be due to one of the following reasons:
+1. You specified more threads than there are CPU cores in your system -> reduce number of threads 
+2. You are using a shared server and some cores are occupied by other programs -> investigate / reduce number of threads
+3. You are (usually) using a hybrid MPI/pthreads parallelization, and MPI pinned RAxML-NG threads incorrectly -> check your cluster manual and submission script, try to use 1 MPI rank per node, try `--extra thread-pin` / `--extra thread-nopin`
+4. If and only if you excluded the possibilities 1-3 above, this could be a false alarm -> use `--force perf_threads` to disable the oversubscription check, make sure that RAxML-NG runtime is "reasonable", and [please let us know](https://groups.google.com/forum/#!forum/raxml)
+
 ## Vector instructions
 RAxML-NG will automatically detect the best set of vector instructions available on your CPU, and use the respective computational kernels to achieve optimal performance. On modern Intel CPUs, autodetection seems to work pretty well, so most probably you don't need to worry about this. However, you can force RAxML-NG to use a specific set of vector instructions with the `--simd` option, e.g.
 ```
