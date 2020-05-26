@@ -118,12 +118,12 @@ Alternatively, coarse-grained parallelization can be easily emulated by starting
  
 for i in `seq 1 4`; 
 do
-  srun -N 1 -n 1 --exclusive raxml-ng --search --msa ali.fa.raxml.rba --tree pars{3} --prefix CT$i --seed $RANDOM --threads 2 &
+  srun -N 1 -n 1 --exclusive raxml-ng --search --msa ali.fa.raxml.rba --tree pars{3} --prefix CT$i --seed $i --threads 2 &
 done
 
 for i in `seq 5 8`; 
 do
-  srun -N 1 -n 1 --exclusive raxml-ng --search --msa ali.fa.raxml.rba --tree rand{3} --prefix CT$i --seed $RANDOM --threads 2 &
+  srun -N 1 -n 1 --exclusive raxml-ng --search --msa ali.fa.raxml.rba --tree rand{3} --prefix CT$i --seed $i --threads 2 &
 done
 
 wait
@@ -157,7 +157,7 @@ The same trick can be applied to bootstrapping. For simplicity, let's infer `8 *
 ```bash
 for i in `seq 1 8`; 
 do
-  raxml-ng --bootstrap --msa ali.fa.raxml.rba --bs-trees 15 --prefix CB$i --seed $RANDOM --threads 2 &
+  raxml-ng --bootstrap --msa ali.fa.raxml.rba --bs-trees 15 --prefix CB$i --seed $i --threads 2 &
 done
 
 wait
