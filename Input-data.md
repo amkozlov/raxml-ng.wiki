@@ -7,6 +7,7 @@
 * [Starting tree(s)](https://github.com/amkozlov/raxml-ng/wiki/Input-data#starting-trees)
 * [Topological constraint](https://github.com/amkozlov/raxml-ng/wiki/Input-data#topological-constraint)
 * [Outgroup rooting](https://github.com/amkozlov/raxml-ng/wiki/Input-data#outgroup-rooting)
+* [Alignment column weights](https://github.com/amkozlov/raxml-ng/wiki/Input-data#alignment-column-weights)
 * [State encoding & order](https://github.com/amkozlov/raxml-ng/wiki/Input-data#state-encoding--order)
   - [Defaults](https://github.com/amkozlov/raxml-ng/wiki/Input-data#defaults)
   - [User-defined](https://github.com/amkozlov/raxml-ng/wiki/Input-data#user-defined-state-encoding)
@@ -29,7 +30,7 @@ RAxML-NG supports several types of analysis, which can be selected by specifying
 | `--parse`      | `N/A` | Parse alignment, compress patterns and create binary MSA file  |
 | [**`--rfdist`**](https://github.com/amkozlov/raxml-ng/wiki/Topological-distance-calculation)     | `-f r` | Compute Robinson-Foulds (RF) distance between trees. Usage:<br> `raxml-ng --rfdist --tree alltrees.nw --prefix RF`|
 | `--search`     | `-f d` | Run topology search to find the best-scoring ML tree (**default**) |
-| `--sitelh`     | `-f g` | Print per-site log-likelihood values |
+| `--sitelh`     | `-f g` | Print per-site log-likelihood values **(NEW v1.0)** |
 | `--support`    | `-f b`  | Compute bipartition support for a given reference tree (e.g., best ML tree)                                 using an existing set of replicate trees (e.g., bootstrap trees obtained with `--bootstrap` option above). Usage:<br> `raxml-ng --support --tree bestML.tree --bs-trees bootstraps.tree`|
 | `--start`      | `-y` | Generate parsimony/random starting trees and exit  |
 | `--terrace`    | `N/A` | Check whether a tree lies on a phylogenetic terrace. Usage:<br> `raxml-ng --terrace --tree best.tre --msa ali.fa --model partition.txt`  |
@@ -128,6 +129,19 @@ Option: `--outgroup        o1,o2,..,oN`
 You can specify an outgroup which RAxML-NG will use to root the inferred ML tree. It can be a single taxon (`--outgroup Human`) or a list of taxa which form a monophyletic group (`--outgroup Human,Chimp,Gorilla`).
 
 *Please note that outgroup rooting is just a drawing option and will not affect tree inference process in any way!*
+
+## Alignment column weights
+Option: `--site-weights    FILE`   **(NEW v1.0)**
+
+You can specify a text file with (external) alignment column weights, which should be positive integer numbers. For instance, for a 5-column alignment, the weight file could be:
+```
+10 2 4 1 10
+```
+*Before using this option, please make sure you understand how it works!* In particular, it does not *only* multiply per-site log-likelihoods with the corresponding weights. Instead, specifying a weight file above would result in effectively analyzing an expanded alignment which has 1st column duplicated 10 times, 2nd column duplicated 2 times, 3rd column duplicated 4 times etc. So apart from per-site likelihoods, column weights will also affect bootstrap replicate generation, parsimony starting trees, equilibrium state frequencies etc. Please deliberate  whether this treatment makes sense for your data/intended use case.
+
+**NOTE:** This is equivalent of the `-a` option of RAxML 8.x, which also used to work as described above!
+
+**NOTE:** Please always try to normalize site weights to avoid large values (say, >1000), since they can cause numerical problems and reduce speed (e.g., in parsimony computation). 
 
 ## State encoding & order
 
