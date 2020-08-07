@@ -22,12 +22,12 @@ Depending on the [type of analysis](https://github.com/amkozlov/raxml-ng/wiki/In
 |`$PREFIX.raxml.ancestralProbs`| Ancestral state reconstruction (ASR): marginal state probabilities |
 |`$PREFIX.raxml.ancestralStates`| ASR: Reconstructed ancestral sequences |
 |`$PREFIX.raxml.ancestralTree`| ASR: Node-labeled tree |
-|`$PREFIX.raxml.bestTree`| Best-scoring ML tree |
+|`$PREFIX.raxml.bestTree`| Best-scoring ML tree (strictly bifurcating) |
+|`$PREFIX.raxml.bestTreeCollapsed`| Multifurcating version of the best-scoring ML tree. As of `v1.0.0`, only near-zero branches (`<= blmin`) are collapsed. In future releases, this can be extended to include e.g. branches with low support etc. |
 |`$PREFIX.raxml.bestPartitionTrees`| Best-scoring per-partition ML trees (in `--brlen unlinked` mode) |
 |`$PREFIX.raxml.bestModel`| Optimized model parameters for the best-scoring ML tree |
 |`$PREFIX.raxml.bootstraps`| Trees inferred for each bootstrap replicate |
 |`$PREFIX.raxml.bootstrapMSA.<REP>.phy`| Bootstrap replicate alignments|
-|`$PREFIX.raxml.ckp`| Checkpoint file (only if RAxML-NG has not finished successfully) |
 |`$PREFIX.raxml.consensusTree`| Consensus tree file |
 |`$PREFIX.raxml.log`| Screen log|
 |`$PREFIX.raxml.mlTrees`| ML trees for each starting tree |
@@ -39,6 +39,17 @@ Depending on the [type of analysis](https://github.com/amkozlov/raxml-ng/wiki/In
 |`$PREFIX.raxml.terraceNewick`| All trees residing on a terrace (multi-line standard Newick) |
 
 **NOTE**: You can suppress generation of all output files with the `--nofiles` switch. 
+
+In addition, following intermediate files will be created while RAxML-NG is running:
+
+|Filename|Description|
+|--------|-----------|
+|`$PREFIX.raxml.ckp`| Checkpoint file |
+|`$PREFIX.raxml.lastTree.TMP`| Best-scoring ML tree found so far |
+|`$PREFIX.raxml.mlTrees.TMP`| ML trees inferred so far |
+|`$PREFIX.raxml.bootstraps.TMP`| Bootstrap replicate trees inferred so far |
+
+**NOTE**: You can suppress generation of all *intermediate* files (excl. checkpoints) with the `--nofiles interim` switch. Typically, the overhead of writing the intermediate files in negligible, but under certain conditions (lots of small trees, many coarse-parallel searches) disabling it can accelerate inference by a few percent. 
 
 ## Re-running the analysis
 
