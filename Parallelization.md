@@ -11,16 +11,19 @@ For impatient readers: [**How many threads should I use?**](https://github.com/a
 
 
 ## Introduction
-RAxML-NG supports three levels of parallelism: CPU instruction (vectorization), intra-node (multithreading) and inter-node (MPI). Unlike with RAxML/ExaML, single RAxML-NG executable can handle all parallelism levels which can be configured in run-time (MPI support is optional and should be enabled at compile-time). 
+RAxML-NG supports three levels of parallelism: CPU instruction (vectorization), intra-node (multithreading) and inter-node (MPI). 
+Starting with v.1.0.0, RAxML-NG supports both *fine-grained* parallelization across alignment sites (as in RAxML-PTHREADS and ExaML) as well as *coarse-grained* parallelization across tree searches (as in RAxML-MPI).
+Unlike with RAxML/ExaML, single RAxML-NG executable can handle all parallelism levels which can be configured in run-time (MPI support is optional and should be enabled at compile-time). 
 
-As of v.0.9.0, RAxML-NG only supports *fine-grained* parallelization across alignment sites. This is the same parallelization approach that has been used in RAxML-PTHREADS and ExaML, and conceptually different from *coarse-grained* parallelization across tree searches or tree moves as implemented in RAxML-MPI or IQTree-MPI, respectively. 
-With fine-grained parallelization, the number of CPU cores that can be efficiently utilized is limited by the alignment "width" (=number of sites). For instance, using 20 cores on a single-gene protein alignment with 300 sites would be suboptimal, and using 100 cores would most probably result in a huge slowdown. In order to prevent the waste of CPU time and energy, RAxML-NG will warn you  -- or, in extreme cases, even refuse to run  -- if you try to assign too few alignment sites per core. 
+With fine-grained parallelization, the number of CPU cores that can be efficiently utilized is limited by the alignment "width" (=number of sites). For instance, using 20 cores on a single-gene protein alignment with 300 sites would be suboptimal, and using 100 cores would most probably result in a huge slowdown. In order to prevent the waste of CPU time and energy, RAxML-NG will warn you  -- or, in extreme cases, even refuse to run  -- if you try to assign too few alignment sites per core. Moreover, RAxML-NG v1.0.0 and later implements *adaptive parallelization*: by default, it will automatically choose the most efficient parallelization scheme given the specific dataset and analysis parameters.
 
-However, coarse-grained parallelization can be easily emulated with RAxML-NG, [please see instructions below](https://github.com/amkozlov/raxml-ng/wiki/Parallelization#coarse-grained-parallelization-for-short-alignments).
+## Adaptive parallelization
+
+
 
 ## Multithreading (pthreads)
 
-By default, RAxML-NG will start as many threads as there are CPU cores available in your system. Most modern CPUs employ so-called *hyperthreading* technology, which makes each *physical* core appear as two *logical* cores to software. For instance, on my laptop with [Intel i7-3520M](https://ark.intel.com/products/64893/Intel-Core-i7-3520M-Processor-4M-Cache-up-to-3-60-GHz-) processor, RAxML-NG will detect 4 (logical) cores and use 4 threads by default, even though this CPU has only 2 physical cores. Hyperthreading can be beneficial for some programs, but **RAxML-NG shows best performance with one thread per physical core**. Thus, I would recommend using the `--threads` option to set the number of threads manually, to be on the safe side.
+By default, RAxML-NG will try to use as many threads as there are CPU cores available in your system (unless alignment is too short, see above). Most modern CPUs employ so-called *hyperthreading* technology, which makes each *physical* core appear as two *logical* cores to software. For instance, on my laptop with [Intel i7-3520M](https://ark.intel.com/products/64893/Intel-Core-i7-3520M-Processor-4M-Cache-up-to-3-60-GHz-) processor, RAxML-NG will detect 4 (logical) cores and use 4 threads by default, even though this CPU has only 2 physical cores. Hyperthreading can be beneficial for some programs, but **RAxML-NG shows best performance with one thread per physical core**. Thus, I would recommend using the `--threads` option to set the number of threads manually, to be on the safe side.
 
 ## MPI and hybrid MPI/pthreads
 If [compiled with MPI support](https://github.com/amkozlov/raxml-ng/wiki/Installation#mpi-enabled-version), RAxML-NG can leverage multiple compute nodes for a single analysis. Please check your cluster documentation for system-specific instructions for running MPI programs. In MPI-only mode, you should start 1 MPI process *per physical CPU core* (the number of threads will be set to 1 by default). However, in most cases, hybrid MPI/pthreads setup will be more efficient in terms of both runtime and memory consumption. Typically, you would start 1 MPI rank *per compute node*, and 1 thread per physical core (e.g. `--threads 16` for nodes equipped with dual-slot octa-core CPUs). 
@@ -101,76 +104,3 @@ and so on. For a small dataset like in the example above, the execution time wil
 
 # Coarse-grained parallelization for short alignments
 
-> **NEW**: Experimental version of "integrated" coarse-grained parallelization is available [in the coarse branch](https://github.com/amkozlov/raxml-ng/tree/coarse). Use `--workers N` to specify the number of parallel tree searches.
-
-If you want to utilize many CPU cores for analyzing a small ("single-gene") alignment, please have a look at our [ParGenes pipeline](https://doi.org/10.1093/bioinformatics/bty839) which implements coarse-grained parallelization and dynamic load balancing. ParGenes is freely available at https://github.com/BenoitMorel/ParGenes.
-
-Alternatively, coarse-grained parallelization can be easily emulated by starting multiple RAxML-NG instances with distinct random seeds. For instance, let's assume we want to run an "all-in-one" analysis on a dataset described above, and we want to use a server with 16 CPU cores. As we can see from the scaling plots above, fine-grained parallelization across 16 cores is very inefficient for this dataset. We will therefore use fine-grained parallelization with 2 cores per tree search, which means we can run `16 / 2 = 8` RAxML-NG instances in parallel. First, we will infer 24 ML trees, using 12 random and 12 parsimony-based starting trees. Hence, each RAxM-NG instance will run searches from `24 / 8 = 3` starting trees. Here is a sample `SLURM` script for doing this:
-
-```bash
-#!/bin/bash
-#SBATCH -N 1
-#SBATCH -n 8 
-#SBATCH -B 2:8:1
-#SBATCH --threads-per-core=1
-#SBATCH --cpus-per-task=2
-#SBATCH -t 02:00:00
- 
-for i in `seq 1 4`; 
-do
-  srun -N 1 -n 1 --exclusive raxml-ng --search --msa ali.fa.raxml.rba --tree pars{3} --prefix CT$i --seed $i --threads 2 &
-done
-
-for i in `seq 5 8`; 
-do
-  srun -N 1 -n 1 --exclusive raxml-ng --search --msa ali.fa.raxml.rba --tree rand{3} --prefix CT$i --seed $i --threads 2 &
-done
-
-wait
-```
-
-Of course, this script has to be adapted for your specific cluster configuration and/or job submission system. You can also use `GNU parallel`, or directly start multiple RAxML-NG instances from the command line. **Please pay attention to the ampersand symbol (`&`) at the end of each RAxML-NG command line: it is extremely important here, since if you forget the ampersand all RAxML-NG instances  will run one after another and not in parallel!** Furthermore, we add `--exclusive` flag to tell `srun` that `raxml-ng` instances must be assigned to *distinct* CPU cores (this is default behavior with some SLURM configurations, but not always).
-
-Once the job has finished, we can check the likelihoods:
-
-```
-$ grep "Final LogLikelihood" CT*.raxml.log | sort -k 3
-
-CT7.raxml.log:Final LogLikelihood: -30621.004116
-CT6.raxml.log:Final LogLikelihood: -30621.537107
-CT2.raxml.log:Final LogLikelihood: -30621.699234
-CT3.raxml.log:Final LogLikelihood: -30622.534482
-CT1.raxml.log:Final LogLikelihood: -30622.783250
-CT8.raxml.log:Final LogLikelihood: -30623.963471
-CT5.raxml.log:Final LogLikelihood: -30623.020351
-CT4.raxml.log:Final LogLikelihood: -30623.378857
-```
-
-and pick the best-scoring tree (`CT7.raxml.bestTree` in our case):
-
-```
-$ ln -s CT7.raxml.bestTree best.tre
-```
-
-The same trick can be applied to bootstrapping. For simplicity, let's infer `8 * 15 = 120` replicate trees:
-
-```bash
-for i in `seq 1 8`; 
-do
-  raxml-ng --bootstrap --msa ali.fa.raxml.rba --bs-trees 15 --prefix CB$i --seed $i --threads 2 &
-done
-
-wait
-```
-
-Now, we can simply concatenate all replicate tree files (`*.raxml.bootstraps`) and then proceed with bootstrap convergence check and branch support calculation as usual:
-
-```
-$ cat CB*.raxml.bootstraps > allbootstraps
-
-$ raxml-ng --bsconverge --bs-trees allbootstraps --prefix CS --seed 2 --threads 1
-
-$ raxml-ng --support --tree best.tre --bs-trees allbootstraps --prefix CS --threads 1
-```
-
-There are two things to keep in mind when doing this type of coarse-grained parallelization. First, memory consumption  will grow proportionally to the number of RAxML-NG instances running in parallel. That is, in our case, an estimate given by `--parse` command should be multiplied by 8. Second, correct thread allocation (1 thread per CPU core) is crucial for achieving the optimal performance. Hence, we recommend to check thread allocation, e.g. by running `htop` after your first script submission.
