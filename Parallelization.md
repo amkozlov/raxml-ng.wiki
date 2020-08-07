@@ -1,6 +1,7 @@
 For impatient readers: [**How many threads should I use?**](https://github.com/amkozlov/raxml-ng/wiki/Parallelization#so-how-many-threadscores-should-i-use) 
 
 - [Intro](https://github.com/amkozlov/raxml-ng/wiki/Parallelization#introduction)
+- [Adaptive parallelization](https://github.com/amkozlov/raxml-ng/wiki/Parallelization#adaptive-parallelization)
 - [Multithreading](https://github.com/amkozlov/raxml-ng/wiki/Parallelization#multithreading-pthreads)
 - [MPI and hybrid](https://github.com/amkozlov/raxml-ng/wiki/Parallelization#mpi-and-hybrid-mpipthreads)
 - [Thread pinning](https://github.com/amkozlov/raxml-ng/wiki/Parallelization#thread-pinning)
@@ -27,8 +28,8 @@ By default, RAxML-NG will use a set of heuristics to determine the most efficien
 
 Importantly, user remains in full control and can override parallelization settings:
 ```
---threads 16 --workers 1                <-  use *exactly* 16 threads, no coarse-grained parallelization
---threads 16 --workers auto             <-  use *exactly* 16 threads, heuristic will determine number of parallel tree searches 
+--threads 16       --workers 1          <-  use *exactly* 16 threads, no coarse-grained parallelization
+--threads 16       --workers auto       <-  use *exactly* 16 threads, heuristic will determine number of parallel tree searches 
 --threads auto{16} --workers auto{4}    <-  use *at most* 16 threads, *at most* 4 parallel tree searches
 ```
 
