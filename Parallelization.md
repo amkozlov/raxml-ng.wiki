@@ -15,15 +15,28 @@ RAxML-NG supports three levels of parallelism: CPU instruction (vectorization), 
 Starting with v.1.0.0, RAxML-NG supports both *fine-grained* parallelization across alignment sites (as in RAxML-PTHREADS and ExaML) as well as *coarse-grained* parallelization across tree searches (as in RAxML-MPI).
 Unlike with RAxML/ExaML, single RAxML-NG executable can handle all parallelism levels which can be configured in run-time (MPI support is optional and should be enabled at compile-time). 
 
-With fine-grained parallelization, the number of CPU cores that can be efficiently utilized is limited by the alignment "width" (=number of sites). For instance, using 20 cores on a single-gene protein alignment with 300 sites would be suboptimal, and using 100 cores would most probably result in a huge slowdown. In order to prevent the waste of CPU time and energy, RAxML-NG will warn you  -- or, in extreme cases, even refuse to run  -- if you try to assign too few alignment sites per core. Moreover, RAxML-NG v1.0.0 and later implements *adaptive parallelization*: by default, it will automatically choose the most efficient parallelization scheme given the specific dataset and analysis parameters.
+With fine-grained parallelization, the number of CPU cores that can be efficiently utilized is limited by the alignment "width" (=number of sites). For instance, using 20 cores on a single-gene protein alignment with 300 sites would be suboptimal, and using 100 cores would most probably result in a huge slowdown. In order to prevent the waste of CPU time and energy, RAxML-NG will warn you  -- or, in extreme cases, even refuse to run  -- if you try to assign too few alignment sites per core. Moreover, RAxML-NG v1.0.0 and later implements so-called *adaptive parallelization*, which liberates (unexperienced) users from dealing with technical details :)  
 
 ## Adaptive parallelization
 
+By default, RAxML-NG will use a set of heuristics to determine the most efficient parallelization scheme given the specific dataset, analysis parameters and hardware configuration at hand: 
 
+1. For short alignment, RAxML-NG will automatically reduce the number of threads to prevent waste of resources. 
+
+2. If multiple tree inferences are requested (e.g., with `--search` or `--all` command), then RAxML-NG will consider running multiple  searches ("workers") in parallel. It will automatically determine the "reasonable" number of workers based on total number of tree searches, alignment length, available memory, and number of CPU cores.
+
+Importantly, user remains in full control and can override parallelization settings:
+```
+--threads 16 --workers 1                <-  use *exactly* 16 threads, no coarse-grained parallelization
+--threads 16 --workers auto             <-  use *exactly* 16 threads, heuristic will determine number of parallel tree searches 
+--threads auto{16} --workers auto{4}    <-  use *at most* 16 threads, *at most* 4 parallel tree searches
+```
+
+At the moment, adaptive parallelization is based on a static heuristic, which is simple, very fast to compute, and yields reasonable estimates according to our tests. However, if you are willing to invest some effort into manual tuning on your specific dataset and system, you will almost certainly find an even better-performing parallelization setup.
 
 ## Multithreading (pthreads)
 
-By default, RAxML-NG will try to use as many threads as there are CPU cores available in your system (unless alignment is too short, see above). Most modern CPUs employ so-called *hyperthreading* technology, which makes each *physical* core appear as two *logical* cores to software. For instance, on my laptop with [Intel i7-3520M](https://ark.intel.com/products/64893/Intel-Core-i7-3520M-Processor-4M-Cache-up-to-3-60-GHz-) processor, RAxML-NG will detect 4 (logical) cores and use 4 threads by default, even though this CPU has only 2 physical cores. Hyperthreading can be beneficial for some programs, but **RAxML-NG shows best performance with one thread per physical core**. Thus, I would recommend using the `--threads` option to set the number of threads manually, to be on the safe side.
+By default, RAxML-NG will try to use as many threads as there are CPU cores available in your system (unless alignment is too short, see above). Most modern CPUs employ so-called *hyperthreading* technology, which makes each *physical* core appear as two *logical* cores to software. For instance, on my laptop with [Intel i7-3520M](https://ark.intel.com/products/64893/Intel-Core-i7-3520M-Processor-4M-Cache-up-to-3-60-GHz-) processor, RAxML-NG will detect 4 (logical) cores and use 4 threads by default, even though this CPU has only 2 physical cores. Hyperthreading can be beneficial for some programs, but **RAxML-NG shows best performance with one thread per physical core**. Thus, I would recommend using the `--threads` option to set the number of threads manually, to be on the safe side (for short alignments, use `--threads auto{MAX}`).
 
 ## MPI and hybrid MPI/pthreads
 If [compiled with MPI support](https://github.com/amkozlov/raxml-ng/wiki/Installation#mpi-enabled-version), RAxML-NG can leverage multiple compute nodes for a single analysis. Please check your cluster documentation for system-specific instructions for running MPI programs. In MPI-only mode, you should start 1 MPI process *per physical CPU core* (the number of threads will be set to 1 by default). However, in most cases, hybrid MPI/pthreads setup will be more efficient in terms of both runtime and memory consumption. Typically, you would start 1 MPI rank *per compute node*, and 1 thread per physical core (e.g. `--threads 16` for nodes equipped with dual-slot octa-core CPUs). 
