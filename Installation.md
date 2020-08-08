@@ -86,18 +86,6 @@ make
 
 Please see [previous section](https://github.com/amkozlov/raxml-ng/wiki/Installation#building-from-source) for information on dependencies, build options etc.
 
-## Building coarse-grained parallelization branch
-
-If you want to use the latest RAxML-NG features which are not yet available in the released version and/or master branch, you can compile the dev branch as follows:
-
-```
-git clone --recursive -b coarse https://github.com/amkozlov/raxml-ng raxml-ng-coarse
-cd raxml-ng-coarse
-mkdir build && cd build
-cmake ..
-make 
-```
-
 ## Troubleshooting
 **Problem #1:** CMake fails to find the correct GCC version.
 
