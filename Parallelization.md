@@ -118,3 +118,7 @@ and so on. For a small dataset like in the example above, the execution time wil
 
 # Coarse-grained parallelization for short alignments
 
+In many practical scenarios, phylogenetic analysis comprises multiple tree inferences, e.g. ML search from distinct starting trees or using bootstrap replicate MSAs. In such cases, we can alleviate the parallelization bottleneck of the *fine-grained* approach by (additionally) parallelizing across independent tree searches. With RAxML-NG v1.0, using this *coarse-grained* parallelization is as simple as specifying the number of parallel tree searched via the `--worker N` option. Alternatively, you can rely on [adaptive parallelization]((https://github.com/amkozlov/raxml-ng/wiki/Parallelization#adaptive-parallelization) to determine the number of workers automatically.
+
+
+
