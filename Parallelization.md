@@ -118,7 +118,16 @@ and so on. For a small dataset like in the example above, the execution time wil
 
 # Coarse-grained parallelization for short alignments
 
-In many practical scenarios, phylogenetic analysis comprises multiple tree inferences, e.g. ML search from distinct starting trees or using bootstrap replicate MSAs. In such cases, we can alleviate the parallelization bottleneck of the *fine-grained* approach by (additionally) parallelizing across independent tree searches. With RAxML-NG v1.0, using this *coarse-grained* parallelization is as simple as specifying the number of parallel tree searched via the `--worker N` option. Alternatively, you can rely on [adaptive parallelization]((https://github.com/amkozlov/raxml-ng/wiki/Parallelization#adaptive-parallelization) to determine the number of workers automatically.
+In many practical scenarios, phylogenetic analysis comprises multiple tree inferences, e.g. ML search from distinct starting trees or using bootstrap replicate MSAs. In such cases, we can alleviate the parallelization bottleneck of the *fine-grained* approach by (additionally) parallelizing across independent tree searches. With RAxML-NG v1.0, using this *coarse-grained* parallelization is as simple as specifying the number of parallel tree searched via the `--worker N` option. Alternatively, you can rely on [adaptive parallelization](https://github.com/amkozlov/raxml-ng/wiki/Parallelization#adaptive-parallelization) to determine the number of workers automatically.
 
+Below we show results of a small benchmark that demonstrate the benefits of coarse-grained parallelization. We ran the `--search` command with 20 starting trees on a cluster node with 16 CPU cores, using varying number of workers, and measured following runtimes: 
+```
+$ grep "Elapsed time:" *.raxml.log
 
-
+T16_W1.raxml.log:Elapsed time: 2592.910 seconds      <- fine-grained only
+T16_W2.raxml.log:Elapsed time: 1192.487 seconds      <- mixed, 2 workers
+T16_W4.raxml.log:Elapsed time: 891.234 seconds       <- mixed, 4 workers
+T16_W8.raxml.log:Elapsed time: 937.125 seconds       <- mixed, 8 workers
+T16_W16.raxml.log:Elapsed time: 1117.649 seconds     <- coarse-grained only, 16 workers (autodetect) 
+```
+As we can see, using the optimal number of workers (4) yields speedup of ~2.9x compared to the fine-grained parallelization, whereas using the adaptive parallelization heuristic yields a somewhat lower - but still impressive - speedup of >2.3x.
