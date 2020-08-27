@@ -33,7 +33,7 @@ Importantly, user remains in full control and can override parallelization setti
 --threads auto{16} --workers auto{4}    <-  use *at most* 16 threads, *at most* 4 parallel tree searches
 ```
 
-At the moment, adaptive parallelization is based on a static heuristic, which is simple, very fast to compute, and yields reasonable estimates according to our tests. However, if you are willing to invest some effort into manual tuning on your specific dataset and system, you will almost certainly find an even better-performing parallelization setup.
+At the moment, adaptive parallelization is based on a *static* heuristic, which is simple, very fast to compute, and yields reasonable estimates according to our tests. However, if you are willing to invest some effort into manual tuning for your specific dataset and system, you will almost certainly find an even better-performing parallelization setup. Alternatively, please check out our [ParGenes pipelines](https://doi.org/10.1093/bioinformatics/bty839) which implements *dynamic* load-balancing and allows to infer thousands of gene trees with a single command.  
 
 ## Multithreading (pthreads)
 
@@ -124,10 +124,11 @@ Below we show results of a small benchmark that demonstrate the benefits of coar
 ```
 $ grep "Elapsed time:" *.raxml.log
 
-T16_W1.raxml.log:Elapsed time: 2592.910 seconds      <- fine-grained only
-T16_W2.raxml.log:Elapsed time: 1192.487 seconds      <- mixed, 2 workers
-T16_W4.raxml.log:Elapsed time: 891.234 seconds       <- mixed, 4 workers
-T16_W8.raxml.log:Elapsed time: 937.125 seconds       <- mixed, 8 workers
-T16_W16.raxml.log:Elapsed time: 1117.649 seconds     <- coarse-grained only, 16 workers (autodetect) 
+T16_W1.raxml.log:Elapsed time: 2300.131 seconds      <- fine-grained only
+T16_W2.raxml.log:Elapsed time: 1255.979 seconds      <- mixed, 2 workers
+T16_W4.raxml.log:Elapsed time: 893.425 seconds       <- mixed, 4 workers
+T16_W8.raxml.log:Elapsed time: 902.180 seconds       <- mixed, 8 workers
+T16_W16.raxml.log:Elapsed time: 1044.757 seconds     <- coarse-grained only, 16 workers (autodetect) 
 ```
-As we can see, using the optimal number of workers (4) yields speedup of ~2.9x compared to the fine-grained parallelization, whereas using the adaptive parallelization heuristic yields a somewhat lower - but still impressive - speedup of >2.3x.
+
+As we can see, using the optimal number of workers (4) yields speedup of ~2.6x compared to the fine-grained parallelization, whereas using the adaptive parallelization heuristic yields a somewhat lower - but still impressive - speedup of ~2.2x.
