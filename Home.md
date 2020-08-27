@@ -29,10 +29,10 @@
   - [Bootstrapping](https://github.com/amkozlov/raxml-ng/wiki/Tuning-model-optimization-and-tree-search#bootstrapping)
 * [**Parallelization and performance**](https://github.com/amkozlov/raxml-ng/wiki/Parallelization)
   - [How many threads should I use?](https://github.com/amkozlov/raxml-ng/wiki/Parallelization#so-how-many-threadscores-should-i-use) 
+  - [Adaptive parallelization](https://github.com/amkozlov/raxml-ng/wiki/Parallelization#adaptive-parallelization)
   - [Multithreading](https://github.com/amkozlov/raxml-ng/wiki/Parallelization#multithreading-pthreads)
   - [MPI and hybrid MPI/pthreads](https://github.com/amkozlov/raxml-ng/wiki/Parallelization#mpi-and-hybrid-mpipthreads)
-  - [Thread pinning](https://github.com/amkozlov/raxml-ng/wiki/Parallelization#thread-pinning)
-  - [Vector instructions](https://github.com/amkozlov/raxml-ng/wiki/Parallelization#vector-instructions)
+  - [Coarse-grained parallelization](https://github.com/amkozlov/raxml-ng/wiki/Parallelization#coarse-grained-parallelization-for-short-alignments)
 * **Advanced commands**
   - [Topological distance calculation](https://github.com/amkozlov/raxml-ng/wiki/Topological-distance-calculation) 
   - [Consensus tree building](https://github.com/amkozlov/raxml-ng/wiki/Consensus-tree-building)
