@@ -33,6 +33,7 @@
   - [Multithreading](https://github.com/amkozlov/raxml-ng/wiki/Parallelization#multithreading-pthreads)
   - [MPI and hybrid MPI/pthreads](https://github.com/amkozlov/raxml-ng/wiki/Parallelization#mpi-and-hybrid-mpipthreads)
   - [Coarse-grained parallelization](https://github.com/amkozlov/raxml-ng/wiki/Parallelization#coarse-grained-parallelization-for-short-alignments)
+* [**Energy monitoring**](https://github.com/amkozlov/raxml-ng/wiki/Energy-monitoring)
 * **Advanced commands**
   - [Topological distance calculation](https://github.com/amkozlov/raxml-ng/wiki/Topological-distance-calculation) 
   - [Consensus tree building](https://github.com/amkozlov/raxml-ng/wiki/Consensus-tree-building)
