@@ -30,8 +30,9 @@ Importantly, user remains in full control and can override parallelization setti
 ```
 --threads 16       --workers 1          <-  use *exactly* 16 threads, no coarse-grained parallelization
 --threads 16       --workers auto       <-  use *exactly* 16 threads, heuristic will determine number of parallel tree searches 
---threads auto{16} --workers auto{4}    <-  use *at most* 16 threads, *at most* 4 parallel tree searches
+--threads auto{16} --workers auto{4}    <-  use *at most* 16 threads in total, split over *at most* 4 parallel tree searches
 ```
+**NOTE: The `--threads` option always specifies the *overall* number of threads per node, regardless of the number of workers! Hence, if you allocate full node(s) for your job, please use `--threads auto` or `--threads auto{N}`, where `N` is the number of physical CPU cores on your nodes!**
 
 At the moment, adaptive parallelization is based on a *static* heuristic, which is simple, very fast to compute, and yields reasonable estimates according to our tests. However, if you are willing to invest some effort into manual tuning for your specific dataset and system, you will almost certainly find an even better-performing parallelization setup. Alternatively, please check out our [ParGenes pipelines](https://doi.org/10.1093/bioinformatics/bty839) which implements *dynamic* load-balancing and allows to infer thousands of gene trees with a single command.  
 
