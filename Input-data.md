@@ -30,7 +30,7 @@ RAxML-NG supports several types of analysis, which can be selected by specifying
 | `--parse`      | `N/A` | Parse alignment, compress patterns and create binary MSA file  |
 | [**`--rfdist`**](https://github.com/amkozlov/raxml-ng/wiki/Topological-distance-calculation)     | `-f r` | Compute Robinson-Foulds (RF) distance between trees. Usage:<br> `raxml-ng --rfdist --tree alltrees.nw --prefix RF`|
 | `--search`     | `-f d` | Run topology search to find the best-scoring ML tree (**default**) |
-| `--sitelh`     | `-f g` | Print per-site log-likelihood values **(NEW v1.0)** |
+| `--sitelh`     | `-f g` | Print per-site log-likelihood values **(NEW v1.0)** Usage:<br>`raxml-ng --sitelh --msa ali.phy --tree best.tre --model HKY --prefix siteLH` |
 | `--support`    | `-f b`  | Compute bipartition support for a given reference tree (e.g., best ML tree)                                 using an existing set of replicate trees (e.g., bootstrap trees obtained with `--bootstrap` option above). Usage:<br> `raxml-ng --support --tree bestML.tree --bs-trees bootstraps.tree`|
 | `--start`      | `-y` | Generate parsimony/random starting trees and exit  |
 | `--terrace`    | `N/A` | Check whether a tree lies on a phylogenetic terrace. Usage:<br> `raxml-ng --terrace --tree best.tre --msa ali.fa --model partition.txt`  |
