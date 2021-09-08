@@ -22,7 +22,7 @@ RAxML-NG supports several types of analysis, which can be selected by specifying
 | [**`--ancestral`**](https://github.com/amkozlov/raxml-ng/wiki/Ancestral-state-reconstruction)  | `-f A`  | Marginal ancestral state reconstruction. Usage:<br>`raxml-ng --ancestral --msa ali.phy --tree best.tre --model HKY --prefix ASR` |
 | `--bootstrap`  | `-b`    | Run non-parametric bootstrap analysis (equivalent to 'slow' bootstrapping in RAxML). Number of bootstrap replicates and other parameters [can be changed with respective options](https://github.com/amkozlov/raxml-ng/wiki/Tuning-model-optimization-and-tree-search#bootstrapping). |
 | `--bsconverge` | `-I`   | A posteriori bootstrap convergence test. Usage:<br> `raxml-ng --bsconverge --bs-trees bootstraps.tree --bs-cutoff 0.03`|
-| `--bsmsa`      | `-f j` | Generate bootstrap replicate alignments. Usage:<br> `raxml-ng --bsmsa --msa ali.fa --model partition.txt --bs-trees 100`|
+| `--bsmsa`      | `-f j` | Generate bootstrap replicate alignments. Usage:<br> `raxml-ng --bsmsa --msa ali.fa --model partition.txt --bs-trees 100`<br>**NOTE**: you can also use `--bs-write-msa` flag in combination with `--all` or `--bootstrap` command to to write out replicates|
 | `--check`      | `-f c` | Check alignment file and remove any columns consisting entirely of gaps  |
 | [**`--consense`**](https://github.com/amkozlov/raxml-ng/wiki/Consensus-tree-building)   | `-J`   | Build a consensus tree. Usage:<br> `raxml-ng --consense MR --tree alltrees.nw --prefix CONS`  |
 | `--evaluate`   | `-f e` | Optimize model parameters and/or branch lengths on a fixed tree topology |
