@@ -21,6 +21,7 @@ Example: `raxml-ng --msa ali.fa --model GTR+G --threads 16 --force perf_threads`
 | `--force model_lg4_freqs` |  Do not warn about non-model state frequencies with LG4M/LG4X (discouraged). |
 | `--force model_asc_bias` |  Do not check for partitions with invariant sites *and* ascertainment bias enabled. |
 | `--force model_overfit` |  Do not warn about using parameter-rich models with small alignments (overfitting!) . |
+| `--force model_rate_scalers` | Do not auto-enable rate scalers with >2000 taxa|
 | `--force model`        |  Disable all model-related checks listed above. |
 | `--force`    |  Disable *all* safety checks listed above. **Use with caution!** |
 
