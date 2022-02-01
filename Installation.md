@@ -18,7 +18,7 @@ For clusters/supercomputers, we provide an installation package with pre-built `
 
 In order to compile RAxML-NG for your system:
 
-1. Please make sure you have `GCC 6.4+`, `CMake 3.0+` and MPI libraries installed.
+1. Please make sure you have `GCC 6.4+`, `CMake 3.0+` and MPI libraries installed. On a cluster and/or in RedHat-like distros (CentOS, Rocky, AlmaLinux etc.), you might need to load the respective modules, eg.:  `module load mpi/openmpi-x86_64`
 
 2. Download the `raxml-ng_vX.X.X_linux_x86_64_MPI.zip` package from the [release page](https://github.com/amkozlov/raxml-ng/releases).
 
