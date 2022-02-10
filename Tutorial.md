@@ -64,6 +64,7 @@ Further information and benchmarks can be found in [biorxiv preprint](https://ww
 
 If you cannot find an answer to your question in the above sources, or if you think you found a bug, please contact us via [RAxML google group](https://groups.google.com/forum/#!forum/raxml). 
 - **Please** use search function before posting, since many questions have been answered before. 
+- **Please** attach full log file (`<PREFIX>.raxml.log`) and, whenever possible/practical, all input files. 
 - **Please** use google group and **not** personal e-mail for asking questions about RAxML-NG. This will save everybody's time: you might get help sooner from other Exelixis lab members or your fellow users. And whoever might encounter the same problem in the future will benefit from the answer. 
 
 # Preparing the alignment
