@@ -187,3 +187,21 @@ Here,
 - `lines #4 to #23`: mapping each observed state to a subset of model states (likelihood vector)
 
 In order to define the custom state encoding, this character mapping file must be used with the `+M` model modifier [(see above)](https://github.com/amkozlov/raxml-ng/wiki/Input-data#evolutionary-model).
+
+## CATG file format
+
+The CATG format is a simple text-based format for representing sequence uncertainty, which was originally proposed by Deren Eaton, the author of the PyRAD software. The format is similar to 'transposed' PHYLIP (alignment sites are given in rows instead of columns), and allows to specify per-state likelihoods for each alignment position. A CATG file starts with a two-line header: the first line contains the number
+of taxa (`n`) and alignment sites (`m`), and the second line – a tab-separated list of `n` taxon names. The following `m` lines contain the actual alignment data for sites 1 to `m`. In these lines, columns 2 to `n` contain comma-separated lists of per-state likelihoods for the respective taxa (in the same order as given in the 2nd header line). The first column contains a consensus state for each taxon in the [IUPAC](https://www.bioinformatics.org/sms/iupac.html) encoding. Although this consensus information is redundant, it improves the readability of the file
+
+Sample CATG file:
+
+```
+5 6
+taxon1	taxon2	taxon3	taxon4	taxon5
+TTTTT	0.1,0.1,0.3,0.5	0.1,0.3,0.2,0.4	0.3,0.3,0.0,0.4	0.0,0.2,0.1,0.7	0.3,0.3,0.0,0.4
+TTTGG	0.0,0.0,0.3,0.7	0.2,0.2,0.1,0.5	0.1,0.3,0.1,0.5	0.3,0.0,0.5,0.2	0.1,0.1,0.4,0.4
+TTTAT	0.1,0.3,0.1,0.5	0.3,0.3,0.1,0.3	0.2,0.0,0.3,0.5	0.5,0.0,0.1,0.4	0.2,0.2,0.2,0.4
+TTTTT	0.1,0.0,0.2,0.7	0.0,0.1,0.3,0.6	0.3,0.2,0.1,0.4	0.1,0.3,0.2,0.4	0.0,0.3,0.2,0.5
+TTTTG	0.2,0.2,0.1,0.5	0.2,0.2,0.2,0.4	0.1,0.2,0.3,0.4	0.3,0.0,0.2,0.5	0.0,0.1,0.7,0.2
+TCCTG	0.3,0.0,0.3,0.4	0.0,0.6,0.0,0.4	0.3,0.4,0.1,0.2	0.3,0.1,0.0,0.6	0.0,0.3,0.5,0.2
+```
