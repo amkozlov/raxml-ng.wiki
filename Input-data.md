@@ -11,6 +11,7 @@
 * [State encoding & order](https://github.com/amkozlov/raxml-ng/wiki/Input-data#state-encoding--order)
   - [Defaults](https://github.com/amkozlov/raxml-ng/wiki/Input-data#defaults)
   - [User-defined](https://github.com/amkozlov/raxml-ng/wiki/Input-data#user-defined-state-encoding)
+* [CATG file format](https://github.com/amkozlov/raxml-ng/wiki/Input-data#catg-file-format)
 
 ## Analysis type
 
@@ -40,7 +41,7 @@ RAxML-NG supports several types of analysis, which can be selected by specifying
 ## Multiple sequence alignment 
 Option: `--msa FILE` _(mandatory)_
 
-RAxML-NG supports alignments in FASTA, PHYLIP and CATG formats.
+RAxML-NG supports alignments in FASTA, PHYLIP and [CATG](https://github.com/amkozlov/raxml-ng/wiki/Input-data#catg-file-format) formats.
 
 By default, RAxML-NG will try to automatically detect alignment format based on the file contents. Usually this works just fine, but you can also specify the alignment format explicitly with the `--msa-format` option. 
 
