@@ -88,6 +88,7 @@ In addition to MSA sanity check, this command will perform two useful operations
 NOTE: Binary MSA file created: T2.raxml.rba
 ```
 Since pattern compression could take quite some time for large MSAs, loading RBA file is (much) faster compared to FASTA or PHYLIP.
+(NOTE: Since pattern compression does not work for probabilistic alignments, RBA file will not be created if input is CATG or VCF).
 
 2. Estimate memory requirements and optimal number of CPUs/threads (see [Parallelization](https://github.com/amkozlov/raxml-ng/wiki/Parallelization#so-how-many-threadscores-should-i-use) section for details)
 ```
