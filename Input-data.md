@@ -113,11 +113,12 @@ For **random** and **parsimony**, you can specify the number of trees to generat
 
 Default number of starting trees depends on RAxML-NG version and command:
 
-|     Command            |   v0.8.0 and later       |   v0.7.0 and before |        
-|------------------------|--------------------------|---------------------|
-| `--search`             | 10 random + 10 parsimony | 1 random |
-| `--search1`            | 1 random                 | N/A |
-| `--all`                | 10 random + 10 parsimony | 10 random + 10 parsimony |
+|     Command            |   v1.2.0 and later       |   v0.8.0 and later       |   v0.7.0 and before |        
+|------------------------|--------------------------|--------------------------|---------------------|
+| `--search`             | 10 random + 10 parsimony | 10 random + 10 parsimony | 1 random |
+| `--search1`            | 1 parsimony              | 1 random                 | N/A |
+| `--all`                | 10 random + 10 parsimony | 10 random + 10 parsimony | 10 random + 10 parsimony |
+| `--bootstrap`          | up to 1000 parsimony     | up to 1000 random        | 100 random |
 
 ## Topological constraint
 Option: `--tree-constraint FILE`
