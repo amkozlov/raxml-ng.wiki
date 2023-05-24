@@ -55,5 +55,30 @@ Transfer bootstrap can be also computed from an existing set of replicate trees 
 ```
 raxml-ng --support --tree bestML.tree --bs-trees bootstraps.tree --bs-metric TBE
 ``` 
+## Expert options
+Many internal default settings cam be changed via `--extra` flag. 
+While not required for "regular" usage, it could be very helpful for debugging, benchmarking and exploration.
+
+|     Command               |   Meaning          |
+|---------------------------|--------------------|
+| `--extra bs-start-pars`   | Use **parsimony** starting trees in bootstrap searches |
+| `--extra bs-start-rand`   | Use **random** starting trees in bootstrap searches |
+| `--extra compat-v11`      | Run in `raxml-ng v1.1.0` compatibility mode |
+| `--extra constraint-old`  | Use "old" algorithm for topological constraint check |
+| `--extra constraint-new`  | Use "new" algorithm for topological constraint check |
+| `--extra energy-off`      | Disable energy consumption monitoring and reporting |
+| `--extra fastclv-on`      | Enable fast CLV recomputation in SPR rounds |
+| `--extra fastclv-off`     | Disable fast CLV recomputation in SPR rounds |
+| `--extra lb-naive`        | Use "naive" round-robin load balancing algorithm |
+| `--extra lb-kassian`      | Use original partition-aware load balancing algorithm from [(Kobert 2014)](https://link.springer.com/chapter/10.1007/978-3-662-44753-6_16) |
+| `--extra lb-benoit`       | Use improved load balancing algorithm accounting for site weights |
+| `--extra pars-par`        | Compute parsimony trees in parallel |
+| `--extra pars-seq`        | Compute parsimony trees sequentially |
+| `--extra rba-nopartload`  | Disable partial loading of RBA alignments |
+| `--extra tbe-naive`       | Use naive&slow TBE computation algorithm |
+| `--extra tbe-nature`      | Use fast re-implementation of the original TBE algorithm [(Lutteropp 2020)](https://academic.oup.com/bioinformatics/article/36/7/2280/5637754?login=false) |
+| `--extra thread-pin`      | Enable thread pinning |
+| `--extra thread-nopin`    | Disable thread pinning |
+
 
 
