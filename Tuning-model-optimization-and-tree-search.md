@@ -30,7 +30,7 @@ RAxML-NG inherits its tree search algorithm from RAxML, which was described in [
 
 ## Bootstrapping
 
-By default, RAxML-NG bootstrapping analysis (`--bootstrap` and `--all` commands) will infer 100 replicate trees and compute branch support using classical Felsentein's algorithm. This behavior can be modified in following ways:
+By default, RAxML-NG bootstrapping analysis (`--bootstrap` and `--all` commands) will infer up to 1000 replicate trees (using `autoMRE` convergence test, see below), and then compute branch support using classical Felsentein's algorithm. This behavior can be modified in following ways:
 
 1. **Number of replicate trees** can be set with the `--bs-trees` option, e.g.
 ```
@@ -44,7 +44,9 @@ raxml-ng --all --msa ali.fa --model GTR+G --bs-trees autoMRE
 ```
 The *maximum* number of replicates can be additionally specified in curly brackets, e.g. `--bs-trees autoMRE{500}` (default: `1000`). The 'strictness' of convergence test can be adjusted by changing the cutoff value (e.g. `--bs-cutoff 0.01`), although the default setting (`0.03`) should be appropriate in most cases.
 
-3. **Transfer Bootstrap Expectation** ([Lemoine et al., Nature 2018](https://www.nature.com/articles/s41586-018-0043-0)) is a recent alternative to the classical Felsenstein's bootstrap which can better reveal support for deep branches in very large phylogenies (thousands of taxa). It can be used as follows:
+3. **Starting trees**: In raxml-ng `v1.2.0` and later, bootstrap searches will start from a parsimony tree by default. To use random starting trees instead, add `--extra bs-start-rand` option. Using random starting trees incurs substantial performance penalty (~30%), but eliminates potential bias towards parsimony tree topology. However, the difference in average support values seems to be negligible in practice (<=1-2 points).
+
+4. **Transfer Bootstrap Expectation** ([Lemoine et al., Nature 2018](https://www.nature.com/articles/s41586-018-0043-0)) is a recent alternative to the classical Felsenstein's bootstrap which can better reveal support for deep branches in very large phylogenies (thousands of taxa). It can be used as follows:
 
 ```
 raxml-ng --all --msa ali.fa --model GTR+G --bs-metric TBE
