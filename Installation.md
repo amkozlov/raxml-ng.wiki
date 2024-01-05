@@ -86,6 +86,18 @@ make
 
 Please see [previous section](https://github.com/amkozlov/raxml-ng/wiki/Installation#building-from-source) for information on dependencies, build options etc.
 
+## Building adaptive branch
+
+You can build experimental adaptive branch as follows:
+
+```
+git clone --recursive -b adaptive https://github.com/amkozlov/raxml-ng/ raxml-ng-adaptive
+cd raxml-ng-adaptive
+mkdir build && cd build
+cmake ..
+make
+```
+
 ## Troubleshooting
 **Problem #1:** CMake fails to find the correct GCC version.
 
