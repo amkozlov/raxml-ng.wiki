@@ -2,18 +2,24 @@
 
 By default, RAxML-NG will optimize all free model parameters (e.g., substitution rates and/or alpha parameter of discrete GAMMA distribution) as well as tree branch lengths. In most situations, this is the most reasonable choice. Nevertheless, RAxML-NG also offers ways to disable parameter optimization:
 
-1. In tree evaluation mode (`--evaluate` option), you can use `--opt-branches off` and `--opt-model off` switches to disable branch length and model parameters optimization, respectively. Please note, that these options have no effect in the tree search mode. 
+1. In tree evaluation mode (`--evaluate` option), you can use `--opt-branches off` and `--opt-model off` switches to disable branch length and model parameters optimization, respectively. You can re-use the optimized model parameters obtained in a previous RAxML-NG run:
+
+```
+./raxml-ng --evaluate --opt-branches off --opt-model off --msa test.fa --tree oldRun.raxml.bestTree --model oldRun.raxml.bestModel
+```
+
+You can also use a shortcut command, `--loglh`:
+
+```
+./raxml-ng --loglh --msa test.fa --tree oldRun.raxml.bestTree --model oldRun.raxml.bestModel
+```
+
+Please note, that `--opt-branches off` and `--opt-model off` options have no effect in the tree search mode. 
 
 2. Alternatively, individual parameters can be fixed to the user-specified values by making adjustments to the [model definition](https://github.com/amkozlov/raxml-ng/wiki/Input-data#single-model). For instance:
 ```
 ./raxml-ng --msa test.fa --model HKY{2.3/1}+G{1.5}
 ```
-3. Finally, you can re-use the optimized model parameters obtained in a previous RAxML-NG run:
-
-```
-./raxml-ng --msa test.fa --model myOldRun.raxml.bestModel
-```
-
 
 ## Per-rate-category likelihood scalers
 
