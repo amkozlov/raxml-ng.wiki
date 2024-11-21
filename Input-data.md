@@ -123,7 +123,11 @@ Default number of starting trees depends on RAxML-NG version and command:
 ## Topological constraint
 Option: `--tree-constraint FILE`
 
-You can specify a constraint tree to e.g. enforce monophyly of certain groups (equivalent to the `-g` option in RAxML8). If the constraint tree is _comprehensive_ (i.e., it includes all taxa found in the MSA), then RAxML will simply resolve polytomies in the way that maximizes the likelihood. Conversely, if some taxa are missing from the constraint, they will be placed freely in the resulting ML tree.
+You can specify a constraint tree to e.g. enforce monophyly of certain groups (equivalent to the `-g` option in RAxML8). If the constraint tree is _comprehensive_ (i.e., it includes all taxa found in the MSA), then RAxML-NG will simply resolve polytomies in the way that maximizes the likelihood. Conversely, if some taxa are missing from the constraint, they will be placed freely in the resulting ML tree.
+
+**NOTE:** Constraint tree must comprise at least 4 taxa!
+
+**NOTE:**  A _partial_ constraint including an individual clade will **not** guarantee its monophyly. For instance, given a dataset with 5 taxa `A,B,C,D,E`, in order to ensure the monophyly of the clade `(A,B,C)`, you need to specify the following _comprehensive_ constraint tree: `((A,B,C),D,E);`. 
 
 ## Outgroup rooting
 Option: `--outgroup        o1,o2,..,oN`
