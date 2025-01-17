@@ -15,6 +15,7 @@ Example: `raxml-ng --msa ali.fa --model GTR+G --threads 16 --force perf_threads`
 | `--force msa_names`    |  Do not check for invalid characters in sequence names. |
 | `--force msa_dups`     |  Do not check for duplicate sequences. |
 | `--force msa_allgaps`  |  Do not check for sequences and columns consisting entirely of missing data (gaps). |
+| `--force msa_extra_cols` |  Do not require that all MSA sites are assigned to partitions (i.e., allow site exclusion).<br> **(raxml-ng v2.0)** |
 | `--force msa`          |  Disable all MSA-related checks listed above. |
 | `--force model_zero_freqs` |  Do not check for zero state frequencies. |
 | `--force model_invalid_freqs` |  Do not check for invalid state frequencies (e.g. user-defined state frequencies which do not sum up to one)|
