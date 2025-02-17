@@ -61,6 +61,21 @@ Transfer bootstrap can be also computed from an existing set of replicate trees 
 ```
 raxml-ng --support --tree bestML.tree --bs-trees bootstraps.tree --bs-metric TBE
 ``` 
+
+## Fast branch support metrics (NEW v2.0)
+
+In [raxml-ng v2.0 (under development)](https://github.com/amkozlov/raxml-ng/wiki/Installation#building-development-branch), several fast support metrics have been implemented:
+
+|     Command            |   Meaning         | Reference   |
+|------------------------|-------------------|-------------|
+| `--bs-metric rbs`      | Rapid bootstrap (RAxML8-style) |  [Stamatakis et al. 2008](https://doi.org/10.1080/10635150802429642)
+| `--bs-metric sh`       | SH-like aLRT | [Guindon et al. 2010](https://academic.oup.com/sysbio/article-abstract/59/3/307/1702850)
+| `--bs-metric ebg`      | Educated Bootstrap Guesser | [Wiegert et al. 2024](https://academic.oup.com/mbe/article/41/10/msae215/7825466)
+| `--bs-metric ps`       | Parsimony support | 
+| `--bs-metric pbs`      | Parsimony bootstrap support | 
+
+Multiple support metrics can be computed at once, e.g. `--bs-metric ebg,pbs,sh`.
+
 ## Expert options
 Many internal default settings cam be changed via `--extra` flag. 
 While not required for "regular" usage, it could be very helpful for debugging, benchmarking and exploration.
