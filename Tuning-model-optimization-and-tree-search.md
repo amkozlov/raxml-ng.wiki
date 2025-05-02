@@ -73,6 +73,8 @@ In [raxml-ng v2.0 (under development)](https://github.com/amkozlov/raxml-ng/wiki
 | `--bs-metric ebg`      | Educated Bootstrap Guesser | [Wiegert et al. 2024](https://academic.oup.com/mbe/article/41/10/msae215/7825466)
 | `--bs-metric ps`       | Parsimony support | 
 | `--bs-metric pbs`      | Parsimony bootstrap support | 
+| `--bs-metric ic1`      | Internode certainty (IC) | [Salichos et al. 2014](https://doi.org/10.1093/molbev/msu061)
+| `--bs-metric ica`      | Internode certainty All (ICA) | [Salichos et al. 2014](https://doi.org/10.1093/molbev/msu061)
 
 Multiple support metrics can be computed at once, e.g. `--bs-metric ebg,pbs,sh`.
 
