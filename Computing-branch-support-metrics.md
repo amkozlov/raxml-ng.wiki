@@ -12,9 +12,8 @@ Infer 100 rapid bootstrap replicate trees:
 ## EBG: Educated Bootstrap Guesser
 
 Estimate branch support for an existing tree with pre-optimized model parameters  (e.g. from a previous raxml-ng run, similar to Python version of EBG):
-```
-raxml-ng --ebg --msa A7.fa --model A7.bestModel --tree A7.bestTree
-```
+
+`raxml-ng --ebg --msa A7.fa --model A7.bestModel --tree A7.bestTree`
 
  Run a regular ML tree search and estimate support on the best-found ML tree:
 
@@ -24,11 +23,11 @@ raxml-ng --ebg --msa A7.fa --model A7.bestModel --tree A7.bestTree
 ## SH-aLRT
 
 Estimate branch support for an existing tree, with 1000 replicates:
-```
-raxml-ng --sh --msa A7.fa --model LG+G --tree A7.bestTree --sh-reps 1000
-```
+
+`raxml-ng --sh --msa A7.fa --model LG+G --tree A7.bestTree --sh-reps 1000`
 
  Run a regular ML tree search and estimate support on the best-found ML tree:
+
 `raxml-ng --all --msa A7.fa --model LG+G --bs-metric sh`
 
 
@@ -43,6 +42,16 @@ Run a regular ML tree search and estimate support on the best-found ML tree:
 `raxml-ng --all --msa ali.fa --model GTR+G --bs-metric tbe`
 
 Reference: [Lemoine et al., Nature 2018](https://www.nature.com/articles/s41586-018-0043-0)
+
+## PS/PBS: Parsimony (Bootstrap) Support
+
+Generate 500 parsimony bootstrap replicate trees:
+
+`raxml-ng --bootstrap --msa A7.fa --model LG+G -bs-metric pbs --bs-trees 500`
+
+ Run a regular ML tree search and estimate support on the best-found ML tree:
+
+`raxml-ng --all --msa A7.fa --model LG+G -bs-metric ps,pbs`
 
 
 ## IC/TC: Internode certainty
