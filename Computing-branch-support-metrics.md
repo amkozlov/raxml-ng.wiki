@@ -1,0 +1,63 @@
+
+## RBS: Rapid bootstrap (RAxML8-style)
+
+Infer 100 rapid bootstrap replicate trees:
+
+`raxml-ng --bootstrap --msa A7.fa --model LG+G -bs-metric rbs --bs-trees 100`
+
+ Run a regular ML tree search and estimate support on the best-found ML tree:
+
+`raxml-ng --all --msa A7.fa --model LG+G --bs-metric rbs`
+
+## EBG: Educated Bootstrap Guesser
+
+Estimate branch support for an existing tree with pre-optimized model parameters  (e.g. from a previous raxml-ng run, similar to Python version of EBG):
+```
+raxml-ng --ebg --msa A7.fa --model A7.bestModel --tree A7.bestTree
+```
+
+ Run a regular ML tree search and estimate support on the best-found ML tree:
+
+`raxml-ng --all --msa A7.fa --model LG+G -bs-metric ebg`
+
+
+## SH-aLRT
+
+Estimate branch support for an existing tree, with 1000 replicates:
+```
+raxml-ng --sh --msa A7.fa --model LG+G --tree A7.bestTree --sh-reps 1000
+```
+
+ Run a regular ML tree search and estimate support on the best-found ML tree:
+`raxml-ng --all --msa A7.fa --model LG+G --bs-metric sh`
+
+
+## TBE: Transfer Bootstrap Expectation 
+
+Compute transfer bootstrap from an existing set of replicate trees:
+
+`raxml-ng --support --tree bestML.tree --bs-trees bootstraps.tree --bs-metric TBE`
+
+Run a regular ML tree search and estimate support on the best-found ML tree:
+
+`raxml-ng --all --msa ali.fa --model GTR+G --bs-metric tbe`
+
+Reference: [Lemoine et al., Nature 2018](https://www.nature.com/articles/s41586-018-0043-0)
+
+
+## IC/TC: Internode certainty
+
+1. All-in-one: run ML tree-inference, infer bootstrap replicate trees, and compute
+   IC/TC scores as well as standard Felsenstein bootstap (FBP) supports:
+
+`raxml-ng --all --msa ali.phy --model GTR+G --bs-metric fbp,ic1 --prefix ictc_ALL`
+
+2. Compute IC/TC and ICA/TCA scores for a given ML topology and a set of replicate trees:
+
+`raxml-ng --support --tree ML.tree --bs-trees BSREP100.tree --bs-metric ic1,ica --prefix ictc_ML`
+
+3. Compute ICA supports on a majority-rule (MR) consensus tree:
+
+`raxml-ng --support --tree cons:MR --bs-trees BSREP100.tree --bs-metric ica --prefix ictc_MR`
+
+For more details on IC/TC please read: https://doi.org/10.1093/molbev/msu061
