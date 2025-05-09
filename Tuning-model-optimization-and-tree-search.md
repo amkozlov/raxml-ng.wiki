@@ -78,6 +78,8 @@ In [raxml-ng v2.0 (under development)](https://github.com/amkozlov/raxml-ng/wiki
 
 Multiple support metrics can be computed at once, e.g. `--bs-metric ebg,pbs,sh`.
 
+For usage details, please see: [Computing branch support metrics](https://github.com/amkozlov/raxml-ng/wiki/Computing-branch-support-metrics)
+
 ## Expert options
 Many internal default settings cam be changed via `--extra` flag. 
 While not required for "regular" usage, it could be very helpful for debugging, benchmarking and exploration.
