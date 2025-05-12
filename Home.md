@@ -35,6 +35,7 @@
   - [Coarse-grained parallelization](https://github.com/amkozlov/raxml-ng/wiki/Parallelization#coarse-grained-parallelization-for-short-alignments)
 * [**Energy monitoring**](https://github.com/amkozlov/raxml-ng/wiki/Energy-monitoring)
 * **Advanced commands**
+  - [Integrated model testing](https://github.com/amkozlov/raxml-ng/wiki/Integrated-model-testing)  
   - [Branch support metrics](https://github.com/amkozlov/raxml-ng/wiki/Computing-branch-support-metrics)
   - [Topological distance calculation](https://github.com/amkozlov/raxml-ng/wiki/Topological-distance-calculation) 
   - [Consensus tree building](https://github.com/amkozlov/raxml-ng/wiki/Consensus-tree-building)
