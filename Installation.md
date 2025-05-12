@@ -84,7 +84,14 @@ cmake ..
 make 
 ```
 
-Please see [previous section](https://github.com/amkozlov/raxml-ng/wiki/Installation#building-from-source) for information on dependencies, build options etc.
+Build a portable binary:
+```
+git clone --recursive -b dev https://github.com/amkozlov/raxml-ng raxml-ng-dev
+cd raxml-ng-dev
+mkdir build && cd build
+cmake -DSTATIC_BUILD=ON -DPORTABLE_BUILD=ON ..
+make
+```
 
 ## Building adaptive branch
 
