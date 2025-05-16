@@ -9,6 +9,8 @@ Infer 100 rapid bootstrap replicate trees:
 
 `raxml-ng --all --msa A7.fa --model LG+G --bs-metric rbs`
 
+Reference: [Stamatakis et al. 2008](https://doi.org/10.1080/10635150802429642)
+
 ## EBG: Educated Bootstrap Guesser
 
 Estimate branch support for an existing tree with pre-optimized model parameters  (e.g. from a previous raxml-ng run, similar to Python version of EBG):
@@ -18,6 +20,8 @@ Estimate branch support for an existing tree with pre-optimized model parameters
  Run a regular ML tree search and estimate support on the best-found ML tree:
 
 `raxml-ng --all --msa A7.fa --model LG+G -bs-metric ebg`
+
+Reference: [Wiegert et al. 2024](https://academic.oup.com/mbe/article/41/10/msae215/7825466)
 
 
 ## SH-aLRT
@@ -30,6 +34,7 @@ Estimate branch support for an existing tree, with 1000 replicates:
 
 `raxml-ng --all --msa A7.fa --model LG+G --bs-metric sh`
 
+Reference: [Guindon et al. 2010](https://academic.oup.com/sysbio/article-abstract/59/3/307/1702850)
 
 ## TBE: Transfer Bootstrap Expectation 
 
