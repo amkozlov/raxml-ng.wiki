@@ -27,7 +27,10 @@ Install `v2` from GitHub:
 ```
 docker pull ghcr.io/amkozlov/raxml-ng:2
 ```
-
+Usage example:
+```
+docker run -it --rm -v /home/user/mydatafolder:/data raxml-ng raxml-ng --msa /data/dna125.fasta --model GTR+G
+```
 **NOTE:** Only `x86-64` images are available so far.
 
 ## MPI-enabled version
