@@ -12,6 +12,24 @@ RAxML-NG is also available as [bioconda package](https://anaconda.org/bioconda/r
  conda install -c bioconda raxml-ng 
 ```
 
+## Docker / Podman
+
+Container images are available from both [DockerHub](https://hub.docker.com/r/amkozlov/raxml-ng) and [GitHub](https://github.com/amkozlov/raxml-ng/pkgs/container/raxml-ng).
+
+Install latest stable version (currently: `1.2.2`) from DockerHub:
+
+```
+docker pull amkozlov/raxml-ng
+```
+
+Install `v2` from GitHub:
+
+```
+docker pull ghcr.io/amkozlov/raxml-ng:2
+```
+
+**NOTE:** Only `x86-64` images are available so far.
+
 ## MPI-enabled version
 
 For clusters/supercomputers, we provide an installation package with pre-built `libpll`, which greatly simplifies the compilation process. 
