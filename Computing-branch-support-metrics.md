@@ -1,3 +1,4 @@
+**WARNING: Support metrics described below are available in [raxml-ng v2.0](https://github.com/amkozlov/raxml-ng/releases/tag/2.0-beta2)**
 
 ## RBS: Rapid bootstrap (RAxML8-style)
 
