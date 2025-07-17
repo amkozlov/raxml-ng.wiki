@@ -41,3 +41,4 @@
   - [Consensus tree building](https://github.com/amkozlov/raxml-ng/wiki/Consensus-tree-building)
   - [Ancestral state reconstruction](https://github.com/amkozlov/raxml-ng/wiki/Ancestral-state-reconstruction)
   - [Disabling safety checks](https://github.com/amkozlov/raxml-ng/wiki/Disabling-safety-checks)
+  - [Expert options](https://github.com/amkozlov/raxml-ng/wiki/Tuning-model-optimization-and-tree-search#expert-options)
