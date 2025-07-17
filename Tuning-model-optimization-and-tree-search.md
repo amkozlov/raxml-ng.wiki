@@ -83,6 +83,7 @@ For usage details, please see: [Computing branch support metrics](https://github
 ## Expert options
 Many internal default settings cam be changed via `--extra` flag. 
 While not required for "regular" usage, it could be very helpful for debugging, benchmarking and exploration.
+_(v2)_ = available since raxml-ng v2.0
 
 |     Command               |   Meaning          |
 |---------------------------|--------------------|
@@ -104,7 +105,7 @@ While not required for "regular" usage, it could be very helpful for debugging, 
 | `--extra tbe-nature`      | Use fast re-implementation of the original TBE algorithm [(Lutteropp 2020)](https://academic.oup.com/bioinformatics/article/36/7/2280/5637754?login=false) |
 | `--extra thread-pin`      | Enable thread pinning |
 | `--extra thread-nopin`    | Disable thread pinning |
-| `--extra pythia-on`       | Force-enable Pythia |
-| `--extra pythia-off`      | Force-disable Pythia |
-| `--extra brlen-reset`     | Reset all branch lengths in user starting trees to default (0.1) |
-| `--extra brlen-keep`      | Keep original branch lengths in user starting trees |
+| `--extra pythia-on`       | _(v2)_ Force-enable Pythia |
+| `--extra pythia-off`      | _(v2)_ Force-disable Pythia |
+| `--extra brlen-reset`     | _(v2)_ Reset all branch lengths in user starting trees to default (0.1) |
+| `--extra brlen-keep`      | _(v2)_ Keep original branch lengths in user starting trees |
