@@ -13,7 +13,7 @@ For this, just specify `--model DNA` or `--model AA` in the command line, e.g.:
 
 `raxml-ng --msa prot21.fa --model AA`
 
-**Pleas note that this feature is still experimental and under development!**
+**Please note that this feature is still experimental and under development!**
 
 For more comprehensive model testing, please use [ModelTest-NG](https://github.com/ddarriba/modeltest).
 
