@@ -62,7 +62,7 @@ All substitution matrices and modifiers are summarized in the following table:
 
 |          Modifier      |    Possible values |
 |------------------------|--------------------|
-| Substitution matrix<br>| **DNA data**: `JC`, `K80`, `F81`, `HKY`, `TN93ef`, `TN93`, `K81`, `K81uf`, `TPM2`, `TPM2uf`, `TPM3`, `TPM3uf`, `TIM1`, `TIM1uf`, `TIM2`, `TIM2uf`, `TIM3`, `TIM3uf`,`TVMef`, `TVM`, `SYM`, `GTR` [-> see details](https://github.com/ddarriba/modeltest/wiki/Models-of-Evolution)<br> **Protein data***: `Blosum62`, `cpREV`, `Dayhoff`, `DCMut`, `DEN`, `FLU`, `HIVb`,`HIVw`, `JTT`, `JTT-DCMut`, `LG`, `mtART`,`mtMAM`, `mtREV`, `mtZOA`, `PMB`, `Q.pfam`, `Q.bird`, `Q.insect`, `Q…mammal`, `Q.plant`, `Q.yeast` [(ref.)](https://doi.org/10.1093/sysbio/syab010), `rtREV`,`stmtREV`, `VT`, `WAG`, `LG4M` (implies `+G4`), `LG4X` (implies `+R4`), `PROTGTR` <br> **Binary data (0/1)**: `BIN` <br> **Morphological/multistate:** `MULTIx_MK`, `MULTIx_GTR` (where `x` = number of states, e.g.: `MULTI8_MK` for a 8-state model with equal rates) [state encoding](https://github.com/amkozlov/raxml-ng/wiki/Input-data#state-encoding--order) <br> **Unphased diploid genotypes (10 states)**: `GTJC` `GTHKY4` `GTGTR4` `GTGTR` <br> **User-defined symmetries**: e.g. `DNA010010` (equivalent to `HKY`) or `MULTI5_USERabcdeabcde` <br> **Fixed user-defined rates**: e.g. `HKY{1.0/2.5}` or `GTR{0.5/2.0/1.0/1.2/0.1/1.0}` or `PROTGTR{rates.txt}`. The rates above define upper triangle of the substitution matrix, e.g. for `GTR` the order is `A-C`, `A-G`, `A-T`, `C-G`, `C-T`, `G-T` <br> **PAML format**: e.g. `PROTGTR{paml.txt}` (lower triangle of substitution matrix + equilibrium frequencies in a single text file, [example](http://www.atgc-montpellier.fr/download/datasets/models/lg_LG.PAML.txt)) |
+| Substitution matrix<br>| **DNA data**: `JC`, `K80`, `F81`, `HKY`, `TN93ef`, `TN93`, `K81`, `K81uf`, `TPM2`, `TPM2uf`, `TPM3`, `TPM3uf`, `TIM1`, `TIM1uf`, `TIM2`, `TIM2uf`, `TIM3`, `TIM3uf`,`TVMef`, `TVM`, `SYM`, `GTR` [-> see details](https://github.com/ddarriba/modeltest/wiki/Models-of-Evolution)<br> **Protein data***: `Blosum62`, `cpREV`, `Dayhoff`, `DCMut`, `DEN`, `FLU`, `HIVb`,`HIVw`, `JTT`, `JTT-DCMut`, `LG`, `mtART`,`mtMAM`, `mtREV`, `mtZOA`, `PMB`, `Q.pfam`, `Q.bird`, `Q.insect`, `Q…mammal`, `Q.plant`, `Q.yeast` [(ref.)](https://doi.org/10.1093/sysbio/syab010), `rtREV`,`stmtREV`, `VT`, `WAG`, `LG4M` (implies `+G4`), `LG4X` (implies `+R4`), `PROTGTR` <br> **Binary data (0/1)**: `BIN` <br> **Morphological/multistate:** `MULTIx_MK`, `MULTIx_GTR` (where `x` = number of states, e.g.: `MULTI8_MK` for a 8-state model with equal rates) [state encoding](https://github.com/amkozlov/raxml-ng/wiki/Input-data#state-encoding--order) <br> **Unphased diploid genotypes (10 states)**: `GT10` (=`GTGTR4`) `GTJC` `GTHKY4` `GTGTR` [-> see details](https://doi.org/10.1186/s13059-021-02583-w) <br> **(v2+)** **Phased diploid genotypes (16 states):** `GT16` `GT16JC` `GT16GTR` [-> see details](https://doi.org/10.1186/s13059-021-02583-w) <br> **User-defined symmetries**: e.g. `DNA010010` (equivalent to `HKY`) or `MULTI5_USERabcdeabcde` <br> **Fixed user-defined rates**: e.g. `HKY{1.0/2.5}` or `GTR{0.5/2.0/1.0/1.2/0.1/1.0}` or `PROTGTR{rates.txt}`. The rates above define upper triangle of the substitution matrix, e.g. for `GTR` the order is `A-C`, `A-G`, `A-T`, `C-G`, `C-T`, `G-T` <br> **PAML format**: e.g. `PROTGTR{paml.txt}` (lower triangle of substitution matrix + equilibrium frequencies in a single text file, [example](http://www.atgc-montpellier.fr/download/datasets/models/lg_LG.PAML.txt)) |
 | Stationary frequencies | `+F` or `+FC` (empirical)<br> `+FO` (ML estimate)<br> `+FE` (equal) <br>`+FU{f1/f2/../fn}` (user-defined: `f1 f2 ... fn`) <br>`+FU{freqs.txt}` (user-defined from file) |
 | Proportion of <br> invariant sites | `+I` or `+IO` (ML estimate)<br>`+IC` (empirical)<br> `+IU{p}` (user-defined: `p`)
 | Among-site rate <br> heterogeneity model | `+G` or `+G4m` (discrete GAMMA with 4 categories, *mean* category rates, ML estimate of alpha) <br>`+GA` (as above, but with *median* category rates) <br>`+Gn` (discrete GAMMA with `n` categories, ML estimate of alpha) <br>`+Gn{a}` (discrete GAMMA with `n` categories and user-defined alpha `a`) <br>`+Rn` (FreeRate with `n` categories, ML estimate of rates and weights) <br>`+Rn{r1/r2/../rn}{w1/w2/../wn}` (FreeRate with `n` categories, user-defined rates `r1 r2 ... rn` and weights `w1 w2 ... wn`)|
@@ -113,12 +113,12 @@ For **random** and **parsimony**, you can specify the number of trees to generat
 
 Default number of starting trees depends on RAxML-NG version and command:
 
-|     Command            |   v1.2.0 and later       |   v0.8.0 and later       |   v0.7.0 and before |        
-|------------------------|--------------------------|--------------------------|---------------------|
-| `--search`             | 10 random + 10 parsimony | 10 random + 10 parsimony | 1 random |
-| `--search1`            | 1 parsimony              | 1 random                 | N/A |
-| `--all`                | 10 random + 10 parsimony | 10 random + 10 parsimony | 10 random + 10 parsimony |
-| `--bootstrap`          | up to 1000 parsimony     | up to 1000 random        | 100 random |
+|     Command            |   v2.x.x    |   v1.2.x                 |     v0.8.0 -- v1.1.x     |   v0.7.0 and before |        
+|------------------------|-------------|--------------------------|--------------------------|---------------------|
+| `--search`             | adaptive    | 10 random + 10 parsimony | 10 random + 10 parsimony | 1 random |
+| `--search1`            | 1 parsimony | 1 random                 | N/A |
+| `--all`                | adaptive    | 10 random + 10 parsimony | 10 random + 10 parsimony |
+| `--bootstrap`          | up to 1000 parsimony | up to 1000 parsimony     | up to 1000 random        | 100 random |
 
 ## Topological constraint
 Option: `--tree-constraint FILE`
@@ -137,7 +137,7 @@ You can specify an outgroup which RAxML-NG will use to root the inferred ML tree
 *Please note that outgroup rooting is just a drawing option and will not affect tree inference process in any way!*
 
 ## Alignment column weights
-Option: `--site-weights    FILE`   **(NEW v1.0)**
+Option: `--site-weights    FILE`
 
 You can specify a text file with (external) alignment column weights, which should be positive integer numbers. For instance, for a 5-column alignment, the weight file could be:
 ```
@@ -157,7 +157,8 @@ You can specify a text file with (external) alignment column weights, which shou
 |DNA      | `A C G T` |
 |PROTEIN  | `A R N D C Q E G H I L K M F P S T W Y V` |
 |MULTISTATE | `0 1 2 3 4 5 6 7 8 9 A B C D E F G H I J K L M N O P Q R S T U V W X Y Z ! " # $ % & ' ( ) * + , / : ; < = > @ [ \ ] ^ _ { \| } ~ ` |
-|GENOTYPE (diploid unphased) | `A C G T M R W S Y K` <br> (Meaning: `A/A C/C G/G T/T A/C A/G A/T C/G C/T G/T`) |
+|GENOTYPE-10 (diploid unphased) | `A C G T M R W S Y K` <br> (Meaning: `A/A C/C G/G T/T A/C A/G A/T C/G C/T G/T`) |
+|**(v2+)** GENOTYPE-16 (diploid phased) | `A C G T 1 2 3 4 5 6 ! " # $ % &` <br> (Meaning: `A\|A C\|C G\|G T\|T A\|C A\|G A\|T C\|G C\|T G\|T C\|A G\|A T\|A G\|C T\|C T\|G`) |
 
 ### User-defined state encoding
 RAxML-NG allows to define a custom state encoding  -- that is, a mapping between (observed) alignment characters and (internal) model states -- via a file in the format described below. This format supports ambiguities and synonyms. For instance, classical encoding for DNA data can be specified as followed:
