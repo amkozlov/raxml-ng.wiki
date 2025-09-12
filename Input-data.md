@@ -156,6 +156,7 @@ You can specify a text file with (external) alignment column weights, which shou
 |---------|-------|
 |DNA      | `A C G T` |
 |PROTEIN  | `A R N D C Q E G H I L K M F P S T W Y V` |
+|BINARY   | `0 1` |
 |MULTISTATE | `0 1 2 3 4 5 6 7 8 9 A B C D E F G H I J K L M N O P Q R S T U V W X Y Z ! " # $ % & ' ( ) * + , / : ; < = > @ [ \ ] ^ _ { \| } ~ ` |
 |GENOTYPE-10 (diploid unphased) | `A C G T M R W S Y K` <br> (Meaning: `A/A C/C G/G T/T A/C A/G A/T C/G C/T G/T`) |
 |**(v2+)** GENOTYPE-16 (diploid phased) | `A C G T 1 2 3 4 5 6 ! " # $ % &` <br> (Meaning: `A\|A C\|C G\|G T\|T A\|C A\|G A\|T C\|G C\|T G\|T C\|A G\|A T\|A G\|C T\|C T\|G`) |
