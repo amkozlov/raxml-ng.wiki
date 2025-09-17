@@ -56,7 +56,7 @@ In order to compile RAxML-NG for your system:
 
 On Ubuntu and other Debian-based systems, you can simply run:
 ```
-sudo apt-get install flex bison libgmp3-dev
+sudo apt-get install flex bison libgmp3-dev libgtest-dev libgmock-dev
 ```
 For other systems, please make sure you have following packages/libraries installed:  
 [`GNU Bison`](http://www.gnu.org/software/bison/) [`Flex`](http://flex.sourceforge.net/) (optional : [`GMP`](https://gmplib.org/))
