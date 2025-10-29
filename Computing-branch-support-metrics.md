@@ -82,3 +82,17 @@ Generate 500 parsimony bootstrap replicate trees:
 `raxml-ng --support --tree cons:MR --bs-trees BSREP100.tree --bs-metric ica --prefix ictc_MR`
 
 For more details on IC/TC please read: https://doi.org/10.1093/molbev/msu061
+
+## gCF: Gene Concordance Factor (since v2.0-beta3)
+
+Compute Gene Concordance Factors from an existing set of replicate trees:
+
+`raxml-ng --gcf REFTREE.nw --bs-trees GENETREES.nw`
+    
+WARNING: implementation differs from gCF in IQTree and can produce (slightly) different support values.
+
+TODO: describe differences in detail
+
+Reference: [Minh et al., MBE 2020](https://doi.org/10.1093/molbev/msaa106)
+
+Further reading: https://academic.oup.com/mbe/article/41/11/msae214/7824840?login=false#495280149
