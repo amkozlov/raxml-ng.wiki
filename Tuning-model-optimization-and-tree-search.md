@@ -75,6 +75,7 @@ In [raxml-ng v2.0 (under development)](https://github.com/amkozlov/raxml-ng/wiki
 | `--bs-metric pbs`      | Parsimony bootstrap support | 
 | `--bs-metric ic1`      | Internode certainty (IC) | [Salichos et al. 2014](https://doi.org/10.1093/molbev/msu061)
 | `--bs-metric ica`      | Internode certainty All (ICA) | [Salichos et al. 2014](https://doi.org/10.1093/molbev/msu061)
+| `--bs-metric gcf`      | Gene Concordance Factor (gCF) | [Minh et al., MBE 2020](https://doi.org/10.1093/molbev/msaa106)
 
 Multiple support metrics can be computed at once, e.g. `--bs-metric ebg,pbs,sh`.
 
