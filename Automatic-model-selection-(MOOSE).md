@@ -29,6 +29,18 @@ For this, just specify `--model DNA` or `--model AA` in the command line, e.g.:
 
 You can customize model selection with `--moose-options` flag. In standalone mode, options can also be given directly after the `--moose` command.
 
+Following options are available:
+
+|     Option                          |   Meaning          |
+|-------------------------------------|--------------------|
+| `criterion=AIC \| AICc \| BIC`      | information criterion to use for model selection (default: `BIC`) |
+| `ic-delta=VALUE`                    | significance threshold for IC score difference (default: `10.0`) |
+| `freerate-categories=n[-m]`         | test FreeRate models with `n` categories (optionally up to and including `m`) |
+| `rhas=VAL1,VAL2,...`                | list of rate heterogeneity across sites (RHAS) models (default: `R,I+R,E,I,G,I+G`) |
+| `substitution-models=VAL1,VAL2,...` | list of substitutions models (default: [all supported](https://github.com/amkozlov/raxml-ng/wiki/Input-data#single-model)) |
+| `heuristics=VAL1,VAL2,... \| OFF`   | heuristics to skip models (default: `rhas,freerate`) |
+
+
 Examples:
 
 1. Run tree search with the best-fit DNA model, determined using `AIC` criterion with significance delta of `5.0`, considering Gamma and FreeRate heterogeneity models with up to 5 categories (`+G`, `+R2`, `+R3`, `+R4`, `+R5`).
