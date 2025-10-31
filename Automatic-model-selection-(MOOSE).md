@@ -53,6 +53,14 @@ Examples:
 `raxml-ng --moose heuristics=OFF/substitution-models=LG,WAG,FLAVI --msa prot21.fa --model AA`
 
 
+## Heuristics
+
+TODO
+
+## Parallelization
+
+TODO
+
 ## Further info
 
 For more comprehensive model testing, please use [ModelTest-NG](https://github.com/ddarriba/modeltest).
