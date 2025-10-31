@@ -19,7 +19,7 @@ RAxML-NG supports several types of analysis, which can be selected by specifying
 
 |    Command     | RAxML 8.x<br>equivalent |  Meaning  |
 |----------------|:-----------------------:|-----------|
-| `--all`        | `-f a`\*  | Combined tree search and bootstrapping analysis; bootstrap support values will be plotted onto the best-scoring ML tree. |
+| `--all`        | `-f a`\*  | Combined tree search and bootstrapping analysis; bootstrap support values will be plotted onto the best-scoring ML tree.<br> **NOTE:** By default, this command will perform 'slow' bootstrapping procedure. A plethora of alternative (faster) support metrics are available and can be selected via the `--bs-metric` flag. -> [see details](https://github.com/amkozlov/raxml-ng/wiki/Computing-branch-support-metrics)|
 | [**`--ancestral`**](https://github.com/amkozlov/raxml-ng/wiki/Ancestral-state-reconstruction)  | `-f A`  | Marginal ancestral state reconstruction. Usage:<br>`raxml-ng --ancestral --msa ali.phy --tree best.tre --model HKY --prefix ASR` |
 | `--bootstrap`  | `-b`    | Run non-parametric bootstrap analysis (equivalent to 'slow' bootstrapping in RAxML). Number of bootstrap replicates and other parameters [can be changed with respective options](https://github.com/amkozlov/raxml-ng/wiki/Tuning-model-optimization-and-tree-search#bootstrapping). |
 | `--bsconverge` | `-I`   | A posteriori bootstrap convergence test. Usage:<br> `raxml-ng --bsconverge --bs-trees bootstraps.tree --bs-cutoff 0.03`|
@@ -36,8 +36,6 @@ RAxML-NG supports several types of analysis, which can be selected by specifying
 | `--start`      | `-y` | Generate parsimony/random starting trees and exit  |
 | `--terrace`    | `N/A` | Check whether a tree lies on a phylogenetic terrace. Usage:<br> `raxml-ng --terrace --tree best.tre --msa ali.fa --model partition.txt`  |
 
-\* Unlike in RAxML 8.x, this command will perform 'slow' bootstrapping procedure.
-
 ## Multiple sequence alignment 
 Option: `--msa FILE` _(mandatory)_
 
@@ -47,11 +45,21 @@ By default, RAxML-NG will try to automatically detect alignment format based on 
 
 ## Evolutionary model
 
-Option: `--model STRING | FILE` _(mandatory)_
-
 Evolutionary model can be specified globally (i.e., for the whole alignment), or multiple models can be selected for different subsets of alignment columns (so called *partitioned analysis*).
 
+### Automatic model selection
+
+Option: `--model DNA` | `--model AA` | `--model BIN`    **(NEW v2.0)**
+
+RAxML-NG can automatically determine the best-fit model based on information theory criteria such as BIC or AIC.
+This functionality is similar to [ModelTest-NG](https://github.com/ddarriba/modeltest) and [IQTree-ModelFinder](https://www.nature.com/articles/nmeth.4285).
+
+For details, please see: [MOOSE](https://github.com/amkozlov/raxml-ng/wiki/Automatic-model-selection-(MOOSE))
+
 ### Single model
+
+Option: `--model STRING`
+
 Global per-alignment evolutionary model can be given as a string on the command line.
 Model specification always starts with a substitution matrix name, e.g., `GTR` for DNA data or `LG` for protein data. 
 Several optional modifiers can be added, separated by `+` and in arbitrary order. This notation is inspired by -- and mostly compatible with -- model specification in the [IQ-Tree program](http://www.iqtree.org/) (Nguyen et al. 2015).
@@ -62,7 +70,7 @@ All substitution matrices and modifiers are summarized in the following table:
 
 |          Modifier      |    Possible values |
 |------------------------|--------------------|
-| Substitution matrix<br>| **DNA data**: `JC`, `K80`, `F81`, `HKY`, `TN93ef`, `TN93`, `K81`, `K81uf`, `TPM2`, `TPM2uf`, `TPM3`, `TPM3uf`, `TIM1`, `TIM1uf`, `TIM2`, `TIM2uf`, `TIM3`, `TIM3uf`,`TVMef`, `TVM`, `SYM`, `GTR` [-> see details](https://github.com/ddarriba/modeltest/wiki/Models-of-Evolution)<br> **Protein data***: `Blosum62`, `cpREV`, `Dayhoff`, `DCMut`, `DEN`, `FLU`, `HIVb`,`HIVw`, `JTT`, `JTT-DCMut`, `LG`, `mtART`,`mtMAM`, `mtREV`, `mtZOA`, `PMB`, `Q.pfam`, `Q.bird`, `Q.insect`, `Q…mammal`, `Q.plant`, `Q.yeast` [(ref.)](https://doi.org/10.1093/sysbio/syab010), `rtREV`,`stmtREV`, `VT`, `WAG`, `LG4M` (implies `+G4`), `LG4X` (implies `+R4`), `PROTGTR` <br> **Binary data (0/1)**: `BIN` <br> **Morphological/multistate:** `MULTIx_MK`, `MULTIx_GTR` (where `x` = number of states, e.g.: `MULTI8_MK` for a 8-state model with equal rates) [state encoding](https://github.com/amkozlov/raxml-ng/wiki/Input-data#state-encoding--order) <br> **Unphased diploid genotypes (10 states)**: `GT10` (=`GTGTR4`) `GTJC` `GTHKY4` `GTGTR` [-> see details](https://doi.org/10.1186/s13059-021-02583-w) <br> **(v2+)** **Phased diploid genotypes (16 states):** `GT16` `GT16JC` `GT16GTR` [-> see details](https://doi.org/10.1186/s13059-021-02583-w) <br> **User-defined symmetries**: e.g. `DNA010010` (equivalent to `HKY`) or `MULTI5_USERabcdeabcde` <br> **Fixed user-defined rates**: e.g. `HKY{1.0/2.5}` or `GTR{0.5/2.0/1.0/1.2/0.1/1.0}` or `PROTGTR{rates.txt}`. The rates above define upper triangle of the substitution matrix, e.g. for `GTR` the order is `A-C`, `A-G`, `A-T`, `C-G`, `C-T`, `G-T` <br> **PAML format**: e.g. `PROTGTR{paml.txt}` (lower triangle of substitution matrix + equilibrium frequencies in a single text file, [example](http://www.atgc-montpellier.fr/download/datasets/models/lg_LG.PAML.txt)) |
+| Substitution matrix<br>| **DNA data**: `JC`, `K80`, `F81`, `HKY`, `TN93ef`, `TN93`, `K81`, `K81uf`, `TPM2`, `TPM2uf`, `TPM3`, `TPM3uf`, `TIM1`, `TIM1uf`, `TIM2`, `TIM2uf`, `TIM3`, `TIM3uf`,`TVMef`, `TVM`, `SYM`, `GTR` [-> see details](https://github.com/ddarriba/modeltest/wiki/Models-of-Evolution)<br> **Protein data***: `Blosum62`, `cpREV`, `Dayhoff`, `DCMut`, `DEN`, `FLAVI`, `FLU`, `HIVb`,`HIVw`, `JTT`, `JTT-DCMut`, `LG`, `mtART`,`mtINV`, `mtMAM`, `mtMET`, `mtREV`, `mtVER`, `mtZOA`, `PMB`, `Q.pfam`, `Q.bird`, `Q.insect`, `Q…mammal`, `Q.plant`, `Q.yeast` [(ref.)](https://doi.org/10.1093/sysbio/syab010), `rtREV`,`stmtREV`, `VT`, `WAG`, `LG4M` (implies `+G4`), `LG4X` (implies `+R4`), `PROTGTR` <br> **Binary data (0/1)**: `BIN` <br> **Morphological/multistate:** `MULTIx_MK`, `MULTIx_GTR` (where `x` = number of states, e.g.: `MULTI8_MK` for a 8-state model with equal rates) [state encoding](https://github.com/amkozlov/raxml-ng/wiki/Input-data#state-encoding--order) <br> **Unphased diploid genotypes (10 states)**: `GT10` (=`GTGTR4`) `GTJC` `GTHKY4` `GTGTR` [-> see details](https://doi.org/10.1186/s13059-021-02583-w) <br> **(v2+)** **Phased diploid genotypes (16 states):** `GT16` `GT16JC` `GT16GTR` [-> see details](https://doi.org/10.1186/s13059-021-02583-w) <br> **User-defined symmetries**: e.g. `DNA010010` (equivalent to `HKY`) or `MULTI5_USERabcdeabcde` <br> **Fixed user-defined rates**: e.g. `HKY{1.0/2.5}` or `GTR{0.5/2.0/1.0/1.2/0.1/1.0}` or `PROTGTR{rates.txt}`. The rates above define upper triangle of the substitution matrix, e.g. for `GTR` the order is `A-C`, `A-G`, `A-T`, `C-G`, `C-T`, `G-T` <br> **PAML format**: e.g. `PROTGTR{paml.txt}` (lower triangle of substitution matrix + equilibrium frequencies in a single text file, [example](http://www.atgc-montpellier.fr/download/datasets/models/lg_LG.PAML.txt)) |
 | Stationary frequencies | `+F` or `+FC` (empirical)<br> `+FO` (ML estimate)<br> `+FE` (equal) <br>`+FU{f1/f2/../fn}` (user-defined: `f1 f2 ... fn`) <br>`+FU{freqs.txt}` (user-defined from file) |
 | Proportion of <br> invariant sites | `+I` or `+IO` (ML estimate)<br>`+IC` (empirical)<br> `+IU{p}` (user-defined: `p`)
 | Among-site rate <br> heterogeneity model | `+G` or `+G4m` (discrete GAMMA with 4 categories, *mean* category rates, ML estimate of alpha) <br>`+GA` (as above, but with *median* category rates) <br>`+Gn` (discrete GAMMA with `n` categories, ML estimate of alpha) <br>`+Gn{a}` (discrete GAMMA with `n` categories and user-defined alpha `a`) <br>`+Rn` (FreeRate with `n` categories, ML estimate of rates and weights) <br>`+Rn{r1/r2/../rn}{w1/w2/../wn}` (FreeRate with `n` categories, user-defined rates `r1 r2 ... rn` and weights `w1 w2 ... wn`)|
@@ -73,6 +81,8 @@ All substitution matrices and modifiers are summarized in the following table:
 \* see [libpll wiki](https://github.com/xflouris/libpll/wiki/Substitution-Models) for details & references
 
 ### Multiple models
+
+Option: `--model FILE`
 
 Multiple models can be defined in a RAxML-style partition file. Example:
 
