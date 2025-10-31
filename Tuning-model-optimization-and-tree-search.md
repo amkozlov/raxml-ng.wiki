@@ -20,12 +20,23 @@ Please note, that `--opt-branches off` and `--opt-model off` options have no eff
 ```
 raxml-ng --msa test.fa --model HKY{2.3/1}+G{1.5}
 ```
+## FreeRate parameter optimization
+
+Option: `--opt-freerate em | lbfgsb`
+
+In tree search mode, RAxML-NG uses L-BFGS-B method to optimize rates and weights of the the FreeRate (`+R`) model.
+During model selection, RAxML-NG resorts to a faster but usually less accurate Expectation-Maximization (EM) method.
+This default behavior can be changed by adding `--opt-freerate em` or `--opt-freerate lbfgsb` to the command line.
 
 ## Per-rate-category likelihood scalers
+
+Option: `--rate-scalers on | off`
 
 When computing likelihoods on very large trees (thousands of taxa), condition likelihood vectors (CLVs) close to the virtual roots contain very small values. To avoid numerical underflow, RAxML(-NG) uses a simple technique called 'scaling': if *all* CLV entries are below a certain threshold, they are *all* multiplied with a (large) constant `C`. This is then compensated for by adding `log(1/C)` to the site log-likelihood. However, this approach can lead to problems with the Γ model of rate heterogeneity (see [Izquierdo-Carrasco et al. 2012](https://bmcbioinformatics.biomedcentral.com/articles/10.1186/1471-2105-12-470)). To deal with this issue, RAxML-NG supports an alternative scaling mode in which CLVs for each Γ category are scaled independently (see technical discussion [here](https://github.com/xflouris/libpll/issues/44)). This per-category scaling mode incurs significant performance overhead, and therefore it is off by default. However, if you are are analysing a very large dataset (>~5000 taxa) with `+G` model, please consider using `--rate-scalers on` to avoid numerical problems. 
 
 ## Tuning tree search heuristic
+
+Option: `--opt-topology VAL`
 
 RAxML-NG 2.x implements multiple tree search heuristics and has the `--opt-topology` option to switch between them:
 
@@ -77,6 +88,8 @@ raxml-ng --support --tree bestML.tree --bs-trees bootstraps.tree --bs-metric TBE
 
 ## Fast branch support metrics (NEW v2.0)
 
+Option: `--bs-metric VAL1,VAL2,...`
+
 In [raxml-ng v2.0 (under development)](https://github.com/amkozlov/raxml-ng/wiki/Installation#building-development-branch), several fast support metrics have been implemented:
 
 |     Command            |   Meaning         | Reference   |
@@ -95,6 +108,9 @@ Multiple support metrics can be computed at once, e.g. `--bs-metric ebg,pbs,sh`.
 For usage details, please see: [Computing branch support metrics](https://github.com/amkozlov/raxml-ng/wiki/Computing-branch-support-metrics)
 
 ## Expert options
+
+Option: `--extra VAL1,VAL2,...`
+
 Many internal default settings cam be changed via `--extra` flag. 
 While not required for "regular" usage, it could be very helpful for debugging, benchmarking and exploration.
 _(v2)_ = available since raxml-ng v2.0
