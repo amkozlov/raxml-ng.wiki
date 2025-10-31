@@ -1,4 +1,4 @@
-Since v2.0-beta3. RAxML+NG offers automatic model selection capabilities similar to ModelFinder in IQTree.
+Since v2.0-beta3. RAxML-NG offers automatic model selection capabilities similar to ModelFinder in IQTree.
 
 We call this feature **MOOSE**, which stands for **MO**del **O**ptimization and **SE**lection.
 
