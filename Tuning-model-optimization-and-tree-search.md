@@ -27,12 +27,25 @@ When computing likelihoods on very large trees (thousands of taxa), condition li
 
 ## Tuning tree search heuristic
 
-RAxML-NG inherits its tree search algorithm from RAxML, which was described in [(Stamatakis et al. 2005)](https://academic.oup.com/bioinformatics/article-lookup/doi/10.1093/bioinformatics/bti191#2092683) and [(Stamatakis et al. 2007)](http://sco.h-its.org/exelixis/pubs/VLSI2007.pdf). Please refer to these papers to gain better understanding of tuning parameters listed below.
+RAxML-NG 2.x implements multiple tree search heuristics and has the `--opt-topology` option to switch between them:
 
-|     Command            |   Meaning         |
-|------------------------|--------------------|
-| `--spr-radius N`       | SPR re-insertion radius for fast iterations (default: auto-detect). This option corresponds to `-i` in RAxML 8.x.|
-| `--spr-cutoff N`       | Relative LH cutoff for descending into subtrees (default: 1.0). This heuristic can be disabled with `--spr-cutoff off`, which corresponds to the slow hill-climbing algorithm in RAxML 8.x (`-f o` option)  |
+|     Command               |   Meaning         |
+|---------------------------|-------------------|
+| `--opt-topology classic`  | Classic search heuristic from RAxML v8.x und RAxML-NG 1.x.<br> Please see  [(Stamatakis et al. 2005)](https://academic.oup.com/bioinformatics/article-lookup/doi/10.1093/bioinformatics/bti191#2092683) and [(Stamatakis et al. 2007)](http://sco.h-its.org/exelixis/pubs/VLSI2007.pdf) for details.|
+| `--opt-topology adaptive` | **(default)** Adaptive heuristic based on Pythia difficulty [(Togkousidis 2023)](https://doi.org/10.1093/molbev/msad227)|
+| `--opt-topology simple`   | Simplified heuristic with fixed SPR radius 10 [(Togkousidis 2025)](https://doi.org/10.1093/sysbio/syaf043)|
+| `--opt-topology rbs`      | Very fast heuristic used for rapid bootstrapping [(Stamatakis 2008)](https://cme.h-its.org/exelixis/pubs/SYSTBIO2008.pdf) |
+| `--opt-topology nni`      | NNI moves only |
+| `--opt-topology off`      | Topology optimization is disabled |
+
+In addition, a tree search heuristic can be fine-tuned using following options:
+
+|     Command              |   Meaning         |
+|--------------------------|--------------------|
+| `--spr-radius N`         | SPR re-insertion radius for fast iterations (default: auto-detect). This option corresponds to `-i` in RAxML 8.x.|
+| `--spr-cutoff N`         | Relative LH cutoff for descending into subtrees (default: `1.0`). This heuristic can be disabled with `--spr-cutoff off`, which corresponds to the slow hill-climbing algorithm in RAxML 8.x (`-f o` option)  |
+| `--lh-epsilon-triplet N` | Log-likelihood epsilon for branch length triplet optimization (default: `1000`)
+| `--stop-rule kh \| kh-mult \| sn-rell \| sn-normal \| off` | Stopping criterion for SPR rounds (default: `OFF`)<br> For details, see [(Togkousidis 2025)](https://doi.org/10.1093/sysbio/syaf043)|
 
 ## Bootstrapping
 
