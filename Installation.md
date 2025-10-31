@@ -93,7 +93,7 @@ cmake -DSTATIC_BUILD=ON -DENABLE_RAXML_SIMD=OFF -DENABLE_PLLMOD_SIMD=OFF ..
 make
 ```
 
-## Building development branch
+### Building development branch
 
 If you want to use the latest RAxML-NG features which are not yet available in the released version and/or master branch, you can compile the dev branch as follows:
 
@@ -114,7 +114,25 @@ cmake -DSTATIC_BUILD=ON -DPORTABLE_BUILD=ON ..
 make
 ```
 
-## Building adaptive branch
+### Building with VCF support
+
+RAxML-NG can read input MSA files in VCF format if compiled with `htslib`:
+    
+1. Install htslib: https://github.com/samtools/htslib
+    
+    For Ubuntu, you can try:
+    
+    `sudo apt install libhts-dev libhtscodecs-dev`
+    
+2. Configure and build raxml-ng as follows:
+    
+    ```
+    mkdir build && cd build
+    cmake -DUSE_VCF=ON ..
+    make
+    ```
+
+### Building adaptive branch
 
 You can build experimental adaptive branch as follows:
 
