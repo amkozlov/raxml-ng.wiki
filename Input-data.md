@@ -19,7 +19,7 @@ RAxML-NG supports several types of analysis, which can be selected by specifying
 
 |    Command     | RAxML 8.x<br>equivalent |  Meaning  |
 |----------------|:-----------------------:|-----------|
-| `--all`        | `-f a`\*  | Combined tree search and bootstrapping analysis; bootstrap support values will be plotted onto the best-scoring ML tree.<br> **NOTE:** By default, this command will perform 'slow' bootstrapping procedure. A plethora of alternative (faster) support metrics are available and can be selected via the `--bs-metric` flag. -> [see details](https://github.com/amkozlov/raxml-ng/wiki/Computing-branch-support-metrics)|
+| `--all`        | `-f a`  | Combined tree search and bootstrapping analysis; bootstrap support values will be plotted onto the best-scoring ML tree.<br> **NOTE:** By default, this command will perform 'slow' bootstrapping procedure. A plethora of alternative (faster) support metrics are available and can be selected via the `--bs-metric` flag. -> [see details](https://github.com/amkozlov/raxml-ng/wiki/Computing-branch-support-metrics)|
 | [**`--ancestral`**](https://github.com/amkozlov/raxml-ng/wiki/Ancestral-state-reconstruction)  | `-f A`  | Marginal ancestral state reconstruction. Usage:<br>`raxml-ng --ancestral --msa ali.phy --tree best.tre --model HKY --prefix ASR` |
 | `--bootstrap`  | `-b`    | Run non-parametric bootstrap analysis (equivalent to 'slow' bootstrapping in RAxML). Number of bootstrap replicates and other parameters [can be changed with respective options](https://github.com/amkozlov/raxml-ng/wiki/Tuning-model-optimization-and-tree-search#bootstrapping). |
 | `--bsconverge` | `-I`   | A posteriori bootstrap convergence test. Usage:<br> `raxml-ng --bsconverge --bs-trees bootstraps.tree --bs-cutoff 0.03`|
@@ -27,11 +27,12 @@ RAxML-NG supports several types of analysis, which can be selected by specifying
 | `--check`      | `-f c` | Check alignment file and remove any columns consisting entirely of gaps  |
 | [**`--consense`**](https://github.com/amkozlov/raxml-ng/wiki/Consensus-tree-building)   | `-J`   | Build a consensus tree. Usage:<br> `raxml-ng --consense MR --tree alltrees.nw --prefix CONS`  |
 | `--evaluate`   | `-f e` | Optimize model parameters and/or branch lengths on a fixed tree topology |
-| `--loglh`      | `N/A`  | Compute log-likelihood of a given tree _without_ any optimization.  |
+| `--fast`       | `N/A` | **(NEW v2.0)** Run FAST topological search to find the best-scoring ML tree |
+| `--loglh`      | `N/A` | Compute log-likelihood of a given tree _without_ any optimization.  |
 | `--parse`      | `N/A` | Parse alignment, compress patterns and create binary MSA file  |
 | [**`--rfdist`**](https://github.com/amkozlov/raxml-ng/wiki/Topological-distance-calculation)     | `-f r` | Compute Robinson-Foulds (RF) distance between trees. Usage:<br> `raxml-ng --rfdist --tree alltrees.nw --prefix RF`|
 | `--search`     | `-f d` | Run topology search to find the best-scoring ML tree (**default**) |
-| `--sitelh`     | `-f g` | Print per-site log-likelihood values **(NEW v1.0)** Usage:<br>`raxml-ng --sitelh --msa ali.phy --tree best.tre --model HKY --prefix siteLH` |
+| `--sitelh`     | `-f g` | Print per-site log-likelihood values <br> Usage:<br>`raxml-ng --sitelh --msa ali.phy --tree best.tre --model HKY --prefix siteLH` |
 | `--support`    | `-f b`  | Compute bipartition support for a given reference tree (e.g., best ML tree)                                 using an existing set of replicate trees (e.g., bootstrap trees obtained with `--bootstrap` option above). Usage:<br> `raxml-ng --support --tree bestML.tree --bs-trees bootstraps.tree`|
 | `--start`      | `-y` | Generate parsimony/random starting trees and exit  |
 | `--terrace`    | `N/A` | Check whether a tree lies on a phylogenetic terrace. Usage:<br> `raxml-ng --terrace --tree best.tre --msa ali.fa --model partition.txt`  |
