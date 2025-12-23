@@ -33,6 +33,13 @@ docker run -it --rm -v /home/user/mydatafolder:/data raxml-ng raxml-ng --msa /da
 ```
 **NOTE:** Only `x86-64` images are available so far.
 
+## Galaxy
+
+Latest stable version (currently: `1.2.2`) is available on [Galaxy-Europe webserver](https://usegalaxy.eu/?tool_id=toolshed.g2.bx.psu.edu%2Frepos%2Fiuc%2Fraxmlng%2Fraxmlng%2F1.2.2%2Bgalaxy0&version=latest).
+
+This is a great option if you want to try RAxML-NG without local installation, prefer a graphical user interface, or want to integrate RAxML-NG into your data analysis workflow.
+Learn more about Galaxy project: https://galaxyproject.org/
+
 ## MPI-enabled version
 
 For clusters/supercomputers, we provide an installation package with pre-built `libpll`, which greatly simplifies the compilation process. 
