@@ -16,6 +16,21 @@ Best-fit model saved to: /home/alex/prot21.fa.raxml.moose.bestModel
 Binary MSA file saved to: /home/alex/prot21.fa.raxml.rba
 ```
 
+### Model selection with partitioning
+
+MOOSE can also perform model selection on partitioned alignments:
+
+`raxml-ng --moose --msa prot21.fa --model prot21.part`
+
+Here, `prot21.part` must be a standard [raxml-ng partition file](https://github.com/amkozlov/raxml-ng/wiki/Input-data#multiple-models), e.g.:
+
+```
+LG, p1 = 1-20, 81-113
+LG, p2 = 21-50
+LG, p3 = 51-80
+```
+However, unlike in a regular tree search mode, specific per-partition models (`LG`) will be ignored and replaced with the best-fit models identified by MOOSE.
+
 ## Automatic model selection before ML tree search
 
 For this, just specify `--model DNA` or `--model AA` in the command line, e.g.:
