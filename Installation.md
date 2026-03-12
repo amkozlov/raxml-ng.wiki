@@ -42,7 +42,9 @@ Learn more about Galaxy project: https://galaxyproject.org/
 
 ## MPI-enabled version (deprecated)
 
-For clusters/supercomputers, we provide an installation package with pre-built `libpll`, which greatly simplifies the compilation process. 
+**For raxml-ng 2.x with MPI support, [please build from source](https://github.com/amkozlov/raxml-ng/wiki/Installation#building-from-source).**
+
+For raxml-ng 1.x, we provide an installation package with pre-built `libpll`, which greatly simplifies the compilation process. 
 
 In order to compile RAxML-NG for your system:
 
