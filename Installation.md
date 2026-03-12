@@ -40,7 +40,7 @@ Latest stable version (currently: `1.2.2`) is available on [Galaxy-Europe webser
 This is a great option if you want to try RAxML-NG without local installation, prefer a graphical user interface, or want to integrate RAxML-NG into your data analysis workflow.
 Learn more about Galaxy project: https://galaxyproject.org/
 
-## MPI-enabled version (deprecated)
+## MPI-enabled version
 
 **For raxml-ng 2.x with MPI support, [please build from source](https://github.com/amkozlov/raxml-ng/wiki/Installation#building-from-source).**
 
