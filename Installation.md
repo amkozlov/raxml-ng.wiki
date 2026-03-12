@@ -16,20 +16,20 @@ RAxML-NG is also available as [bioconda package](https://anaconda.org/bioconda/r
 
 Container images are available from both [DockerHub](https://hub.docker.com/r/amkozlov/raxml-ng) and [GitHub](https://github.com/amkozlov/raxml-ng/pkgs/container/raxml-ng).
 
-Install latest stable version (currently: `1.2.2`) from DockerHub:
+Install latest stable version (currently: `2.0.0`) from DockerHub:
 
 ```
 docker pull amkozlov/raxml-ng
 ```
 
-Install `v2` from GitHub:
+Install `v2.x` from GitHub:
 
 ```
 docker pull ghcr.io/amkozlov/raxml-ng:2
 ```
 Usage example:
 ```
-docker run -it --rm -v /home/user/mydatafolder:/data raxml-ng raxml-ng --msa /data/dna125.fasta --model GTR+G
+docker run -it --rm -v /home/user/mydatafolder:/data amkozlov/raxml-ng raxml-ng --msa /data/dna125.fasta --model GTR+G
 ```
 **NOTE:** Only `x86-64` images are available so far.
 
@@ -40,7 +40,7 @@ Latest stable version (currently: `1.2.2`) is available on [Galaxy-Europe webser
 This is a great option if you want to try RAxML-NG without local installation, prefer a graphical user interface, or want to integrate RAxML-NG into your data analysis workflow.
 Learn more about Galaxy project: https://galaxyproject.org/
 
-## MPI-enabled version
+## MPI-enabled version (deprecated)
 
 For clusters/supercomputers, we provide an installation package with pre-built `libpll`, which greatly simplifies the compilation process. 
 
@@ -59,14 +59,15 @@ In order to compile RAxML-NG for your system:
 
 ## Building from source
 
-**1. Install the dependencies.**
+**1. Install the dependencies (optional but recommended)**
 
 On Ubuntu and other Debian-based systems, you can simply run:
 ```
-sudo apt-get install flex bison libgmp3-dev libgtest-dev libgmock-dev
+sudo apt-get install libhts-dev libhtscodecs-dev libgmp3-dev libgtest-dev libgmock-dev
 ```
 For other systems, please make sure you have following packages/libraries installed:  
-[`GNU Bison`](http://www.gnu.org/software/bison/) [`Flex`](http://flex.sourceforge.net/) (optional : [`GMP`](https://gmplib.org/))
+- [`htslib`](https://github.com/samtools/htslib)
+- [`GMP`](https://gmplib.org/)
 
 **2. Build RAxML-NG.**
 
@@ -96,7 +97,7 @@ Portable PTHREADS version (static linkage, compatible with old non-AVX CPUs):
 git clone --recursive https://github.com/amkozlov/raxml-ng
 cd raxml-ng
 mkdir build && cd build
-cmake -DSTATIC_BUILD=ON -DENABLE_RAXML_SIMD=OFF -DENABLE_PLLMOD_SIMD=OFF ..
+cmake -DSTATIC_BUILD=ON -DPORTABLE_BUILD=ON ..
 make
 ```
 
@@ -138,18 +139,6 @@ RAxML-NG can read input MSA files in VCF format if compiled with `htslib`:
     cmake -DUSE_VCF=ON ..
     make
     ```
-
-### Building adaptive branch
-
-You can build experimental adaptive branch as follows:
-
-```
-git clone --recursive -b adaptive https://github.com/amkozlov/raxml-ng/ raxml-ng-adaptive
-cd raxml-ng-adaptive
-mkdir build && cd build
-cmake ..
-make
-```
 
 ## Troubleshooting
 **Problem #1:** CMake fails to find the correct GCC version.
