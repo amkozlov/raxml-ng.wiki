@@ -19,7 +19,7 @@ RAxML-NG supports several types of analysis, which can be selected by specifying
 
 |    Command     | RAxML 8.x<br>equivalent |  Meaning  |
 |----------------|:-----------------------:|-----------|
-| `--all`        | `-f a`  | Combined tree search and bootstrapping analysis; bootstrap support values will be plotted onto the best-scoring ML tree.<br> **NOTE:** By default, this command will perform 'slow' bootstrapping procedure. A plethora of alternative (faster) support metrics are available and can be selected via the `--bs-metric` flag. -> [see details](../Computing-branch-support-metrics)|
+| `--all`        | `-f a`  | Combined tree search and bootstrapping analysis; bootstrap support values will be plotted onto the best-scoring ML tree.<br> **NOTE:** By default, this command will perform 'slow' bootstrapping procedure. A plethora of alternative (faster) support metrics are available and can be selected via the `--bs-metric` flag. -> [see details](Computing-branch-support-metrics)|
 | `--allfast`    | `N/A`    | **(v2)** Fast ML tree search + EBG branch supports |
 | [**`--ancestral`**](../Ancestral-state-reconstruction)  | `-f A`  | Marginal ancestral state reconstruction. Usage:<br>`raxml-ng --ancestral --msa ali.phy --tree best.tre --model HKY --prefix ASR` |
 | `--bootstrap`  | `-b`    | Run non-parametric bootstrap analysis (equivalent to 'slow' bootstrapping in RAxML). Number of bootstrap replicates and other parameters [can be changed with respective options](../Tuning-model-optimization-and-tree-search#bootstrapping). |
