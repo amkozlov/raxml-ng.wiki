@@ -21,12 +21,12 @@ RAxML-NG supports several types of analysis, which can be selected by specifying
 |----------------|:-----------------------:|-----------|
 | `--all`        | `-f a`  | Combined tree search and bootstrapping analysis; bootstrap support values will be plotted onto the best-scoring ML tree.<br> **NOTE:** By default, this command will perform 'slow' bootstrapping procedure. A plethora of alternative (faster) support metrics are available and can be selected via the `--bs-metric` flag. -> [see details](Computing-branch-support-metrics)|
 | `--allfast`    | `N/A`    | **(v2)** Fast ML tree search + EBG branch supports |
-| [**`--ancestral`**](../Ancestral-state-reconstruction)  | `-f A`  | Marginal ancestral state reconstruction. Usage:<br>`raxml-ng --ancestral --msa ali.phy --tree best.tre --model HKY --prefix ASR` |
-| `--bootstrap`  | `-b`    | Run non-parametric bootstrap analysis (equivalent to 'slow' bootstrapping in RAxML). Number of bootstrap replicates and other parameters [can be changed with respective options](../Tuning-model-optimization-and-tree-search#bootstrapping). |
+| [**`--ancestral`**](Ancestral-state-reconstruction)  | `-f A`  | Marginal ancestral state reconstruction. Usage:<br>`raxml-ng --ancestral --msa ali.phy --tree best.tre --model HKY --prefix ASR` |
+| `--bootstrap`  | `-b`    | Run non-parametric bootstrap analysis (equivalent to 'slow' bootstrapping in RAxML). Number of bootstrap replicates and other parameters [can be changed with respective options](Tuning-model-optimization-and-tree-search#bootstrapping). |
 | `--bsconverge` | `-I`   | A posteriori bootstrap convergence test. Usage:<br> `raxml-ng --bsconverge --bs-trees bootstraps.tree --bs-cutoff 0.03`|
 | `--bsmsa`      | `-f j` | Generate bootstrap replicate alignments. Usage:<br> `raxml-ng --bsmsa --msa ali.fa --model partition.txt --bs-trees 100`<br>**NOTE**: you can also use `--bs-write-msa` flag in combination with `--all` or `--bootstrap` command to to write out replicates|
 | `--check`      | `-f c` | Check alignment file and remove any columns consisting entirely of gaps  |
-| [**`--consense`**](../Consensus-tree-building)   | `-J`   | Build a consensus tree. Usage:<br> `raxml-ng --consense MR --tree alltrees.nw --prefix CONS`  |
+| [**`--consense`**](Consensus-tree-building)   | `-J`   | Build a consensus tree. Usage:<br> `raxml-ng --consense MR --tree alltrees.nw --prefix CONS`  |
 | `--evaluate`   | `-f e` | Optimize model parameters and/or branch lengths on a fixed tree topology |
 | `--fast`       | `N/A` | **(v2)** Run FAST topological search to find the best-scoring ML tree |
 | `--loglh`      | `N/A` | Compute log-likelihood of a given tree _without_ any optimization.  |
@@ -34,7 +34,7 @@ RAxML-NG supports several types of analysis, which can be selected by specifying
 | `--mutmap`     | `N/A` | **(v2)** Map mutations to the tree branches.  |
 | `--parse`      | `N/A` | Parse alignment, compress patterns and create binary MSA file  |
 | `--pythia`     | `N/A` | **(v2)** Compute and print Pythia MSA difficulty score  |
-| [**`--rfdist`**](../Topological-distance-calculation)     | `-f r` | Compute Robinson-Foulds (RF) distance between trees. Usage:<br> `raxml-ng --rfdist --tree alltrees.nw --prefix RF`|
+| [**`--rfdist`**](Topological-distance-calculation)     | `-f r` | Compute Robinson-Foulds (RF) distance between trees. Usage:<br> `raxml-ng --rfdist --tree alltrees.nw --prefix RF`|
 | `--search`     | `-f d` | Run topology search to find the best-scoring ML tree (**default**) |
 | `--sitelh`     | `-f g` | Print per-site log-likelihood values <br> Usage:<br>`raxml-ng --sitelh --msa ali.phy --tree best.tre --model HKY --prefix siteLH` |
 | `--support`    | `-f b`  | Compute bipartition support for a given reference tree (e.g., best ML tree)                                 using an existing set of replicate trees (e.g., bootstrap trees obtained with `--bootstrap` option above). Usage:<br> `raxml-ng --support --tree bestML.tree --bs-trees bootstraps.tree`|
@@ -59,7 +59,7 @@ Option: `--model DNA` | `--model AA` | `--model BIN`    **(NEW v2.0)**
 RAxML-NG can automatically determine the best-fit model based on information theory criteria such as BIC or AIC.
 This functionality is similar to [ModelTest-NG](https://github.com/ddarriba/modeltest) and [IQTree-ModelFinder](https://www.nature.com/articles/nmeth.4285).
 
-For details, please see: [MOOSE](../Automatic-model-selection-(MOOSE))
+For details, please see: [MOOSE](Automatic-model-selection-(MOOSE))
 
 ### Single model
 
