@@ -19,14 +19,14 @@ RAxML-NG supports several types of analysis, which can be selected by specifying
 
 |    Command     | RAxML 8.x<br>equivalent |  Meaning  |
 |----------------|:-----------------------:|-----------|
-| `--all`        | `-f a`  | Combined tree search and bootstrapping analysis; bootstrap support values will be plotted onto the best-scoring ML tree.<br> **NOTE:** By default, this command will perform 'slow' bootstrapping procedure. A plethora of alternative (faster) support metrics are available and can be selected via the `--bs-metric` flag. -> [see details](https://github.com/amkozlov/raxml-ng/wiki/Computing-branch-support-metrics)|
+| `--all`        | `-f a`  | Combined tree search and bootstrapping analysis; bootstrap support values will be plotted onto the best-scoring ML tree.<br> **NOTE:** By default, this command will perform 'slow' bootstrapping procedure. A plethora of alternative (faster) support metrics are available and can be selected via the `--bs-metric` flag. -> [see details](../Computing-branch-support-metrics)|
 | `--allfast`    | `N/A`    | **(v2)** Fast ML tree search + EBG branch supports |
-| [**`--ancestral`**](https://github.com/amkozlov/raxml-ng/wiki/Ancestral-state-reconstruction)  | `-f A`  | Marginal ancestral state reconstruction. Usage:<br>`raxml-ng --ancestral --msa ali.phy --tree best.tre --model HKY --prefix ASR` |
-| `--bootstrap`  | `-b`    | Run non-parametric bootstrap analysis (equivalent to 'slow' bootstrapping in RAxML). Number of bootstrap replicates and other parameters [can be changed with respective options](https://github.com/amkozlov/raxml-ng/wiki/Tuning-model-optimization-and-tree-search#bootstrapping). |
+| [**`--ancestral`**](../Ancestral-state-reconstruction)  | `-f A`  | Marginal ancestral state reconstruction. Usage:<br>`raxml-ng --ancestral --msa ali.phy --tree best.tre --model HKY --prefix ASR` |
+| `--bootstrap`  | `-b`    | Run non-parametric bootstrap analysis (equivalent to 'slow' bootstrapping in RAxML). Number of bootstrap replicates and other parameters [can be changed with respective options](../Tuning-model-optimization-and-tree-search#bootstrapping). |
 | `--bsconverge` | `-I`   | A posteriori bootstrap convergence test. Usage:<br> `raxml-ng --bsconverge --bs-trees bootstraps.tree --bs-cutoff 0.03`|
 | `--bsmsa`      | `-f j` | Generate bootstrap replicate alignments. Usage:<br> `raxml-ng --bsmsa --msa ali.fa --model partition.txt --bs-trees 100`<br>**NOTE**: you can also use `--bs-write-msa` flag in combination with `--all` or `--bootstrap` command to to write out replicates|
 | `--check`      | `-f c` | Check alignment file and remove any columns consisting entirely of gaps  |
-| [**`--consense`**](https://github.com/amkozlov/raxml-ng/wiki/Consensus-tree-building)   | `-J`   | Build a consensus tree. Usage:<br> `raxml-ng --consense MR --tree alltrees.nw --prefix CONS`  |
+| [**`--consense`**](../Consensus-tree-building)   | `-J`   | Build a consensus tree. Usage:<br> `raxml-ng --consense MR --tree alltrees.nw --prefix CONS`  |
 | `--evaluate`   | `-f e` | Optimize model parameters and/or branch lengths on a fixed tree topology |
 | `--fast`       | `N/A` | **(v2)** Run FAST topological search to find the best-scoring ML tree |
 | `--loglh`      | `N/A` | Compute log-likelihood of a given tree _without_ any optimization.  |
@@ -34,7 +34,7 @@ RAxML-NG supports several types of analysis, which can be selected by specifying
 | `--mutmap`     | `N/A` | **(v2)** Map mutations to the tree branches.  |
 | `--parse`      | `N/A` | Parse alignment, compress patterns and create binary MSA file  |
 | `--pythia`     | `N/A` | **(v2)** Compute and print Pythia MSA difficulty score  |
-| [**`--rfdist`**](https://github.com/amkozlov/raxml-ng/wiki/Topological-distance-calculation)     | `-f r` | Compute Robinson-Foulds (RF) distance between trees. Usage:<br> `raxml-ng --rfdist --tree alltrees.nw --prefix RF`|
+| [**`--rfdist`**](../Topological-distance-calculation)     | `-f r` | Compute Robinson-Foulds (RF) distance between trees. Usage:<br> `raxml-ng --rfdist --tree alltrees.nw --prefix RF`|
 | `--search`     | `-f d` | Run topology search to find the best-scoring ML tree (**default**) |
 | `--sitelh`     | `-f g` | Print per-site log-likelihood values <br> Usage:<br>`raxml-ng --sitelh --msa ali.phy --tree best.tre --model HKY --prefix siteLH` |
 | `--support`    | `-f b`  | Compute bipartition support for a given reference tree (e.g., best ML tree)                                 using an existing set of replicate trees (e.g., bootstrap trees obtained with `--bootstrap` option above). Usage:<br> `raxml-ng --support --tree bestML.tree --bs-trees bootstraps.tree`|
@@ -44,7 +44,7 @@ RAxML-NG supports several types of analysis, which can be selected by specifying
 ## Multiple sequence alignment 
 Option: `--msa FILE` _(mandatory)_
 
-RAxML-NG supports alignments in FASTA, PHYLIP and [CATG](https://github.com/amkozlov/raxml-ng/wiki/Input-data#catg-file-format) formats.
+RAxML-NG supports alignments in FASTA, PHYLIP and [CATG](#catg-file-format) formats.
 
 By default, RAxML-NG will try to automatically detect alignment format based on the file contents. Usually this works just fine, but you can also specify the alignment format explicitly with the `--msa-format` option. 
 
@@ -59,7 +59,7 @@ Option: `--model DNA` | `--model AA` | `--model BIN`    **(NEW v2.0)**
 RAxML-NG can automatically determine the best-fit model based on information theory criteria such as BIC or AIC.
 This functionality is similar to [ModelTest-NG](https://github.com/ddarriba/modeltest) and [IQTree-ModelFinder](https://www.nature.com/articles/nmeth.4285).
 
-For details, please see: [MOOSE](https://github.com/amkozlov/raxml-ng/wiki/Automatic-model-selection-(MOOSE))
+For details, please see: [MOOSE](../Automatic-model-selection-(MOOSE))
 
 ### Single model
 
@@ -69,18 +69,18 @@ Global per-alignment evolutionary model can be given as a string on the command 
 Model specification always starts with a substitution matrix name, e.g., `GTR` for DNA data or `LG` for protein data. 
 Several optional modifiers can be added, separated by `+` and in arbitrary order. This notation is inspired by -- and mostly compatible with -- model specification in the [IQ-Tree program](http://www.iqtree.org/) (Nguyen et al. 2015).
 
-**NOTE**: all per-state values (e.g. base frequencies) must be given in the [following order](https://github.com/amkozlov/raxml-ng/wiki/Input-data#state-encoding--order).
+**NOTE**: all per-state values (e.g. base frequencies) must be given in the [following order](#state-encoding--order).
 
 All substitution matrices and modifiers are summarized in the following table:
 
 |          Modifier      |    Possible values |
 |------------------------|--------------------|
-| Substitution matrix<br>| **DNA data**: `JC`, `K80`, `F81`, `HKY`, `TN93ef`, `TN93`, `K81`, `K81uf`, `TPM2`, `TPM2uf`, `TPM3`, `TPM3uf`, `TIM1`, `TIM1uf`, `TIM2`, `TIM2uf`, `TIM3`, `TIM3uf`,`TVMef`, `TVM`, `SYM`, `GTR` [-> see details](https://github.com/ddarriba/modeltest/wiki/Models-of-Evolution)<br> **Protein data***: `Blosum62`, `cpREV`, `Dayhoff`, `DCMut`, `DEN`, `FLAVI`, `FLU`, `HIVb`,`HIVw`, `JTT`, `JTT-DCMut`, `LG`, `mtART`,`mtINV`, `mtMAM`, `mtMET`, `mtREV`, `mtVER`, `mtZOA`, `PMB`, `Q.pfam`, `Q.bird`, `Q.insect`, `Q…mammal`, `Q.plant`, `Q.yeast` [(ref.)](https://doi.org/10.1093/sysbio/syab010), `rtREV`,`stmtREV`, `VT`, `WAG`, `LG4M` (implies `+G4`), `LG4X` (implies `+R4`), `PROTGTR` <br> **Binary data (0/1)**: `BIN` <br> **Morphological/multistate:** `MULTIx_MK`, `MULTIx_GTR` (where `x` = number of states, e.g.: `MULTI8_MK` for a 8-state model with equal rates) [state encoding](https://github.com/amkozlov/raxml-ng/wiki/Input-data#state-encoding--order) <br> **Unphased diploid genotypes (10 states)**: `GT10` (=`GTGTR4`) `GTJC` `GTHKY4` `GTGTR` [-> see details](https://doi.org/10.1186/s13059-021-02583-w) <br> **(v2+)** **Phased diploid genotypes (16 states):** `GT16` `GT16JC` `GT16GTR` [-> see details](https://doi.org/10.1186/s13059-021-02583-w) <br> **User-defined symmetries**: e.g. `DNA010010` (equivalent to `HKY`) or `MULTI5_USERabcdeabcde` <br> **Fixed user-defined rates**: e.g. `HKY{1.0/2.5}` or `GTR{0.5/2.0/1.0/1.2/0.1/1.0}` or `PROTGTR{rates.txt}`. The rates above define upper triangle of the substitution matrix, e.g. for `GTR` the order is `A-C`, `A-G`, `A-T`, `C-G`, `C-T`, `G-T` <br> **PAML format**: e.g. `PROTGTR{paml.txt}` (lower triangle of substitution matrix + equilibrium frequencies in a single text file, [example](http://www.atgc-montpellier.fr/download/datasets/models/lg_LG.PAML.txt)) |
+| Substitution matrix<br>| **DNA data**: `JC`, `K80`, `F81`, `HKY`, `TN93ef`, `TN93`, `K81`, `K81uf`, `TPM2`, `TPM2uf`, `TPM3`, `TPM3uf`, `TIM1`, `TIM1uf`, `TIM2`, `TIM2uf`, `TIM3`, `TIM3uf`,`TVMef`, `TVM`, `SYM`, `GTR` [-> see details](https://github.com/ddarriba/modeltest/wiki/Models-of-Evolution)<br> **Protein data***: `Blosum62`, `cpREV`, `Dayhoff`, `DCMut`, `DEN`, `FLAVI`, `FLU`, `HIVb`,`HIVw`, `JTT`, `JTT-DCMut`, `LG`, `mtART`,`mtINV`, `mtMAM`, `mtMET`, `mtREV`, `mtVER`, `mtZOA`, `PMB`, `Q.pfam`, `Q.bird`, `Q.insect`, `Q…mammal`, `Q.plant`, `Q.yeast` [(ref.)](https://doi.org/10.1093/sysbio/syab010), `rtREV`,`stmtREV`, `VT`, `WAG`, `LG4M` (implies `+G4`), `LG4X` (implies `+R4`), `PROTGTR` <br> **Binary data (0/1)**: `BIN` <br> **Morphological/multistate:** `MULTIx_MK`, `MULTIx_GTR` (where `x` = number of states, e.g.: `MULTI8_MK` for a 8-state model with equal rates) [state encoding](#state-encoding--order) <br> **Unphased diploid genotypes (10 states)**: `GT10` (=`GTGTR4`) `GTJC` `GTHKY4` `GTGTR` [-> see details](https://doi.org/10.1186/s13059-021-02583-w) <br> **(v2+)** **Phased diploid genotypes (16 states):** `GT16` `GT16JC` `GT16GTR` [-> see details](https://doi.org/10.1186/s13059-021-02583-w) <br> **User-defined symmetries**: e.g. `DNA010010` (equivalent to `HKY`) or `MULTI5_USERabcdeabcde` <br> **Fixed user-defined rates**: e.g. `HKY{1.0/2.5}` or `GTR{0.5/2.0/1.0/1.2/0.1/1.0}` or `PROTGTR{rates.txt}`. The rates above define upper triangle of the substitution matrix, e.g. for `GTR` the order is `A-C`, `A-G`, `A-T`, `C-G`, `C-T`, `G-T` <br> **PAML format**: e.g. `PROTGTR{paml.txt}` (lower triangle of substitution matrix + equilibrium frequencies in a single text file, [example](http://www.atgc-montpellier.fr/download/datasets/models/lg_LG.PAML.txt)) |
 | Stationary frequencies | `+F` or `+FC` (empirical)<br> `+FO` (ML estimate)<br> `+FE` (equal) <br>`+FU{f1/f2/../fn}` (user-defined: `f1 f2 ... fn`) <br>`+FU{freqs.txt}` (user-defined from file) |
 | Proportion of <br> invariant sites | `+I` or `+IO` (ML estimate)<br>`+IC` (empirical)<br> `+IU{p}` (user-defined: `p`)
 | Among-site rate <br> heterogeneity model | `+G` or `+G4m` (discrete GAMMA with 4 categories, *mean* category rates, ML estimate of alpha) <br>`+GA` (as above, but with *median* category rates) <br>`+Gn` (discrete GAMMA with `n` categories, ML estimate of alpha) <br>`+Gn{a}` (discrete GAMMA with `n` categories and user-defined alpha `a`) <br>`+Rn` (FreeRate with `n` categories, ML estimate of rates and weights) <br>`+Rn{r1/r2/../rn}{w1/w2/../wn}` (FreeRate with `n` categories, user-defined rates `r1 r2 ... rn` and weights `w1 w2 ... wn`)|
 | Ascertainment bias <br> correction | `+ASC_LEWIS` (Lewis' method)<br>`+ASC_FELS{w}` (Felsenstein's method with total number of invariable sites `w`)<br> `+ASC_STAM{w1/w2/../wn}` (Stamatakis' method with per-state invariable site numbers `w1 w2 ... wn`)<br> **NOTE:** When using `+ASC` models, you have to **remove all invariant sites** from the MSA!
-| Custom <br> character-to-state mapping | `+M{statechars}{gapchars}` e.g. `MULTI6_GTR+M{ABCDEF}{X-?}`<br>`+Mi{statechars}{gapchars}` same as above, but `statechars` are case-insensitive<br> `+M{charmap.txt}` mapping defined in `charmap.txt` file [(see below)](https://github.com/amkozlov/raxml-ng/wiki/Input-data#user-defined-state-encoding)
+| Custom <br> character-to-state mapping | `+M{statechars}{gapchars}` e.g. `MULTI6_GTR+M{ABCDEF}{X-?}`<br>`+Mi{statechars}{gapchars}` same as above, but `statechars` are case-insensitive<br> `+M{charmap.txt}` mapping defined in `charmap.txt` file [(see below)](#user-defined-state-encoding)
 
 
 \* see [libpll wiki](https://github.com/xflouris/libpll/wiki/Substitution-Models) for details & references
@@ -211,12 +211,12 @@ Here,
 - `line #3`: space-separated codes for 4 *model* states. Please note, that those codes are used for output purposes only. However, the *order of states* is important, since it will be used to interpret the following lines in this file, as well as user-defined state frequencies (`+FU`), substitution rates etc.
 - `lines #4 to #23`: mapping each observed state to a subset of model states (likelihood vector)
 
-In order to define the custom state encoding, this character mapping file must be used with the `+M` model modifier [(see above)](https://github.com/amkozlov/raxml-ng/wiki/Input-data#evolutionary-model).
+In order to define the custom state encoding, this character mapping file must be used with the `+M` model modifier [(see above)](#evolutionary-model).
 
 ## CATG file format
 
 The CATG format is a simple text-based format for representing sequence uncertainty, which was originally proposed by Deren Eaton, the author of the PyRAD software. The format is similar to 'transposed' PHYLIP (alignment sites are given in rows instead of columns), and allows to specify per-state likelihoods for each alignment position. A CATG file starts with a two-line header: the first line contains the number
-of taxa (`n`) and alignment sites (`m`), and the second line – a tab-separated list of `n` taxon names. The following `m` lines contain the actual alignment data for sites 1 to `m`. In these lines, columns 2 to `n` contain comma-separated lists of per-state likelihoods for the respective taxa (in the same order as given in the 2nd header line). The first column contains a consensus state for each taxon in the [IUPAC](https://www.bioinformatics.org/sms/iupac.html) encoding. Although this consensus information is redundant, it improves the readability of the file. Likelihood values must be given in the `C`, `A`, `T`, `G` order for DNA, for other datatypes [please see here](https://github.com/amkozlov/raxml-ng/wiki/Input-data#state-encoding--order).
+of taxa (`n`) and alignment sites (`m`), and the second line – a tab-separated list of `n` taxon names. The following `m` lines contain the actual alignment data for sites 1 to `m`. In these lines, columns 2 to `n` contain comma-separated lists of per-state likelihoods for the respective taxa (in the same order as given in the 2nd header line). The first column contains a consensus state for each taxon in the [IUPAC](https://www.bioinformatics.org/sms/iupac.html) encoding. Although this consensus information is redundant, it improves the readability of the file. Likelihood values must be given in the `C`, `A`, `T`, `G` order for DNA, for other datatypes [please see here](#state-encoding--order).
 
 Sample CATG file:
 
