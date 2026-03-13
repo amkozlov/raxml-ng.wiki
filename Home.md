@@ -17,7 +17,7 @@
   - [Multiple sequence alignment](Input-data#multiple-sequence-alignment)
   - [Evolutionary model](Input-data#evolutionary-model)
   - [Starting tree](Input-data#starting-trees)
-* [**Output: files and settings**](Output:-files-and-settings)
+* [**Output: files and settings**](./Output:-files-and-settings)
   - [Prefix](Output:-files-and-settings#output-prefix)
   - [Output files](Output:-files-and-settings#output-prefix)
   - [Re-running the analysis](Output:-files-and-settings#re-running-the-analysis)
