@@ -39,6 +39,10 @@ For this, just specify `--model DNA` or `--model AA` in the command line, e.g.:
 
 `raxml-ng --fast --msa prot21.fa --model AA`
 
+It also works with partitioned alignments, just prefix your partition file with `auto=`, e.g.:
+
+`raxml-ng --msa prot21.fa --model auto=prot21.part`
+
 
 ## MOOSE options
 
