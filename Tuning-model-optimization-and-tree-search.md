@@ -16,7 +16,7 @@ raxml-ng --loglh --msa test.fa --tree oldRun.raxml.bestTree --model oldRun.raxml
 
 Please note, that `--opt-branches off` and `--opt-model off` options have no effect in the tree search mode. 
 
-2. Alternatively, individual parameters can be fixed to the user-specified values by making adjustments to the [model definition](https://github.com/amkozlov/raxml-ng/wiki/Input-data#single-model). For instance:
+2. Alternatively, individual parameters can be fixed to the user-specified values by making adjustments to the [model definition](./Input-data#single-model). For instance:
 ```
 raxml-ng --msa test.fa --model HKY{2.3/1}+G{1.5}
 ```
@@ -96,7 +96,7 @@ raxml-ng --support --tree bestML.tree --bs-trees bootstraps.tree --bs-metric TBE
 
 Option: `--bs-metric VAL1,VAL2,...`
 
-In [raxml-ng v2.0 (under development)](https://github.com/amkozlov/raxml-ng/wiki/Installation#building-development-branch), several fast support metrics have been implemented:
+In [raxml-ng v2.0](https://github.com/amkozlov/raxml-ng/releases/tag/2.0.0), several fast support metrics have been implemented:
 
 |     Command            |   Meaning         | Reference   |
 |------------------------|-------------------|-------------|
@@ -111,7 +111,7 @@ In [raxml-ng v2.0 (under development)](https://github.com/amkozlov/raxml-ng/wiki
 
 Multiple support metrics can be computed at once, e.g. `--bs-metric ebg,pbs,sh`.
 
-For usage details, please see: [Computing branch support metrics](https://github.com/amkozlov/raxml-ng/wiki/Computing-branch-support-metrics)
+For usage details, please see: [Computing branch support metrics](./Computing-branch-support-metrics)
 
 ## Expert options
 
@@ -162,7 +162,4 @@ _(v2)_ = available since raxml-ng v2.0
 | `--extra seq-allgap-keep`   | _(v2)_ Keep all-gap sequences |
 | `--extra seq-allgap-remove` | _(v2)_ Remove all-gap sequences |
 | `--extra seq-allgap-error`  | _(v2)_ Exit with an error if all-gap sequences are present |
-
-
-
 

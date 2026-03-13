@@ -1,13 +1,13 @@
 **IMPORTANT NOTE**: This tutorial describes the functionality of [RAxML-NG v. 0.8.0](https://github.com/amkozlov/raxml-ng/releases/tag/0.8.0) and later!
 
-* [Intro](https://github.com/amkozlov/raxml-ng/wiki/Tutorial#intro)
-* [Getting help](https://github.com/amkozlov/raxml-ng/wiki/Tutorial#getting-help)
-* [Preparing the alignment](https://github.com/amkozlov/raxml-ng/wiki/Tutorial#preparing-the-alignment)
-* [Tree inference](https://github.com/amkozlov/raxml-ng/wiki/Tutorial#tree-inference)
-* [Bootstrapping](https://github.com/amkozlov/raxml-ng/wiki/Tutorial#bootstrapping)
-* [Tree likelihood evaluation](https://github.com/amkozlov/raxml-ng/wiki/Tutorial#tree-likelihood-evaluation)
-* [Partitioned analysis](https://github.com/amkozlov/raxml-ng/wiki/Tutorial#partitioned-analysis)
-* [Advanced Tutorial](https://github.com/amkozlov/raxml-ng/wiki/Advanced-Tutorial)
+* [Intro](#intro)
+* [Getting help](#getting-help)
+* [Preparing the alignment](#preparing-the-alignment)
+* [Tree inference](#tree-inference)
+* [Bootstrapping](#bootstrapping)
+* [Tree likelihood evaluation](#tree-likelihood-evaluation)
+* [Partitioned analysis](#partitioned-analysis)
+* [Advanced Tutorial](./Advanced-Tutorial)
 
 # Intro
 RAxML-NG replaces standard RAxML as well as the corresponding supercomputer version ExaML. So RAxML-NG is one single code base that scales from the laptop to the supercomputer. RAxML-NG does not (yet) support all options of standard RAxML, only the most important and frequently used ones. Some options are now implemented as stand-alone tools, e.g. [phylogenetic placement (EPA)](https://github.com/Pbdas/epa-ng).
@@ -15,7 +15,7 @@ RAxML-NG replaces standard RAxML as well as the corresponding supercomputer vers
 This tutorial is partially based on RAxML-NG practical taught by Alexandros Stamatakis at [COME 2018](http://meetings.embo.org/event/18-computational-evolution). It will cover most common use cases, for information on advanced usage see next section.
 
 Before you start:
-* Download and install RAxML-NG ([instructions](https://github.com/amkozlov/raxml-ng/wiki/Installation))
+* Download and install RAxML-NG ([instructions](./Installation))
 * Download toy datasets: https://github.com/amkozlov/ng-tutorial
 
 Check that you have RAxML-NG version 0.8.0 BETA or later:
@@ -59,7 +59,7 @@ Commands (mutually exclusive):
 
 [...]
 ```
-More comprehensive documentation is available in [GitHub wiki](https://github.com/amkozlov/raxml-ng/wiki). 
+More comprehensive documentation is available in [GitHub wiki](./Homei). 
 Further information and benchmarks can be found in [biorxiv preprint](https://www.biorxiv.org/content/early/2018/10/18/447110) and in Chapter 4 of [Alexey's PhD thesis](https://sco.h-its.org/exelixis/pubs/dissAlexey.pdf).
 
 If you cannot find an answer to your question in the above sources, or if you think you found a bug, please contact us via [RAxML google group](https://groups.google.com/forum/#!forum/raxml). 
@@ -90,7 +90,7 @@ NOTE: Binary MSA file created: T2.raxml.rba
 Since pattern compression could take quite some time for large MSAs, loading RBA file is (much) faster compared to FASTA or PHYLIP.
 (NOTE: Since pattern compression does not work for probabilistic alignments, RBA file will not be created if input is CATG or VCF).
 
-2. Estimate memory requirements and optimal number of CPUs/threads (see [Parallelization](https://github.com/amkozlov/raxml-ng/wiki/Parallelization#so-how-many-threadscores-should-i-use) section for details)
+2. Estimate memory requirements and optimal number of CPUs/threads (see [Parallelization](./Parallelization#so-how-many-threadscores-should-i-use) section for details)
 ```
 * Estimated memory requirements                : 2 MB
 * Recommended number of threads / MPI processes: 2
@@ -543,4 +543,4 @@ shows that they are almost identical to the "old" values obtained on the `T3` to
 
 # What's next?
 
-Please have a look at our [Advanced Tutorial](https://github.com/amkozlov/raxml-ng/wiki/Advanced-Tutorial)!
+Please have a look at our [Advanced Tutorial](./Advanced-Tutorial)!

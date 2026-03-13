@@ -2,7 +2,7 @@ Starting with RAxML-NG v1.0.0, you might find a line like this at the end of log
 ```
 Consumed energy: 35.958 Wh
 ```
-This value is measured using [RAPL](https://www.kernel.org/doc/html/latest/power/powercap/powercap.html) and gives you *a very rough idea* about electricity usage of your analysis. Usually, it is an *underestimate* which includes energy consumption of CPU and DRAM only. However, it could also be an *overestimate*, e.g. if you run RAxML-NG on a shared server using just a subset of CPU cores. This is because we report system-wide energy consumption here. Unfortunately, energy monitoring on current systems turns out to be [surprisingly tricky](https://github.com/amkozlov/raxml-ng/wiki/Energy-monitoring#why-is-it-so-difficult).
+This value is measured using [RAPL](https://www.kernel.org/doc/html/latest/power/powercap/powercap.html) and gives you *a very rough idea* about electricity usage of your analysis. Usually, it is an *underestimate* which includes energy consumption of CPU and DRAM only. However, it could also be an *overestimate*, e.g. if you run RAxML-NG on a shared server using just a subset of CPU cores. This is because we report system-wide energy consumption here. Unfortunately, energy monitoring on current systems turns out to be [surprisingly tricky](#why-is-it-so-difficult).
 
 Typically, energy monitoring induces very low overhead. Still, if you suspect it slows down your analysis, or causes problems on your system, or makes you sleep worse - just add `--extra energy-off` to disable. In the former two cases, please also [let us know](https://groups.google.com/forum/#!forum/raxml).
 

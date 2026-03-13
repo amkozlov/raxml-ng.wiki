@@ -1,12 +1,12 @@
-* [Checkpointing](https://github.com/amkozlov/raxml-ng/wiki/Tutorial#getting-help)
-* [Terraces](https://github.com/amkozlov/raxml-ng/wiki/Tutorial#getting-help)
+* [Checkpointing](./Checkpointing)
+* [Terraces](./Terraces)
 
 # Intro
 
 Before you start:
-* Download and install RAxML-NG ([instructions](https://github.com/amkozlov/raxml-ng/wiki/Installation))
+* Download and install RAxML-NG ([instructions](./Installation))
 * Download toy datasets: https://github.com/amkozlov/ng-tutorial
-* Read the [Quick Start Tutorial](https://github.com/amkozlov/raxml-ng/wiki/Tutorial)
+* Read the [Quick Start Tutorial](./Tutorial)
 
 # Checkpointing
 RAxML-NG supports **checkpoints** that means if your run crashes because you have exceeded, for instance, 

@@ -1,14 +1,14 @@
-For impatient readers: [**How many threads should I use?**](https://github.com/amkozlov/raxml-ng/wiki/Parallelization#so-how-many-threadscores-should-i-use) 
+For impatient readers: [**How many threads should I use?**](#so-how-many-threadscores-should-i-use) 
 
-- [Intro](https://github.com/amkozlov/raxml-ng/wiki/Parallelization#introduction)
-- [Adaptive parallelization](https://github.com/amkozlov/raxml-ng/wiki/Parallelization#adaptive-parallelization)
-- [Multithreading](https://github.com/amkozlov/raxml-ng/wiki/Parallelization#multithreading-pthreads)
-- [MPI and hybrid](https://github.com/amkozlov/raxml-ng/wiki/Parallelization#mpi-and-hybrid-mpipthreads)
-- [Thread pinning](https://github.com/amkozlov/raxml-ng/wiki/Parallelization#thread-pinning)
-- [Core oversubscription](https://github.com/amkozlov/raxml-ng/wiki/Parallelization#core-oversubscription)
-- [Vector instructions](https://github.com/amkozlov/raxml-ng/wiki/Parallelization#vector-instructions)
-- [How many threads?](https://github.com/amkozlov/raxml-ng/wiki/Parallelization#so-how-many-threadscores-should-i-use)
-- [Coarse-grained parallelization](https://github.com/amkozlov/raxml-ng/wiki/Parallelization#coarse-grained-parallelization-for-short-alignments)
+- [Intro](#introduction)
+- [Adaptive parallelization](#adaptive-parallelization)
+- [Multithreading](#multithreading-pthreads)
+- [MPI and hybrid](#mpi-and-hybrid-mpipthreads)
+- [Thread pinning](#thread-pinning)
+- [Core oversubscription](#core-oversubscription)
+- [Vector instructions](#vector-instructions)
+- [How many threads?](#so-how-many-threadscores-should-i-use)
+- [Coarse-grained parallelization](#coarse-grained-parallelization-for-short-alignments)
 
 
 ## Introduction
@@ -41,7 +41,7 @@ At the moment, adaptive parallelization is based on a *static* heuristic, which 
 By default, RAxML-NG will try to use as many threads as there are CPU cores available in your system (unless alignment is too short, see above). Most modern CPUs employ so-called *hyperthreading* technology, which makes each *physical* core appear as two *logical* cores to software. For instance, on my laptop with [Intel i7-3520M](https://ark.intel.com/products/64893/Intel-Core-i7-3520M-Processor-4M-Cache-up-to-3-60-GHz-) processor, RAxML-NG will detect 4 (logical) cores and use 4 threads by default, even though this CPU has only 2 physical cores. Hyperthreading can be beneficial for some programs, but **RAxML-NG shows best performance with one thread per physical core**. Thus, I would recommend using the `--threads` option to set the number of threads manually, to be on the safe side (for short alignments, use `--threads auto{MAX}`).
 
 ## MPI and hybrid MPI/pthreads
-If [compiled with MPI support](https://github.com/amkozlov/raxml-ng/wiki/Installation#mpi-enabled-version), RAxML-NG can leverage multiple compute nodes for a single analysis. Please check your cluster documentation for system-specific instructions for running MPI programs. In MPI-only mode, you should start 1 MPI process *per physical CPU core* (the number of threads will be set to 1 by default). However, in most cases, hybrid MPI/pthreads setup will be more efficient in terms of both runtime and memory consumption. Typically, you would start 1 MPI rank *per compute node*, and 1 thread per physical core (e.g. `--threads 16` for nodes equipped with dual-slot octa-core CPUs). 
+If [compiled with MPI support](./Installation#mpi-enabled-version), RAxML-NG can leverage multiple compute nodes for a single analysis. Please check your cluster documentation for system-specific instructions for running MPI programs. In MPI-only mode, you should start 1 MPI process *per physical CPU core* (the number of threads will be set to 1 by default). However, in most cases, hybrid MPI/pthreads setup will be more efficient in terms of both runtime and memory consumption. Typically, you would start 1 MPI rank *per compute node*, and 1 thread per physical core (e.g. `--threads 16` for nodes equipped with dual-slot octa-core CPUs). 
 Here is a sample job submission script for our home cluster using 4 nodes * 16 cores:
 
 ```bash
@@ -120,7 +120,7 @@ and so on. For a small dataset like in the example above, the execution time wil
 
 # Coarse-grained parallelization for short alignments
 
-In many practical scenarios, phylogenetic analysis comprises multiple tree inferences, e.g. ML search from distinct starting trees or using bootstrap replicate MSAs. In such cases, we can alleviate the parallelization bottleneck of the *fine-grained* approach by (additionally) parallelizing across independent tree searches. With RAxML-NG v1.0, using this *coarse-grained* parallelization is as simple as specifying the number of parallel tree searched via the `--worker N` option. Alternatively, you can rely on [adaptive parallelization](https://github.com/amkozlov/raxml-ng/wiki/Parallelization#adaptive-parallelization) to determine the number of workers automatically.
+In many practical scenarios, phylogenetic analysis comprises multiple tree inferences, e.g. ML search from distinct starting trees or using bootstrap replicate MSAs. In such cases, we can alleviate the parallelization bottleneck of the *fine-grained* approach by (additionally) parallelizing across independent tree searches. With RAxML-NG v1.0, using this *coarse-grained* parallelization is as simple as specifying the number of parallel tree searched via the `--worker N` option. Alternatively, you can rely on [adaptive parallelization](#adaptive-parallelization) to determine the number of workers automatically.
 
 Below we show results of a small benchmark that demonstrate the benefits of coarse-grained parallelization. We ran the `--search` command with 20 starting trees on a cluster node with 16 CPU cores, using varying number of workers, and measured following runtimes: 
 ```

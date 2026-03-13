@@ -15,7 +15,7 @@ the best-scoring ML tree will be saved to `test.fa.bestTree` (in the same direct
 
 ## Output files
 
-Depending on the [type of analysis](https://github.com/amkozlov/raxml-ng/wiki/Input-data#analysis-type), RAxML-NG will generate a subset of the following files:
+Depending on the [type of analysis](./Input-data#analysis-type), RAxML-NG will generate a subset of the following files:
 
 |Filename|Description|
 |--------|-----------|

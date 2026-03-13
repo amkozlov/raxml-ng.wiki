@@ -22,7 +22,7 @@ MOOSE can also perform model selection on partitioned alignments:
 
 `raxml-ng --moose --msa prot21.fa --model prot21.part`
 
-Here, `prot21.part` must be a standard [raxml-ng partition file](https://github.com/amkozlov/raxml-ng/wiki/Input-data#multiple-models), e.g.:
+Here, `prot21.part` must be a standard [raxml-ng partition file](./Input-data#multiple-models), e.g.:
 
 ```
 LG, p1 = 1-20, 81-113
@@ -56,7 +56,7 @@ Following options are available:
 | `ic-delta=VALUE`                    | significance threshold for IC score difference (default: `10.0`) |
 | `freerate-categories=n[-m]`         | test FreeRate models with `n` categories (optionally up to and including `m`) |
 | `rhas=VAL1,VAL2,...`                | list of rate heterogeneity across sites (RHAS) models (default: `R,I+R,E,I,G,I+G`) |
-| `substitution-models=VAL1,VAL2,...` | list of substitutions models (default: [all supported](https://github.com/amkozlov/raxml-ng/wiki/Input-data#single-model)) |
+| `substitution-models=VAL1,VAL2,...` | list of substitutions models (default: [all supported](./Input-data#single-model)) |
 | `heuristics=VAL1,VAL2,... \| OFF`   | heuristics to skip models (default: `rhas,freerate`) |
 
 

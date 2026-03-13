@@ -42,7 +42,7 @@ Learn more about Galaxy project: https://galaxyproject.org/
 
 ## MPI-enabled version
 
-**For raxml-ng 2.x with MPI support, [please build from source](https://github.com/amkozlov/raxml-ng/wiki/Installation#building-from-source).**
+**For raxml-ng 2.x with MPI support, [please build from source](./Installation#building-from-source).**
 
 For raxml-ng 1.x, we provide an installation package with pre-built `libpll`, which greatly simplifies the compilation process. 
 
