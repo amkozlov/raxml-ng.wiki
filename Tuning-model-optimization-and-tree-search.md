@@ -139,3 +139,24 @@ _(v2)_ = available since raxml-ng v2.0
 | `--extra pythia-off`      | _(v2)_ Force-disable Pythia |
 | `--extra brlen-reset`     | _(v2)_ Reset all branch lengths in user starting trees to default (0.1) |
 | `--extra brlen-keep`      | _(v2)_ Keep original branch lengths in user starting trees |
+| `--extra newick-stream`   | _(v2)_ Read trees from Newick files one-by-one to save memory |
+| `--extra moose-json`      | _(v2)_ Write model selection (MOOSE) results in JSON format (default)  |
+| `--extra moose-xml`       | _(v2)_ Write model selection (MOOSE) results in XML format (deprecated)  |
+| `--extra compat-v11`      | _(v2)_ Try to reproduce `raxml-ng v1.1` behavior (best-effort) |
+| `--extra compat-v12`      | _(v2)_ Try to reproduce `raxml-ng v1.2` behavior (best-effort) |
+
+### Handling of duplicate and gap-only sequences
+
+|     Command                 |   Meaning          |
+|-----------------------------|--------------------|
+| `--extra seq-dup-keep`      | _(v2)_ Keep duplicate sequences |
+| `--extra seq-dup-regraft`   | _(v2)_ Prune duplicate sequences before search and re-insert into the final tree  |
+| `--extra seq-dup-remove`    | _(v2)_ Remove duplicate sequences |
+| `--extra seq-dup-error`     | _(v2)_ Exit with an error if duplicate sequences are present |
+| `--extra seq-allgap-keep`   | _(v2)_ Keep all-gap sequences |
+| `--extra seq-allgap-remove` | _(v2)_ Remove all-gap sequences |
+| `--extra seq-allgap-error`  | _(v2)_ Exit with an error if all-gap sequences are present |
+
+
+
+
