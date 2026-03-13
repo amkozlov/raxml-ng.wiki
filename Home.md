@@ -1,6 +1,6 @@
 **Quick Intro & Lab:** https://cme.h-its.org/exelixis/pubs/Krumlov2019_RAxML.pdf
 
-**Tutorial:** Tutorial
+**Tutorial:** https://github.com/amkozlov/raxml-ng/wiki/Tutorial
 
 **Documentation:**
 
