@@ -22,11 +22,17 @@ raxml-ng --msa test.fa --model HKY{2.3/1}+G{1.5}
 ```
 ## FreeRate parameter optimization
 
-Option: `--opt-freerate em | lbfgsb`
+Option: `--opt-freerate bfgs | em-bfgs | em-brent`
 
 In tree search mode, RAxML-NG uses L-BFGS-B method to optimize rates and weights of the the FreeRate (`+R`) model.
 During model selection, RAxML-NG resorts to a faster but usually less accurate Expectation-Maximization (EM) method.
-This default behavior can be changed by adding `--opt-freerate em` or `--opt-freerate lbfgsb` to the command line.
+This default behavior can be changed as follows:
+
+|     Command               |   Meaning         |
+|---------------------------|-------------------|
+| `--opt-freerate bfgs`     | L-BFGS-B for weights and rates |
+| `--opt-freerate em-bfgs`  | Expectation-Maximization (EM) for weights, L-BFGS-B for rates |
+| `--opt-freerate em-brent` | Expectation-Maximization (EM) for weights, Brent for rates |
 
 ## Per-rate-category likelihood scalers
 
