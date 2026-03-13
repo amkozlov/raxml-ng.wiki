@@ -130,6 +130,7 @@ Default number of starting trees depends on RAxML-NG version and command:
 | `--search1`            | 1 parsimony | 1 random                 | N/A |
 | `--all`                | adaptive    | 10 random + 10 parsimony | 10 random + 10 parsimony |
 | `--bootstrap`          | up to 1000 parsimony | up to 1000 parsimony     | up to 1000 random        | 100 random |
+| `--start`              | 1 parsimony | 10 random + 10 parsimony | 10 random + 10 parsimony |10 random + 10 parsimony |
 
 ## Topological constraint
 Option: `--tree-constraint FILE`
