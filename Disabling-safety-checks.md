@@ -24,6 +24,9 @@ Example: `raxml-ng --msa ali.fa --model GTR+G --threads 16 --force perf_threads`
 | `--force model_overfit` |  Do not warn about using parameter-rich models with small alignments (overfitting!) . |
 | `--force model_rate_scalers` | Do not auto-enable rate scalers with >2000 taxa|
 | `--force model`        |  Disable all model-related checks listed above. |
+| `--force ckp_start_trees` |  Do not check if the number of starting trees differs between checkpoint file and command line. |
+| `--force ckp_options` |  Do not check if some options differ between checkpoint file and command line.. |
+| `--force ckp` |  Disable all checkpoint-related checks listed above. |
 | `--force`    |  Disable *all* safety checks listed above. **Use with caution!** |
 
 The `--force` option also accepts a comma-separated list of individual checks,  e.g. `--force msa_dups,msa_allgaps` or `--force model,perf`. 
