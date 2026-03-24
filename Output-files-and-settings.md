@@ -38,7 +38,8 @@ Depending on the [type of analysis](./Input-data#analysis-type), RAxML-NG will g
 |`$PREFIX.raxml.terrace`| All trees residing on a terrace (compressed Newick) |
 |`$PREFIX.raxml.terraceNewick`| All trees residing on a terrace (multi-line standard Newick) |
 
-**NOTE**: You can suppress generation of all output files with the `--nofiles` switch. 
+> [!NOTE]
+> You can suppress generation of all output files with the `--nofiles` switch. 
 
 In addition, following intermediate files will be created while RAxML-NG is running:
 
@@ -49,7 +50,9 @@ In addition, following intermediate files will be created while RAxML-NG is runn
 |`$PREFIX.raxml.mlTrees.TMP`| ML trees inferred so far |
 |`$PREFIX.raxml.bootstraps.TMP`| Bootstrap replicate trees inferred so far |
 
-**NOTE**: You can suppress generation of all *intermediate* files (excl. checkpoints) with the `--nofiles interim` switch. Typically, the overhead of writing the intermediate files in negligible, but under certain conditions (lots of small trees, many coarse-parallel searches) disabling it can accelerate inference by a few percent. 
+> [!NOTE]
+> You can suppress generation of all *intermediate* files (excl. checkpoints) with the `--nofiles interim` switch.<br>
+> Typically, the overhead of writing the intermediate files is negligible. But under certain conditions (lots of small trees, many coarse-parallel searches) disabling it can accelerate inference by a few percent. 
 
 ## Re-running the analysis
 
