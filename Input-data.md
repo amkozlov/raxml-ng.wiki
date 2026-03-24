@@ -18,7 +18,7 @@
 RAxML-NG supports several types of analysis, which can be selected by specifying a corresponding command:
 
 |    Command     | RAxML 8.x<br>equivalent |  Meaning  |
-|----------------|:-----------------------:|-----------|
+|-------------------------|:-----------------------:|-----------|
 | `--all`        | `-f a`  | Combined tree search and bootstrapping analysis; bootstrap support values will be plotted onto the best-scoring ML tree.<br> **NOTE:** By default, this command will perform 'slow' bootstrapping procedure. A plethora of alternative (faster) support metrics are available and can be selected via the `--bs-metric` flag. -> [see details](Computing-branch-support-metrics)|
 | `--allfast`    | `N/A`    | **(v2)** Fast ML tree search + EBG branch supports |
 | [**`--ancestral`**](Ancestral-state-reconstruction)  | `-f A`  | Marginal ancestral state reconstruction. Usage:<br>`raxml-ng --ancestral --msa ali.phy --tree best.tre --model HKY --prefix ASR` |
@@ -101,8 +101,9 @@ Here, each line defines a partition and consist of three elements:
 - partition name
 - range of alignment columns
 
-**NOTE**: In RAxML, certain model modifiers were global (e.g., GAMMA model of rate heterogeneity), and thus they were specified on the command line and not in partition file. In RAxML-NG, this limitation was lifted, i.e. it is now possible to combine partitions with and without GAMMA, proportion of invariant sites etc. (as in example above).
-However, this means that RAxML partition files might need to be adjusted for RAxML-NG (e.g., by adding`+G` for the partitions where GAMMA model of rate heterogeneity should be used).
+> [!CAUTION]
+> In RAxML 8.x, certain model modifiers were global (e.g., GAMMA model of rate heterogeneity), and thus they were specified on the command line and not in partition file. In RAxML-NG, this limitation was lifted, i.e. it is now possible to combine partitions with and without GAMMA, proportion of invariant sites etc. (as in example above).
+>However, this means that RAxML 8.x partition files might need to be adjusted for RAxML-NG (e.g., by adding`+G` for the partitions where GAMMA model of rate heterogeneity should be used).
 
 ### Branch length linkage
 
@@ -142,9 +143,11 @@ Option: `--tree-constraint FILE`
 
 You can specify a constraint tree to e.g. enforce monophyly of certain groups (equivalent to the `-g` option in RAxML8). If the constraint tree is _comprehensive_ (i.e., it includes all taxa found in the MSA), then RAxML-NG will simply resolve polytomies in the way that maximizes the likelihood. Conversely, if some taxa are missing from the constraint, they will be placed freely in the resulting ML tree.
 
-**NOTE:** Constraint tree must comprise at least 4 taxa!
+> [!IMPORTANT]
+> Constraint tree must comprise at least 4 taxa!
 
-**NOTE:**  A _partial_ constraint including an individual clade will **not** guarantee its monophyly. For instance, given a dataset with 5 taxa `A,B,C,D,E`, in order to ensure the monophyly of the clade `(A,B,C)`, you need to specify the following _comprehensive_ constraint tree: `((A,B,C),D,E);`. 
+> [!CAUTION]
+> A _partial_ constraint including an individual clade will **not** guarantee its monophyly. For instance, given a dataset with 5 taxa `A,B,C,D,E`, in order to ensure the monophyly of the clade `(A,B,C)`, you need to specify the following _comprehensive_ constraint tree: `((A,B,C),D,E);`. 
 
 ## Outgroup rooting
 Option: `--outgroup        o1,o2,..,oN`
@@ -162,9 +165,11 @@ You can specify a text file with (external) alignment column weights, which shou
 ```
 *Before using this option, please make sure you understand how it works!* In particular, it does not *only* multiply per-site log-likelihoods with the corresponding weights. Instead, specifying a weight file above would result in effectively analyzing an expanded alignment which has 1st column duplicated 10 times, 2nd column duplicated 2 times, 3rd column duplicated 4 times etc. So apart from per-site likelihoods, column weights will also affect bootstrap replicate generation, parsimony starting trees, equilibrium state frequencies etc. Please deliberate  whether this treatment makes sense for your data/intended use case.
 
-**NOTE:** This is equivalent of the `-a` option of RAxML 8.x, which also used to work as described above!
+> [!NOTE]
+> This is equivalent of the `-a` option of RAxML 8.x, which also used to work as described above!
 
-**NOTE:** Please always try to normalize site weights to avoid large values (say, >1000), since they can cause numerical problems and reduce speed (e.g., in parsimony computation). 
+> [!IMPORTANT]
+> Please always try to normalize site weights to avoid large values (say, >1000), since they can cause numerical problems and reduce speed (e.g., in parsimony computation). 
 
 ## State encoding & order
 
