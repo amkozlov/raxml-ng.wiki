@@ -136,6 +136,8 @@ _(v2)_ = available since raxml-ng v2.0
 | `--extra lb-benoit`       | Use improved load balancing algorithm accounting for site weights |
 | `--extra pars-par`        | Compute parsimony trees in parallel |
 | `--extra pars-seq`        | Compute parsimony trees sequentially |
+| `--extra pars-spr`        | _(v2)_ Enable parsimony-based SPR rounds to improve parsimony starting trees |
+| `--extra pars-nospr`      | _(v2)_ Disable parsimony-based SPR rounds to improve parsimony starting trees (stepwise addition only)  |
 | `--extra rba-nopartload`  | Disable partial loading of RBA alignments |
 | `--extra tbe-naive`       | Use naive&slow TBE computation algorithm |
 | `--extra tbe-nature`      | Use fast re-implementation of the original TBE algorithm [(Lutteropp 2020)](https://academic.oup.com/bioinformatics/article/36/7/2280/5637754?login=false) |
@@ -145,6 +147,7 @@ _(v2)_ = available since raxml-ng v2.0
 | `--extra pythia-off`      | _(v2)_ Force-disable Pythia |
 | `--extra brlen-reset`     | _(v2)_ Reset all branch lengths in user starting trees to default (0.1) |
 | `--extra brlen-keep`      | _(v2)_ Keep original branch lengths in user starting trees |
+| `--extra brlen-start-fixed`| _(v2)_ Use fixed (default) branch lengths in parsimony starting trees |
 | `--extra newick-stream`   | _(v2)_ Read trees from Newick files one-by-one to save memory |
 | `--extra moose-json`      | _(v2)_ Write model selection (MOOSE) results in JSON format (default)  |
 | `--extra moose-xml`       | _(v2)_ Write model selection (MOOSE) results in XML format (deprecated)  |
