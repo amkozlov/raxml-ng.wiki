@@ -31,7 +31,8 @@ Usage example:
 ```
 docker run -it --rm -v /home/user/mydatafolder:/data amkozlov/raxml-ng raxml-ng --msa /data/dna125.fasta --model GTR+G
 ```
-**NOTE:** Only `x86-64` images are available so far.
+> [!NOTE]
+> Only `x86-64` images are available so far.
 
 ## Galaxy
 
