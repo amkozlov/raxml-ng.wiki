@@ -1,4 +1,5 @@
-**WARNING: Support metrics described below are available in [raxml-ng v2.0](https://github.com/amkozlov/raxml-ng/releases/tag/2.0.0)**
+> [!WARNING]
+> Support metrics described below are available in [raxml-ng v2.0](https://codeberg.org/amkozlov/raxml-ng/releases/tag/2.0.0)
 
 ## RBS: Rapid bootstrap (RAxML8-style)
 
@@ -26,7 +27,8 @@ Estimate branch support for an existing tree with pre-optimized model parameters
 
 `raxml-ng --all --msa A7.fa --model LG+G -bs-metric ebg`
 
-**NOTE**: raxml-ng integrates the *lightweight* version of EBG *regressor* with a reduced set of features. It only reports median predicted  branch support. We think that this is a good tradeoff between speed, implementation complexity, and ease of result interpretation. However, if you need advanced features such as classifier, lower bound prediction, and uncertainty estimation, please use full-featured version of EBG: https://github.com/wiegertj/EBG
+> [!NOTE]
+> In `raxml-ng`, we integrated the *lightweight* version of EBG *regressor* with a reduced set of features. It only reports median predicted  branch support. We think that this is a good tradeoff between speed, implementation complexity, and ease of result interpretation. However, if you need advanced features such as classifier, lower bound prediction, and uncertainty estimation, please use full-featured version of EBG: https://github.com/wiegertj/EBG
 
 Reference: [Wiegert et al. 2024](https://academic.oup.com/mbe/article/41/10/msae215/7825466)
 
