@@ -12,6 +12,13 @@ RAxML-NG is also available as [bioconda package](https://anaconda.org/bioconda/r
  conda install -c bioconda raxml-ng 
 ```
 
+## Homebrew
+
+Install homebrew [formula](https://formulae.brew.sh/formula/raxml-ng#default) :beer: 
+```
+brew install raxml-ng
+```
+
 ## Docker / Podman
 
 Container images are available from both [DockerHub](https://hub.docker.com/r/amkozlov/raxml-ng) and [GitHub](https://github.com/amkozlov/raxml-ng/pkgs/container/raxml-ng).
