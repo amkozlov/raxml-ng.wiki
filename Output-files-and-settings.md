@@ -28,7 +28,7 @@ Depending on the [type of analysis](./Input-data#analysis-type), RAxML-NG will g
 |`$PREFIX.raxml.bestModel`| Optimized model parameters for the best-scoring ML tree |
 |`$PREFIX.raxml.bootstraps`| Trees inferred for each bootstrap replicate |
 |`$PREFIX.raxml.bootstrapMSA.<REP>.phy`| Bootstrap replicate alignments|
-|`$PREFIX.raxml.consensusTree<X>`| Consensus tree file, `X =` `STRICT` \| `MR` \| `MRE`  |
+|`$PREFIX.raxml.consensusTree<X>`| Consensus tree file, `<X> =` `STRICT` \| `MR` \| `MRE`  |
 |`$PREFIX.raxml.log`| Screen log|
 |`$PREFIX.raxml.mlTrees`| ML trees for each starting tree |
 |`$PREFIX.raxml.moose.json`| MOOSE: Model testing results (`--moose` command) |
@@ -40,7 +40,7 @@ Depending on the [type of analysis](./Input-data#analysis-type), RAxML-NG will g
 |`$PREFIX.raxml.siteLH`| Per-site log-likelihoods |
 |`$PREFIX.raxml.startTree`| Starting tree(s) used for ML inference|
 |`$PREFIX.raxml.support`| Best-scoring ML tree with bootstrap support values |
-|`$PREFIX.raxml.support<X>`| Tree with branch support support values, `X =` `FBP` \| `TBE` \| `RBS` \| `SH` \| `EBG`  \| `PS` \| `PBS` \| `IC1` \| `ICA` \| `GCF` |
+|`$PREFIX.raxml.support<X>`| Tree with branch support support values<br> `<X> =` `FBP` \| `TBE` \| `RBS` \| `SH` \| `EBG`  \| `PS` \| `PBS` \| `IC1` \| `ICA` \| `GCF` |
 |`$PREFIX.raxml.terrace`| All trees residing on a terrace (compressed Newick) |
 |`$PREFIX.raxml.terraceNewick`| All trees residing on a terrace (multi-line standard Newick) |
 
