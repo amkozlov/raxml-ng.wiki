@@ -3,7 +3,7 @@
 ## Static binaries
 For most desktop Unix/Linux and macOS systems, the easiest way to install RAxML-NG is by using the pre-compiled binaries provided with every release:
 
-https://github.com/amkozlov/raxml-ng/releases
+https://codeberg.org/amkozlov/raxml-ng/releases
 
 ## Bioconda
 
@@ -84,7 +84,7 @@ For other systems, please make sure you have following packages/libraries instal
 PTHREADS version:
 
 ```
-git clone --recursive https://github.com/amkozlov/raxml-ng
+git clone --recursive https://codeberg.org/amkozlov/raxml-ng
 cd raxml-ng
 mkdir build && cd build
 cmake ..
@@ -94,7 +94,7 @@ make
 MPI version:
 
 ```
-git clone --recursive https://github.com/amkozlov/raxml-ng
+git clone --recursive https://codeberg.org/amkozlov/raxml-ng
 cd raxml-ng
 mkdir build && cd build
 cmake -DUSE_MPI=ON ..
@@ -104,7 +104,7 @@ make
 Portable PTHREADS version (static linkage, compatible with old non-AVX CPUs):
 
 ```
-git clone --recursive https://github.com/amkozlov/raxml-ng
+git clone --recursive https://codeberg.org/amkozlov/raxml-ng
 cd raxml-ng
 mkdir build && cd build
 cmake -DSTATIC_BUILD=ON -DPORTABLE_BUILD=ON ..
@@ -116,7 +116,7 @@ make
 If you want to use the latest RAxML-NG features which are not yet available in the released version and/or master branch, you can compile the dev branch as follows:
 
 ```
-git clone --recursive -b dev https://github.com/amkozlov/raxml-ng raxml-ng-dev
+git clone --recursive -b dev https://codeberg.org/amkozlov/raxml-ng raxml-ng-dev
 cd raxml-ng-dev
 mkdir build && cd build
 cmake ..
@@ -125,7 +125,7 @@ make
 
 Build a portable binary:
 ```
-git clone --recursive -b dev https://github.com/amkozlov/raxml-ng raxml-ng-dev
+git clone --recursive -b dev https://codeberg.org/amkozlov/raxml-ng raxml-ng-dev
 cd raxml-ng-dev
 mkdir build && cd build
 cmake -DSTATIC_BUILD=ON -DPORTABLE_BUILD=ON ..
