@@ -17,7 +17,7 @@
 
 RAxML-NG supports several types of analysis, which can be selected by specifying a corresponding command:
 
-|    Command     | RAxML 8.x<br>equivalent |  Meaning  |
+|    Command             | RAxML 8.x<br>equivalent |  Meaning  |
 |-------------------------|:-----------------------:|-----------|
 | `--all`        | `-f a`  | Combined tree search and bootstrapping analysis; bootstrap support values will be plotted onto the best-scoring ML tree.<br> **NOTE:** By default, this command will perform 'slow' bootstrapping procedure. A plethora of alternative (faster) support metrics are available and can be selected via the `--bs-metric` flag. -> [see details](Computing-branch-support-metrics)|
 | `--allfast`    | `N/A`    | **(v2)** Fast ML tree search + EBG branch supports |
