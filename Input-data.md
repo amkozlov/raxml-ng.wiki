@@ -8,7 +8,7 @@
 * [Topological constraint](#topological-constraint)
 * [Outgroup rooting](#outgroup-rooting)
 * [Alignment column weights](#alignment-column-weights)
-* [State encoding & order](#state-encoding--order)
+* [State encoding and order](#state-encoding-and-order)
   - [Defaults](#defaults)
   - [User-defined](#user-defined-state-encoding)
 * [CATG file format](#catg-file-format)
@@ -171,7 +171,7 @@ You can specify a text file with (external) alignment column weights, which shou
 > [!IMPORTANT]
 > Please always try to normalize site weights to avoid large values (say, >1000), since they can cause numerical problems and reduce speed (e.g., in parsimony computation). 
 
-## State encoding & order
+## State encoding and order
 
 ### Defaults
 |Data type| Order |
