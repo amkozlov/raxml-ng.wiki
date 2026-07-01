@@ -151,13 +151,14 @@ RAxML-NG can read input MSA files in VCF format if compiled with `htslib`:
     ```
 
 ## Troubleshooting
-**Problem #1:** CMake fails to find the correct GCC version.
+
+### Problem #1: CMake fails to find the correct GCC version.
 
 **Solution:** Manually set `CXX` and `CC` environment variables, e.g.: 
 
 ```CXX=/cm/shared/apps/gcc/5.3.0/bin/gcc CC=/cm/shared/apps/gcc/5.3.0/bin/gcc cmake ..```
   
-**Problem #2:** Linker complains about unrecognized relocation:
+### Problem #2: Linker complains about unrecognized relocation:
 
 ```/cm/shared/apps/binutils/2.25/bin/ld: <..>/raxml-ng-0.6/localdeps/lib/libpllmodalgorithm_static.a(pllmod_algorithm.c.o): unrecognized relocation (0x2a) in section `.text'```
 
@@ -169,3 +170,17 @@ or
 ```
 module load binutils
 ```
+
+
+### Problem #3: CMake fails to find `simd` file:
+
+```console
+CMake Error at src/CMakeLists.txt:2 (include):
+  include could not find requested file:
+
+    simd
+```
+
+**Solution:** 
+
+Ensure you have also cloned coraxlib: `git submodule update --init --recursive`
