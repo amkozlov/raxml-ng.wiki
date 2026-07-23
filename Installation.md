@@ -23,7 +23,7 @@ brew install raxml-ng
 
 Container images are available from both [DockerHub](https://hub.docker.com/r/amkozlov/raxml-ng) and [GitHub](https://github.com/amkozlov/raxml-ng/pkgs/container/raxml-ng).
 
-Install latest stable version (currently: `2.0.0`) from DockerHub:
+Install latest stable version (currently: `2.0.2`) from DockerHub:
 
 ```
 docker pull amkozlov/raxml-ng
@@ -45,11 +45,11 @@ docker run -it --rm -v /home/user/mydatafolder:/data amkozlov/raxml-ng raxml-ng 
 
 ### Phylogeny.fr (simple)
 
-An easy-to-use web interface with basic functionality: https://v2.phylogeny.fr/tools/raxml-ng
+An easy-to-use web interface with basic functionality: https://phylogeny.fr/tools/raxml-ng
 
 ### Galaxy (advanced)
 
-Latest stable version (currently: `2.0.1`) is available on [Galaxy-Europe webserver](https://usegalaxy.eu/?tool_id=toolshed.g2.bx.psu.edu%2Frepos%2Fiuc%2Fraxmlng%2Fraxmlng%2F1.2.2%2Bgalaxy0&version=latest).
+Latest stable version (currently: `2.0.2`) is available on [Galaxy-Europe webserver](https://usegalaxy.eu/?tool_id=toolshed.g2.bx.psu.edu%2Frepos%2Fiuc%2Fraxmlng%2Fraxmlng%2F1.2.2%2Bgalaxy0&version=latest).
 
 This is a great option if you want to try RAxML-NG without local installation, prefer a graphical user interface, or want to integrate RAxML-NG into your data analysis workflow.
 Learn more about Galaxy project: https://galaxyproject.org/
