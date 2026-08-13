@@ -59,11 +59,15 @@ Reference: [Lemoine et al., Nature 2018](https://www.nature.com/articles/s41586-
 
 ## PS/PBS: Parsimony (Bootstrap) Support
 
-Generate 500 parsimony bootstrap replicate trees:
+**PS**: generate 100 parsimony-based stepwise addition replicate trees on the original MSA (**without** site re-sampling):
 
-`raxml-ng --bootstrap --msa A7.fa --model LG+G -bs-metric pbs --bs-trees 500`
+`raxml-ng --bootstrap --msa A7.fa --model LG+G -bs-metric ps --bs-trees 100`
 
- Run a regular ML tree search and estimate support on the best-found ML tree:
+**PBS**: generate 100 parsimony-based stepwise addition replicate trees on bootstrapped MSAs (**with** site re-sampling):
+
+`raxml-ng --bootstrap --msa A7.fa --model LG+G -bs-metric pbs --bs-trees 100`
+
+ Run a regular ML tree search and estimate PS and PBS support on the best-found ML tree:
 
 `raxml-ng --all --msa A7.fa --model LG+G -bs-metric ps,pbs`
 
